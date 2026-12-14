@@ -17,9 +17,11 @@ RUN npm run build
 
 
 ############################################
-# Stage 2: PHP app (nginx + PHP-FPM, listens on port 8080)
+# Stage 2: PHP app (FrankenPHP, listens on port 8080)
+# Single process, no s6-overlay: works on platforms (like Northflank)
+# that wrap the container entrypoint so it is not PID 1.
 ############################################
-FROM serversideup/php:8.3-fpm-nginx
+FROM serversideup/php:8.3-frankenphp
 
 # Extra PHP extensions (pdo_mysql, pdo_pgsql, zip, opcache, redis are already included)
 USER root
