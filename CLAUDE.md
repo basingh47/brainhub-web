@@ -45,3 +45,20 @@ php artisan boost:install
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
 </laravel-boost-guidelines>
+
+# BrainHub project rules
+
+## Commit messages
+
+All commits follow **Conventional Commits**: `<type>(<optional scope>): <subject>`.
+
+- Types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`.
+- Subject: imperative ("add", not "added"), lowercase, no trailing period, at most 72 characters.
+- The message must describe what the diff actually does.
+- One logical change per commit.
+- Full rules and examples: the `commit-message` skill (`.claude/skills/commit-message/SKILL.md`). Use it whenever writing or suggesting a commit message.
+
+## Branches
+
+- Work happens on `develop`. `main` only receives changes by merging `develop`.
+- Never commit directly to `main`.
