@@ -6,4 +6,11 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    /* BrainHub brand colours (see public/images/brand/) */
+    --color-brand-ink: #1e1b4b;
+    --color-brand-task: #4f46e5;
+    --color-brand-health: #e11d48;
+    --color-brand-money: #059669;
 }

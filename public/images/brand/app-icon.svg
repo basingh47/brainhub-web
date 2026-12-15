@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="BrainHub">
+  <rect width="64" height="64" rx="14" fill="#1E1B4B"/>
+  <g transform="translate(8 8) scale(0.75)">
+  <path d="M8 35 L16 43 L26 27" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 27 L31 38 L37 15 L42 45 L46 33" stroke="#FDA4AF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 33 L56 21 M47 20 H56 V29" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

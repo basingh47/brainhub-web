@@ -79,7 +79,6 @@ When working in this repo:
 
 - **Before building a feature**, check `docs/planning/` and `docs/features/` for an existing plan or doc.
 - **When asked to plan a feature**, write `docs/planning/<feature-name>.md` from `docs/planning/_template.md`.
-- **When a feature is built or changed**, create or update `docs/features/<feature-name>.md` from `docs/features/_template.md` in the same change.
 - **When changing the Dockerfile, `.dockerignore`, Northflank settings or environment variables**, update `docs/setup/live/`.
 - **When changing tooling, hooks or CI**, update `docs/workflow/`.
 - Add every new doc to the `README.md` index of its folder.
