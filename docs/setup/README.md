@@ -14,3 +14,6 @@ The app runs differently on a developer machine and on the live server.
 | Dev tools (Pint, Larastan, PHPUnit) | installed | not installed (`composer install --no-dev`) |
 | Migrations | `./vendor/bin/sail artisan migrate` by hand | automatic on every container start |
 | Logs | `storage/logs/laravel.log`, `./vendor/bin/sail logs -f` | Northflank Logs tab (`LOG_CHANNEL=stderr`) |
+| Error tracking | errors on screen only | Sentry emails on every new error |
+| Branch | `develop` | `main` (deployed by hand in Northflank) |
+| Health checks | none | readiness + liveness on `/up` |

@@ -106,4 +106,4 @@ Open http://127.0.0.1:8099 and http://127.0.0.1:8099/up.
 | change the Node version | `FROM node:24-alpine` (and `ci.yml`) |
 | stop auto-migrations | remove `AUTORUN_ENABLED=true` and run migrations as a Northflank job |
 
-After any Dockerfile change, build and run it locally with `--init` before pushing: Northflank deploys every push to `develop`.
+After any Dockerfile change, build and run it locally with `--init` before merging into `main` and deploying.

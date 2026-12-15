@@ -4,8 +4,8 @@
 
 | Branch | Purpose |
 |---|---|
-| `develop` | daily work. Every push is checked by CI and deployed by Northflank. |
-| `main` | stable code. Only changes through a pull request from `develop`. |
+| `develop` | daily work. Every push is checked by CI. Not deployed. |
+| `main` | live code. Only changes through a pull request from `develop`; deployed by hand in Northflank. |
 
 Never commit directly to `main`. Branch protection blocks it anyway.
 
@@ -16,16 +16,16 @@ git switch develop
 # ...write code...
 git add .
 git commit -m "feat: add profile page"   # pre-commit hook runs Pint + Larastan
-git push                                 # CI runs, Northflank deploys develop
+git push                                 # CI runs (nothing is deployed yet)
 ```
 
-## Releasing to `main`
+## Releasing to `main` (going live)
 
 1. On GitHub: **Pull requests → New pull request**, base `main` ← compare `develop`.
 2. Write a title (Conventional Commits style) and a description: summary, changes, how to test.
 3. Wait for the checks: **CI / checks** (required) and **SonarCloud Code Analysis**.
 4. Review the **Files changed** tab.
-5. Merge with **Create a merge commit**. Do not use "Squash and merge": squashing makes `main` and `develop` drift apart and the same commits reappear in the next PR.
+5. Merge with **Create a merge commit**. To go live, build and deploy `main` in Northflank (see [deployment.md](../setup/live/deployment.md#how-a-deploy-works)). Do not use "Squash and merge": squashing makes `main` and `develop` drift apart and the same commits reappear in the next PR.
 6. Update your local `main`:
 
 ```bash

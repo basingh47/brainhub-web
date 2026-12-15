@@ -40,4 +40,4 @@ git pull
 
 Useful PR comments: `@dependabot rebase` (refresh the branch), `@dependabot recreate`, `@dependabot ignore this major version`.
 
-Merging a Docker or Composer update into `develop` deploys to Northflank like any other change.
+Dependabot updates reach the live site like any other change: merged into `develop`, then released with a PR into `main`.

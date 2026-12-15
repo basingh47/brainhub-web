@@ -3,7 +3,9 @@
 The live site runs on **Northflank** from a **Docker image** built from the [`Dockerfile`](../../../Dockerfile).
 
 - **URL:** https://p01--brainhub-web--tmhr9998r6n8.code.run
-- **Deploys:** every push to `develop` is built and deployed automatically.
+- **Deploys:** from branch `main`, started by hand in Northflank (CI/CD are off). `develop` is never deployed.
+- **Health checks:** readiness + liveness on `/up`.
+- **Errors:** reported to Sentry ([monitoring.md](monitoring.md)).
 
 | Doc | What it covers |
 |---|---|
@@ -14,9 +16,10 @@ The live site runs on **Northflank** from a **Docker image** built from the [`Do
 ## Path of a change to the live site
 
 ```
-git push (develop)
+merge PR develop → main, then build + deploy in Northflank
    → Northflank builds the Dockerfile      (docker.md)
    → container starts: migrate, optimize   (docker.md)
    → reads variables + DB secret group     (deployment.md)
-   → /up returns 200, traffic switches     (deployment.md)
+   → readiness check /up passes, traffic switches (deployment.md)
+   → errors reported to Sentry             (monitoring.md)
 ```

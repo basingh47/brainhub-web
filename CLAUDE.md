@@ -61,6 +61,7 @@ All commits follow **Conventional Commits**: `<type>(<optional scope>): <subject
 ## Branches
 
 - Work happens on `develop`. `main` only receives changes by merging `develop`.
+- Live (Northflank) deploys only from `main`, started by hand (CI/CD off). Pushing to `develop` never deploys.
 - Never commit directly to `main`.
 
 ## Documentation

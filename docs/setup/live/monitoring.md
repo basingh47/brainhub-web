@@ -1,5 +1,11 @@
 # Monitoring
 
+| Tool | Answers | Alert |
+|---|---|---|
+| [UptimeRobot](#uptimerobot-uptime) | is the site up? | email when `/up` stops answering |
+| [Sentry](#sentry-error-tracking) | is the live site throwing errors? | email on every new error |
+| Northflank health checks | should this container get traffic? | none, see [deployment.md](deployment.md#health-checks) |
+
 ## Sentry (error tracking)
 
 [Sentry](https://sentry.io) catches every unhandled error on the live site and emails you the file, line, stack trace and request.
@@ -34,3 +40,18 @@ The event appears in Sentry → Issues within a few seconds. If it says `Resolvi
 1. Open the issue from the email: it shows the exception, file, line and request.
 2. Fix it on `develop` and deploy.
 3. Mark the issue **Resolved** in Sentry. If the error comes back, Sentry reopens it.
+
+## UptimeRobot (uptime)
+
+[UptimeRobot](https://uptimerobot.com) (free plan) requests the live `/up` URL every 5 minutes from outside Northflank and emails you when it fails, and again when it is back.
+
+| | |
+|---|---|
+| Monitor type | HTTP(s) |
+| URL | the public URL from [deployment.md](deployment.md) + `/up` |
+| Interval | 5 minutes |
+| Alert | email |
+| Plan | free (50 monitors, 5-minute checks); only **1 monitor** is used |
+| Status page | none (the public status page offered during sign-up is not used) |
+
+It catches what the app cannot report itself: the container is down, Northflank has an outage, or the domain does not respond. Its requests show up in the logs as `GET /up 200` every 5 minutes.
