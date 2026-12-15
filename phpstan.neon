@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    # Strictness 0 (easy) → 10 (strictest). Start at 5, raise it as code gets cleaner.
+    level: 5
+
+    # Folders to scan (your own code only, never vendor/)
+    paths:
+        - app/
+        - bootstrap/app.php
+        - config/
+        - database/
+        - routes/
