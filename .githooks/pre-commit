@@ -1,15 +1,32 @@
 #!/bin/sh
 #
-# Runs automatically on every `git commit`. If any check fails, the commit is blocked.
+# Runs automatically on every `git commit`.
+#   1. Pint   - AUTO-FIXES code style in the staged PHP files and re-stages them
+#   2. Larastan - finds bugs; if it fails, the commit is blocked
+#
 # One-time setup per clone:  git config core.hooksPath .githooks
 # Skip in an emergency:      git commit --no-verify
 
-echo "🎨 1/2 Pint (code style)..."
-if ! ./vendor/bin/pint --dirty --test; then
-    echo ""
-    echo "❌ Style problems found. Fix with:  ./vendor/bin/pint --dirty"
-    echo "   then: git add . && git commit again"
-    exit 1
+# Staged PHP files (added, copied, modified, renamed; not deleted)
+STAGED_PHP=$(git diff --cached --name-only --diff-filter=ACMR -- '*.php')
+
+echo "🎨 1/2 Pint (auto-fix code style)..."
+if [ -z "$STAGED_PHP" ]; then
+    echo "   No staged PHP files, skipping."
+else
+    # Format only the staged files
+    echo "$STAGED_PHP" | xargs ./vendor/bin/pint --quiet
+
+    # Files Pint changed now show up as unstaged changes: report and re-stage them
+    FIXED=$(echo "$STAGED_PHP" | xargs git diff --name-only --)
+    if [ -n "$FIXED" ]; then
+        echo "   ✨ Pint fixed style in:"
+        echo "$FIXED" | sed 's/^/      - /'
+        echo "$FIXED" | xargs git add --
+        echo "   (fixes added to this commit)"
+    else
+        echo "   ✅ Style already clean."
+    fi
 fi
 
 echo "🔍 2/2 Larastan (bug finder)..."
