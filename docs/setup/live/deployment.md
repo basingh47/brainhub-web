@@ -58,6 +58,7 @@ Runtime variables on the service (names only; **never commit real values**):
 | `LOG_LEVEL` | `info` |
 | `DB_CONNECTION` | `mysql` |
 | `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | `database` |
+| `SENTRY_LARAVEL_DSN` | Sentry project DSN (Sentry → Settings → Projects → brainhub-web → Client Keys). See [monitoring.md](monitoring.md) |
 
 Secret group **`brainhub-db-link`** (scope: Runtime) links the `brainhub-db` addon and maps its values to Laravel's names:
 

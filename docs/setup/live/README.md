@@ -9,6 +9,7 @@ The live site runs on **Northflank** from a **Docker image** built from the [`Do
 |---|---|
 | [docker.md](docker.md) | How the image is built (two stages), what runs on container start, `.dockerignore`, testing the image locally |
 | [deployment.md](deployment.md) | Northflank project, service, MySQL addon, environment variables, secret group, deploys |
+| [monitoring.md](monitoring.md) | Sentry error tracking |
 
 ## Path of a change to the live site
 
