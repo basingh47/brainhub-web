@@ -61,4 +61,26 @@ All commits follow **Conventional Commits**: `<type>(<optional scope>): <subject
 ## Branches
 
 - Work happens on `develop`. `main` only receives changes by merging `develop`.
+- Live (Northflank) deploys only from `main`, started by hand (CI/CD off). Pushing to `develop` never deploys.
 - Never commit directly to `main`.
+
+## Documentation
+
+Project docs live in `docs/`. Read `docs/README.md` first: it defines the structure and the rules.
+
+| Folder | Use for |
+|---|---|
+| `docs/setup/development/` | local setup |
+| `docs/setup/live/` | Docker image (`docker.md`) and Northflank deployment (`deployment.md`) |
+| `docs/workflow/` | git workflow, code quality tooling, CI |
+| `docs/features/` | one doc per feature (`<feature-name>.md`) |
+| `docs/planning/` | plans written before building a feature |
+
+When working in this repo:
+
+- **Before building a feature**, check `docs/planning/` and `docs/features/` for an existing plan or doc.
+- **When asked to plan a feature**, write `docs/planning/<feature-name>.md` from `docs/planning/_template.md`.
+- **When changing the Dockerfile, `.dockerignore`, Northflank settings or environment variables**, update `docs/setup/live/`.
+- **When changing tooling, hooks or CI**, update `docs/workflow/`.
+- Add every new doc to the `README.md` index of its folder.
+- File names: lowercase, hyphen-separated. Never write secret values or personal emails in docs.

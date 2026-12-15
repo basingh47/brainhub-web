@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="BrainHub">
+  <!-- For dark backgrounds -->
+  <path d="M8 35 L16 43 L26 27" stroke="#818CF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 27 L31 38 L37 15 L42 45 L46 33" stroke="#FB7185" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 33 L56 21 M47 20 H56 V29" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
