@@ -93,7 +93,7 @@ Triggers: push to `develop` and pull requests into `main`. When a PR is open, on
 
 When it fails: **Actions** tab → the run → the red step → read the last lines of its log.
 
-Third-party actions are pinned to a full commit SHA (SonarQube rule; tags can be moved by the action owner). To update one, look up the new tag's commit SHA and update the comment with the version.
+Third-party actions are pinned to a full commit SHA (SonarQube rule; tags can be moved by the action owner). Dependabot updates the SHA and the version comment automatically (see [dependencies.md](dependencies.md)).
 
 ## SonarQube Cloud
 
