@@ -1,0 +1,72 @@
+# Git workflow
+
+## Branches
+
+| Branch | Purpose |
+|---|---|
+| `develop` | daily work. Every push is checked by CI and deployed by Northflank. |
+| `main` | stable code. Only changes through a pull request from `develop`. |
+
+Never commit directly to `main`. Branch protection blocks it anyway.
+
+## Daily flow
+
+```bash
+git switch develop
+# ...write code...
+git add .
+git commit -m "feat: add profile page"   # pre-commit hook runs Pint + Larastan
+git push                                 # CI runs, Northflank deploys develop
+```
+
+## Releasing to `main`
+
+1. On GitHub: **Pull requests → New pull request**, base `main` ← compare `develop`.
+2. Write a title (Conventional Commits style) and a description: summary, changes, how to test.
+3. Wait for the checks: **CI / checks** (required) and **SonarCloud Code Analysis**.
+4. Review the **Files changed** tab.
+5. Merge with **Create a merge commit**. Do not use "Squash and merge": squashing makes `main` and `develop` drift apart and the same commits reappear in the next PR.
+6. Update your local `main`:
+
+```bash
+git switch main && git pull && git switch develop
+```
+
+## Commit messages
+
+All commits follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<optional scope>): <subject>`.
+
+| Type | Use for |
+|---|---|
+| `feat` | a new feature |
+| `fix` | a bug fix |
+| `refactor` | code change with the same behaviour |
+| `perf` | performance |
+| `style` | formatting only |
+| `test` | tests only |
+| `docs` | documentation only |
+| `build` | Dockerfile, build setup |
+| `ci` | GitHub Actions |
+| `chore` | tooling, dependencies, config |
+| `revert` | reverting a commit |
+
+Rules: imperative mood ("add", not "added"), lowercase, no trailing period, at most 72 characters, and the message must describe what the diff actually does.
+
+Full rules and examples: [`.claude/skills/commit-message/SKILL.md`](../../.claude/skills/commit-message/SKILL.md).
+
+## Branch protection on `main`
+
+GitHub ruleset `protect-main`:
+
+| Rule | Setting |
+|---|---|
+| Restrict deletions | on |
+| Block force pushes | on |
+| Require a pull request before merging | on, 0 required approvals (a solo developer cannot approve their own PR; raise this when the team grows) |
+| Require status checks to pass | `checks` (from CI) |
+
+## Rules
+
+- Do not rewrite history that is already pushed (`rebase` + `push --force`), except on `develop` while you are the only developer and with a backup branch.
+- Never commit secrets: `.env` is git-ignored. Use Northflank variables for production values.
+- One logical change per commit.

@@ -1,0 +1,9 @@
+# Features
+
+One document per feature, describing how it works **now**. Written or updated in the same PR that builds or changes the feature.
+
+Start from [`_template.md`](_template.md).
+
+| Feature | Status | Doc |
+|---|---|---|
+| _none yet_ | | |
