@@ -4,7 +4,7 @@ Four layers check the code, from fastest to strictest:
 
 | Layer | Runs | What it checks | Can be skipped? |
 |---|---|---|---|
-| Pre-commit hook | on `git commit`, your machine | Pint (auto-fix), Larastan | yes (`--no-verify`) |
+| Git hooks | on `git commit`, your machine | Pint (auto-fix), Larastan, commit message format | yes (`--no-verify`) |
 | GitHub Actions CI | on push to `develop`, PR to `main` | Pint, Larastan, Vite build, tests, security audit | no |
 | SonarQube Cloud | on every PR and on `main` | security, maintainability, duplication | no |
 | Branch protection | on merge to `main` | CI must pass | no |
@@ -61,14 +61,18 @@ PHPUnit with an in-memory SQLite database (`phpunit.xml`). Currently only Larave
 
 Coverage today is 33% (only empty classes are "covered"). Target 70–80% on real features. Measuring coverage needs the PCOV or Xdebug extension and is not set up in CI yet.
 
-## Pre-commit hook
+## Git hooks
 
-[`.githooks/pre-commit`](../../.githooks/pre-commit) runs on every commit:
+Two hooks run on every `git commit`.
+
+**[`.githooks/pre-commit`](../../.githooks/pre-commit)** checks the code:
 
 1. **Pint** formats the staged PHP files and re-adds them to the commit (lists the files it fixed).
 2. **Larastan** analyses the project. If it finds errors, the commit is blocked.
 
 Tests are not in the hook, to keep commits fast.
+
+**[`.githooks/commit-msg`](../../.githooks/commit-msg)** checks the message (rules in [git-workflow.md](git-workflow.md#commit-messages)). It blocks the commit if the subject has no valid type, starts with a capital letter, ends with a period or a quote, or is longer than 72 characters. Your staged changes are kept: fix the message and commit again.
 
 Enable once per clone:
 

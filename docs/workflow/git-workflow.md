@@ -15,14 +15,14 @@ Never commit directly to `main`. Branch protection blocks it anyway.
 git switch develop
 # ...write code...
 git add .
-git commit -m "feat: add profile page"   # pre-commit hook runs Pint + Larastan
+git commit -m "feat: add profile page"   # hooks run Pint + Larastan, then check the message
 git push                                 # CI runs (nothing is deployed yet)
 ```
 
 ## Releasing to `main` (going live)
 
 1. On GitHub: **Pull requests → New pull request**, base `main` ← compare `develop`.
-2. Write a title (Conventional Commits style) and a description: summary, changes, how to test.
+2. Write a title (Conventional Commits style). GitHub fills the description from [`.github/pull_request_template.md`](../../.github/pull_request_template.md): Summary, Changes, Before deploying, How to test, Checklist. Rules and an example: [`.claude/skills/pull-request/SKILL.md`](../../.claude/skills/pull-request/SKILL.md).
 3. Wait for the checks: **CI / checks** (required) and **SonarCloud Code Analysis**.
 4. Review the **Files changed** tab.
 5. Merge with **Create a merge commit**. To go live, build and deploy `main` in Northflank (see [deployment.md](../setup/live/deployment.md#how-a-deploy-works)). Do not use "Squash and merge": squashing makes `main` and `develop` drift apart and the same commits reappear in the next PR.
@@ -53,6 +53,8 @@ All commits follow [Conventional Commits](https://www.conventionalcommits.org/):
 Rules: imperative mood ("add", not "added"), lowercase, no trailing period, at most 72 characters, and the message must describe what the diff actually does.
 
 Full rules and examples: [`.claude/skills/commit-message/SKILL.md`](../../.claude/skills/commit-message/SKILL.md).
+
+The [`commit-msg` hook](../../.githooks/commit-msg) blocks a commit whose message breaks these rules (see [code-quality.md](code-quality.md#git-hooks)).
 
 ## Branch protection on `main`
 

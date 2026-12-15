@@ -42,7 +42,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/htm
 ./vendor/bin/sail artisan migrate
 ./vendor/bin/sail npm install
 
-# 6. Turn on the pre-commit hook (once per clone)
+# 6. Turn on the git hooks: code checks + commit message (once per clone)
 git config core.hooksPath .githooks
 ```
 

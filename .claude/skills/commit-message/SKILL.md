@@ -42,7 +42,9 @@ Every commit message in this repo follows **Conventional Commits**.
 
 ## Scopes used in this project (optional)
 
-`docker`, `deploy`, `db`, `auth`, `ui`, `api`, `deps`, `ci`, `config`, `hooks`
+`docker`, `deploy`, `setup`, `db`, `auth`, `ui`, `api`, `deps`, `ci`, `config`, `hooks`
+
+Add a new scope only for a new area of the app (e.g. `tasks`, `health`, `finance` once those features exist).
 
 ## How to write the message
 
@@ -51,6 +53,11 @@ Every commit message in this repo follows **Conventional Commits**.
 3. Add a scope only if it makes the message clearer.
 4. Write the subject. Add a body when the reason is not obvious from the subject (for example why a workaround was needed).
 5. Never put secrets, keys, passwords or personal emails in a message.
+6. Check the final message before giving it: the subject must start with a lowercase letter and must not end with a period or a quote. When suggesting a shell command, the closing `"` of `-m "..."` goes right after the last word, with nothing after it.
+
+## Enforcement
+
+The `commit-msg` hook ([`.githooks/commit-msg`](../../../.githooks/commit-msg)) blocks a commit whose subject breaks the format: unknown type, capital first letter, trailing period or quote, more than 72 characters. Git's own merge, revert and fixup messages are allowed. A subject that must start with a proper noun can be reworded (`feat: add BrainHub logo`, not `feat: BrainHub logo`).
 
 ## Examples from this project
 
@@ -61,6 +68,10 @@ fix: trust Northflank proxy so generated URLs use https
 fix(docker): switch to FrankenPHP to fix s6 pid 1 crash on Northflank
 chore: add Larastan (level 5) and pre-commit hook
 docs: add deployment guide
+chore(docker): add Laravel Sail with MySQL for local development
+ci(deps): add dependabot for weekly dependency updates
+feat(deploy): add sentry error tracking for live
+docs(deploy): document free plan limits and when to fix them
 ```
 
 With a body:
@@ -81,3 +92,4 @@ variant runs as a single process without s6.
 | `fixed bug` | past tense, vague | `fix: show error when email is already taken` |
 | `Update app.php` | names a file, not the change | `fix: trust Northflank proxy so generated URLs use https` |
 | `feat: Added login.` | past tense, capital, period | `feat: add login page` |
+| `docs: add guide"` | stray quote copied from `-m "..."` | `docs: add guide` |
