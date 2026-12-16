@@ -2,12 +2,13 @@ name: CI
 
 # When it runs:
 #  - every push to develop
+#  - every pull request into develop
 #  - every pull request into main (this is the check branch protection waits for)
 on:
   push:
     branches: [develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
 
 # A newer push to the same branch/PR cancels the older run (saves minutes)
 concurrency:
