@@ -41,6 +41,9 @@
                             <input id="password" name="password" type="password"
                                 required autocomplete="current-password"
                                 class="mt-2 h-11 w-full rounded-lg border border-slate-300 bg-transparent px-3 focus:border-brand-task focus:outline-none focus:ring-2 focus:ring-brand-task/30 dark:border-slate-700">
+                            @error('password')
+                                <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <label class="flex items-center gap-2 text-sm">
