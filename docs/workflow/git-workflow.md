@@ -4,7 +4,8 @@
 
 | Branch | Purpose |
 |---|---|
-| `develop` | daily work. Every push is checked by CI. Not deployed. |
+| `develop` | daily work and small fixes. Every push is checked by CI. Not deployed. |
+| `feat/<name>` | one bigger feature, e.g. `feat/authentication`. Created from `develop`, merged back with a pull request, then deleted. |
 | `main` | live code. Only changes through a pull request from `develop`; deployed by hand in Northflank. |
 
 Never commit directly to `main`. Branch protection blocks it anyway.
@@ -15,14 +16,33 @@ Never commit directly to `main`. Branch protection blocks it anyway.
 git switch develop
 # ...write code...
 git add .
-git commit -m "feat: add profile page"   # pre-commit hook runs Pint + Larastan
+git commit -m "feat: add profile page"   # hooks run Pint + Larastan, then check the message
 git push                                 # CI runs (nothing is deployed yet)
 ```
+
+## Feature branches
+
+For a bigger feature, use a separate branch so `develop` stays clean:
+
+```bash
+git switch develop && git pull
+git switch -c feat/authentication
+git push -u origin feat/authentication
+```
+
+When it is finished, open a pull request with base `develop` ← compare `feat/authentication`, wait for CI to be green, and merge with **Create a merge commit**. GitHub then deletes its copy of the branch. Delete your local copy:
+
+```bash
+git switch develop && git pull
+git branch -d feat/authentication   # refuses if the work is not merged
+```
+
+CI runs on the pull request, not on pushes to the feature branch before it is open.
 
 ## Releasing to `main` (going live)
 
 1. On GitHub: **Pull requests → New pull request**, base `main` ← compare `develop`.
-2. Write a title (Conventional Commits style) and a description: summary, changes, how to test.
+2. Write a title (Conventional Commits style). GitHub fills the description from [`.github/pull_request_template.md`](../../.github/pull_request_template.md): Summary, Changes, Before deploying, How to test, Checklist. Rules and an example: [`.claude/skills/pull-request/SKILL.md`](../../.claude/skills/pull-request/SKILL.md).
 3. Wait for the checks: **CI / checks** (required) and **SonarCloud Code Analysis**.
 4. Review the **Files changed** tab.
 5. Merge with **Create a merge commit**. To go live, build and deploy `main` in Northflank (see [deployment.md](../setup/live/deployment.md#how-a-deploy-works)). Do not use "Squash and merge": squashing makes `main` and `develop` drift apart and the same commits reappear in the next PR.
@@ -54,6 +74,8 @@ Rules: imperative mood ("add", not "added"), lowercase, no trailing period, at m
 
 Full rules and examples: [`.claude/skills/commit-message/SKILL.md`](../../.claude/skills/commit-message/SKILL.md).
 
+The [`commit-msg` hook](../../.githooks/commit-msg) blocks a commit whose message breaks these rules (see [code-quality.md](code-quality.md#git-hooks)).
+
 ## Branch protection on `main`
 
 GitHub ruleset `protect-main`:
@@ -64,6 +86,24 @@ GitHub ruleset `protect-main`:
 | Block force pushes | on |
 | Require a pull request before merging | on, 0 required approvals (a solo developer cannot approve their own PR; raise this when the team grows) |
 | Require status checks to pass | `checks` (from CI) |
+
+## Branch protection on `develop`
+
+GitHub ruleset `protect-develop`:
+
+| Rule | Setting |
+|---|---|
+| Restrict deletions | on |
+
+Everything else is off, so small fixes can still be pushed directly to `develop`.
+
+## Automatic branch deletion
+
+**Settings → General → Pull Requests → Automatically delete head branches** is on: GitHub deletes a pull request's source branch after the merge.
+
+Releases merge `develop` into `main`, so `develop` is the source branch there. The `protect-develop` ruleset stops GitHub from deleting it. **Do not remove that ruleset while automatic deletion is on.**
+
+If a branch is deleted by mistake, open its pull request and click **Restore branch**.
 
 ## Rules
 

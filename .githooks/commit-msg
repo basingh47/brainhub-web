@@ -1,0 +1,50 @@
+#!/bin/sh
+#
+# Runs automatically on every `git commit`, after the pre-commit hook.
+# Blocks the commit if the first line is not a valid Conventional Commits subject.
+# Rules: .claude/skills/commit-message/SKILL.md
+#
+# Skip in an emergency:  git commit --no-verify
+
+MSG_FILE="$1"
+
+# First line that is not empty and not a git comment
+SUBJECT=$(grep -v '^#' "$MSG_FILE" | sed '/^[[:space:]]*$/d' | head -n 1)
+
+# Messages git writes itself (merge, revert, fixup) are allowed as they are
+case "$SUBJECT" in
+    "Merge "*|"Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+TYPES='feat|fix|refactor|perf|style|test|docs|build|ci|chore|revert'
+ERRORS=""
+
+if ! printf '%s' "$SUBJECT" | grep -Eq "^($TYPES)(\([a-z0-9-]+\))?!?: [^ ]"; then
+    ERRORS="$ERRORS\n   - must start with '<type>: ' or '<type>(<scope>): ', type one of: $(echo $TYPES | tr '|' ' ')"
+fi
+
+DESC=$(printf '%s' "$SUBJECT" | sed -E 's/^[a-z]+(\([^)]*\))?!?: //')
+case "$DESC" in
+    [A-Z]*) ERRORS="$ERRORS\n   - subject must start lowercase ('add', not 'Add')" ;;
+esac
+case "$SUBJECT" in
+    *.)        ERRORS="$ERRORS\n   - no period at the end" ;;
+    *\"|*\'|*\`) ERRORS="$ERRORS\n   - stray quote at the end (check the closing quote of -m \"...\")" ;;
+esac
+
+LENGTH=$(printf '%s' "$SUBJECT" | wc -m)
+if [ "$LENGTH" -gt 72 ]; then
+    ERRORS="$ERRORS\n   - too long: $LENGTH characters (max 72)"
+fi
+
+if [ -n "$ERRORS" ]; then
+    echo "❌ Commit message rejected:"
+    echo "   $SUBJECT"
+    printf "$ERRORS\n"
+    echo ""
+    echo "   Example: feat(auth): add login page"
+    echo "   Your staged changes are kept. Fix the message and commit again."
+    exit 1
+fi
+
+echo "✅ Commit message OK"

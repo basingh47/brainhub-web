@@ -4,8 +4,8 @@ Four layers check the code, from fastest to strictest:
 
 | Layer | Runs | What it checks | Can be skipped? |
 |---|---|---|---|
-| Pre-commit hook | on `git commit`, your machine | Pint (auto-fix), Larastan | yes (`--no-verify`) |
-| GitHub Actions CI | on push to `develop`, PR to `main` | Pint, Larastan, Vite build, tests, security audit | no |
+| Git hooks | on `git commit`, your machine | Pint (auto-fix), Larastan, commit message format | yes (`--no-verify`) |
+| GitHub Actions CI | on push to `develop`, PR to `develop` or `main` | Pint, Larastan, Vite build, tests, security audit | no |
 | SonarQube Cloud | on every PR and on `main` | security, maintainability, duplication | no |
 | Branch protection | on merge to `main` | CI must pass | no |
 
@@ -57,18 +57,22 @@ To raise the level: change `level` in `phpstan.neon`, run it, fix the errors, co
 php artisan test
 ```
 
-PHPUnit with an in-memory SQLite database (`phpunit.xml`). Currently only Laravel's two example tests exist. Write a feature test for every new feature.
+PHPUnit with an in-memory SQLite database (`phpunit.xml`). Write a feature test for every new feature.
 
-Coverage today is 33% (only empty classes are "covered"). Target 70–80% on real features. Measuring coverage needs the PCOV or Xdebug extension and is not set up in CI yet.
+Target: 70–80% coverage on real features (96.5% on 2026-12-16, after the login tests). Measure it locally with `./vendor/bin/sail artisan test --coverage`. It is not set up in CI yet.
 
-## Pre-commit hook
+## Git hooks
 
-[`.githooks/pre-commit`](../../.githooks/pre-commit) runs on every commit:
+Two hooks run on every `git commit`.
+
+**[`.githooks/pre-commit`](../../.githooks/pre-commit)** checks the code:
 
 1. **Pint** formats the staged PHP files and re-adds them to the commit (lists the files it fixed).
 2. **Larastan** analyses the project. If it finds errors, the commit is blocked.
 
 Tests are not in the hook, to keep commits fast.
+
+**[`.githooks/commit-msg`](../../.githooks/commit-msg)** checks the message (rules in [git-workflow.md](git-workflow.md#commit-messages)). It blocks the commit if the subject has no valid type, starts with a capital letter, ends with a period or a quote, or is longer than 72 characters. Your staged changes are kept: fix the message and commit again.
 
 Enable once per clone:
 
@@ -89,7 +93,7 @@ Output appears in the terminal. In VS Code's Source Control view, use **View →
 5. `.env` from `.env.example` + `key:generate`, then `php artisan test`
 6. `composer audit` + `npm audit --audit-level=high`
 
-Triggers: push to `develop` and pull requests into `main`. When a PR is open, one push runs the job twice (`checks (push)` and `checks (pull_request)`); this is expected.
+Triggers: push to `develop` and pull requests into `develop` or `main`. While a PR from `develop` to `main` is open, one push runs the job twice (`checks (push)` and `checks (pull_request)`); this is expected.
 
 When it fails: **Actions** tab → the run → the red step → read the last lines of its log.
 

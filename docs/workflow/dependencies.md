@@ -18,6 +18,19 @@ Config: [`.github/dependabot.yml`](../../.github/dependabot.yml)
 - **Commit messages:** Conventional Commits, e.g. `build(deps): bump laravel/framework from 13.17.0 to 13.18.1` or `ci: bump actions/checkout from 4 to 5`.
 - **Limit:** at most 5 open PRs per ecosystem.
 
+## PHP version limit
+
+`composer.json` has two PHP settings:
+
+| Setting | Meaning |
+|---|---|
+| `require.php`: `^8.3` | PHP versions the project allows (8.3, 8.4, ...) |
+| `config.platform.php`: `8.3.37` | PHP version packages are chosen for |
+
+Without the second one, Composer can pick packages that need a newer PHP than we run. This happened with PHPUnit 13, which needs PHP 8.4.1: the update was merged (PR #4) and then reverted (PR #5).
+
+When upgrading PHP, change `config.platform.php` together with the `Dockerfile`, Sail and CI, then run `./vendor/bin/sail composer update --lock`.
+
 ## Two parts
 
 | Part | What it does | Where it is turned on |
@@ -28,7 +41,7 @@ Config: [`.github/dependabot.yml`](../../.github/dependabot.yml)
 ## Handling a Dependabot PR
 
 1. Wait for CI (Pint, Larastan, build, tests, audit) on the PR.
-2. **Green:** read the title (patch/minor is usually safe), then merge into `develop`.
+2. **Green:** read the title. Patch/minor is usually safe: merge into `develop`. For a major version (12 → 13), read the release notes and check the PHP version it needs first.
 3. **Red:** the update breaks something. Fix it on the PR branch, or close the PR and comment `@dependabot ignore this version`.
 4. After merging, pull `develop` and update your local packages:
 

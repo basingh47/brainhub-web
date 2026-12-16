@@ -2,12 +2,13 @@ name: CI
 
 # When it runs:
 #  - every push to develop
+#  - every pull request into develop
 #  - every pull request into main (this is the check branch protection waits for)
 on:
   push:
     branches: [develop]
   pull_request:
-    branches: [main]
+    branches: [main, develop]
 
 # A newer push to the same branch/PR cancels the older run (saves minutes)
 concurrency:
@@ -22,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # ---------- PHP ----------
       - name: Set up PHP 8.3
@@ -34,7 +35,7 @@ jobs:
           coverage: none
 
       - name: Cache Composer packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.composer/cache/files
           key: composer-${{ hashFiles('composer.lock') }}
@@ -45,7 +46,7 @@ jobs:
 
       # ---------- Frontend ----------
       - name: Set up Node 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm

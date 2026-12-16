@@ -11,7 +11,7 @@ docs/
 │   └── live/               Northflank + Docker
 ├── workflow/               how we work
 │   ├── git-workflow.md     branches, commits, PRs, branch protection
-│   ├── code-quality.md     Pint, Larastan, tests, hook, CI, SonarQube
+│   ├── code-quality.md     Pint, Larastan, tests, git hooks, CI, SonarQube
 │   └── dependencies.md     Dependabot: automatic package updates
 ├── features/               one doc per feature (what it does, how it works)
 └── planning/               plans for upcoming work, before building it

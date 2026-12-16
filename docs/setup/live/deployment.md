@@ -14,11 +14,49 @@ Northflank project "BrainHub" (Northflank Cloud, Europe-West / London, free Deve
 
 Public URL: https://p01--brainhub-web--tmhr9998r6n8.code.run
 
-## Free plan limits
+## Limits and plan
 
-The Developer Sandbox allows up to **2 services, 2 jobs and 1 addon**, with about $20/month of free resources. Northflank says it should not be used for production. Currently used: 1 service, 0 jobs, 1 addon.
+The project runs on Northflank's free **Developer Sandbox**. Northflank says it should not be used for production. Check this section before building a feature that needs a new process, file storage or more resources.
 
-Because there is only one addon, there is **no Redis**: sessions, cache and queues use the database driver.
+### Resources
+
+| Resource | Limit | Used | Effect |
+|---|---|---|---|
+| Services | 2 | 1 (`brainhub-web`) | one left, e.g. for a queue worker |
+| Jobs (cron / one-off) | 2 | 0 | needed for the scheduler |
+| Addons | 1 | 1 (MySQL) | **no Redis**: sessions, cache and queue use the `database` driver |
+| App container | 0.2 vCPU, 512 MB | | fine for a few users, slow under real traffic |
+| Database | 0.2 vCPU, 512 MB, 6 GB storage | | plenty for row data (tasks, expenses, health logs) |
+| Free credit | about $20 / month | | app + database must stay under it |
+
+### Processes
+
+| Process | Status | Needed for |
+|---|---|---|
+| Web server (FrankenPHP) | running | the site |
+| Migrations | run on every container start | schema changes |
+| Queue worker (`queue:work`) | **not running** | emails, background jobs (queued jobs wait forever without it) |
+| Scheduler (`schedule:run` every minute) | **not running** | reminders, daily or monthly summaries |
+
+### Storage
+
+| What | Status |
+|---|---|
+| Container disk | **temporary**: wiped on every deploy and restart |
+| Uploaded files (`storage/app`) | **lost on deploy**: uploads must go to external storage |
+| Database backups | **none yet** |
+
+### When to fix what
+
+| Trigger | Fix | Uses |
+|---|---|---|
+| Before real data | enable a **backup schedule** on `brainhub-db` (addon → Backups) | none |
+| First scheduled task (reminders) | Northflank **cron job** every minute: `php artisan schedule:run` | 1 job |
+| First queued job or email | second service with `php artisan queue:work`, or `queue:work --stop-when-empty` from the scheduler | 1 service or none |
+| First file upload | external storage (Cloudflare R2 or S3) with the `s3` filesystem disk | none |
+| Real users / slow responses | paid Northflank plan or another host | |
+
+Update the **Used** and **Status** columns when one of these is set up.
 
 ## Service: `brainhub-web`
 
@@ -58,7 +96,7 @@ Northflank calls Laravel's built-in health route `/up` (returns 200 when the app
 | Type / version | MySQL 8.4 |
 | Accessibility | Private (only reachable inside the project) |
 | Compute / storage | 0.2 vCPU, 512 MB / 6 GB |
-| Backups | none yet (add a schedule once there is real data) |
+| Backups | none yet (see [Limits and plan](#limits-and-plan)) |
 
 ## Environment variables
 
