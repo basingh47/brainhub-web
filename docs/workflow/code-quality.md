@@ -5,7 +5,7 @@ Four layers check the code, from fastest to strictest:
 | Layer | Runs | What it checks | Can be skipped? |
 |---|---|---|---|
 | Git hooks | on `git commit`, your machine | Pint (auto-fix), Larastan, commit message format | yes (`--no-verify`) |
-| GitHub Actions CI | on push to `develop`, PR to `main` | Pint, Larastan, Vite build, tests, security audit | no |
+| GitHub Actions CI | on push to `develop`, PR to `develop` or `main` | Pint, Larastan, Vite build, tests, security audit | no |
 | SonarQube Cloud | on every PR and on `main` | security, maintainability, duplication | no |
 | Branch protection | on merge to `main` | CI must pass | no |
 
@@ -93,7 +93,7 @@ Output appears in the terminal. In VS Code's Source Control view, use **View →
 5. `.env` from `.env.example` + `key:generate`, then `php artisan test`
 6. `composer audit` + `npm audit --audit-level=high`
 
-Triggers: push to `develop` and pull requests into `main`. When a PR is open, one push runs the job twice (`checks (push)` and `checks (pull_request)`); this is expected.
+Triggers: push to `develop` and pull requests into `develop` or `main`. While a PR from `develop` to `main` is open, one push runs the job twice (`checks (push)` and `checks (pull_request)`); this is expected.
 
 When it fails: **Actions** tab → the run → the red step → read the last lines of its log.
 

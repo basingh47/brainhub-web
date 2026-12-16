@@ -73,6 +73,26 @@ git config core.hooksPath .githooks
 | Reset the database | `./vendor/bin/sail artisan migrate:fresh` |
 | Delete containers **and** database data | `./vendor/bin/sail down -v` |
 
+## Which Composer to use
+
+Always run Composer through Sail:
+
+```bash
+./vendor/bin/sail composer <command>   # yes
+composer <command>                     # no: this is your machine's own Composer
+```
+
+They are two separate programs. The one on your machine can be a different version and use a different PHP. Each Composer version writes `composer.lock` slightly differently, so mixing them adds unrelated changes to the diff.
+
+| Task | Command (after `./vendor/bin/sail`) | Changes package versions? |
+|---|---|---|
+| Install what the lock file says (after `git pull`) | `composer install` | no |
+| Add a package | `composer require vendor/package` | adds the new one |
+| Refresh the lock file after editing `composer.json` settings | `composer update --lock` | no |
+| Upgrade every package | `composer update` | **yes, all of them**: only on purpose |
+
+Before committing, run `git diff --stat`. Commit `composer.json` and `composer.lock` together.
+
 ## Working inside the container
 
 ```bash
@@ -110,6 +130,8 @@ Tests use an **in-memory SQLite** database (set in `phpunit.xml`), not MySQL. Th
 | `port is already allocated` | Another program uses the port. Change `APP_PORT`, `VITE_PORT` or `FORWARD_DB_PORT` in `.env`, then `down` / `up -d` |
 | Page loads without styles | Run `./vendor/bin/sail npm run dev` (or `npm run build` once) |
 | `Permission denied` on a file | Check "User ID and file ownership" above |
+| Composer: `curl error 28` / `Failed to connect to repo.packagist.org` | Usually a temporary network problem. Wait a minute and run the same command again. Still failing: `down`, then `up -d` |
+| Composer: `lock file is not up to date` | `composer.json` changed without the lock file. Run `./vendor/bin/sail composer update --lock` |
 | Database connection refused | Wait until `./vendor/bin/sail ps` shows mysql as `healthy` |
 
 Optional alias, to type `sail` instead of `./vendor/bin/sail`. It goes in your own `~/.bashrc`, not in the repo:
