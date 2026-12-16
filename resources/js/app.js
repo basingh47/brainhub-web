@@ -17,3 +17,24 @@ if (countdown) {
     update();
     setInterval(update, 1000);
 }
+
+// Theme switch: Light / Dark / Auto, remembered in this browser.
+const themeButtons = document.querySelectorAll('[data-theme-option]');
+
+const showTheme = () => {
+    const choice = window.applyTheme?.();
+
+    themeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.themeOption === choice)));
+};
+
+themeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        localStorage.setItem('theme', button.dataset.themeOption);
+        showTheme();
+    });
+});
+
+// On Auto, follow the device when it changes.
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', showTheme);
+
+showTheme();

@@ -3,6 +3,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* dark: classes follow the theme switch (components/layout.blade.php) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
@@ -14,7 +17,7 @@
     --color-brand-health: #e11d48;
     --color-brand-money: #059669;
 
-    /* Login page animations (components/brand-panel.blade.php) */
+    /* Login page animations (auth/login.blade.php) */
     --animate-draw: draw 8s ease-in-out infinite both;
     --animate-fade-up: fade-up 0.6s ease-out both;
 
