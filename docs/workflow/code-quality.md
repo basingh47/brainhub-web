@@ -57,9 +57,9 @@ To raise the level: change `level` in `phpstan.neon`, run it, fix the errors, co
 php artisan test
 ```
 
-PHPUnit with an in-memory SQLite database (`phpunit.xml`). Currently only Laravel's two example tests exist. Write a feature test for every new feature.
+PHPUnit with an in-memory SQLite database (`phpunit.xml`). Write a feature test for every new feature.
 
-Coverage today is 33% (only empty classes are "covered"). Target 70–80% on real features. Measuring coverage needs the PCOV or Xdebug extension and is not set up in CI yet.
+Target: 70–80% coverage on real features (96.5% on 2026-12-16, after the login tests). Measure it locally with `./vendor/bin/sail artisan test --coverage`. It is not set up in CI yet.
 
 ## Git hooks
 

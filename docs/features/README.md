@@ -6,4 +6,4 @@ Start from [`_template.md`](_template.md).
 
 | Feature | Status | Doc |
 |---|---|---|
-| _none yet_ | | |
+| Authentication (website login) | In progress | [authentication.md](authentication.md) |
