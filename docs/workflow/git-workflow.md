@@ -4,7 +4,8 @@
 
 | Branch | Purpose |
 |---|---|
-| `develop` | daily work. Every push is checked by CI. Not deployed. |
+| `develop` | daily work and small fixes. Every push is checked by CI. Not deployed. |
+| `feat/<name>` | one bigger feature, e.g. `feat/authentication`. Created from `develop`, merged back with a pull request, then deleted. |
 | `main` | live code. Only changes through a pull request from `develop`; deployed by hand in Northflank. |
 
 Never commit directly to `main`. Branch protection blocks it anyway.
@@ -18,6 +19,25 @@ git add .
 git commit -m "feat: add profile page"   # hooks run Pint + Larastan, then check the message
 git push                                 # CI runs (nothing is deployed yet)
 ```
+
+## Feature branches
+
+For a bigger feature, use a separate branch so `develop` stays clean:
+
+```bash
+git switch develop && git pull
+git switch -c feat/authentication
+git push -u origin feat/authentication
+```
+
+When it is finished, open a pull request with base `develop` ← compare `feat/authentication`, wait for CI to be green, and merge with **Create a merge commit**. GitHub then deletes its copy of the branch. Delete your local copy:
+
+```bash
+git switch develop && git pull
+git branch -d feat/authentication   # refuses if the work is not merged
+```
+
+CI runs on the pull request, not on pushes to the feature branch before it is open.
 
 ## Releasing to `main` (going live)
 
@@ -66,6 +86,24 @@ GitHub ruleset `protect-main`:
 | Block force pushes | on |
 | Require a pull request before merging | on, 0 required approvals (a solo developer cannot approve their own PR; raise this when the team grows) |
 | Require status checks to pass | `checks` (from CI) |
+
+## Branch protection on `develop`
+
+GitHub ruleset `protect-develop`:
+
+| Rule | Setting |
+|---|---|
+| Restrict deletions | on |
+
+Everything else is off, so small fixes can still be pushed directly to `develop`.
+
+## Automatic branch deletion
+
+**Settings → General → Pull Requests → Automatically delete head branches** is on: GitHub deletes a pull request's source branch after the merge.
+
+Releases merge `develop` into `main`, so `develop` is the source branch there. The `protect-develop` ruleset stops GitHub from deleting it. **Do not remove that ruleset while automatic deletion is on.**
+
+If a branch is deleted by mistake, open its pull request and click **Restore branch**.
 
 ## Rules
 

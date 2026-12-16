@@ -67,7 +67,7 @@ Use these project skills (in `.claude/skills/`) instead of improvising:
 
 ## Git
 
-- **Branches:** work on `develop`. `main` only receives changes through a PR from `develop`. Never commit directly to `main`.
+- **Branches:** small fixes on `develop`; bigger features on `feat/<name>`, created from `develop` and merged back with a PR. `main` only receives changes through a PR from `develop`. Never commit directly to `main`.
 - **Deploys:** live deploys only from `main`, started by hand in Northflank (CI/CD off). Pushing to `develop` never deploys.
 - **Commits:** Conventional Commits, `<type>(<optional scope>): <subject>`: imperative, lowercase, no trailing period or quote, at most 72 characters, describes what the diff does, one logical change per commit. Rules: `commit-message` skill.
 - **Pull requests:** title in commit-subject format; description with the sections of `.github/pull_request_template.md`; merge with **Create a merge commit**, never squash. Rules: `pull-request` skill.
