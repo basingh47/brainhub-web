@@ -41,6 +41,8 @@ CI runs on the pull request, not on pushes to the feature branch before it is op
 
 ## Releasing to `main` (going live)
 
+Follow the [release checklist](#release-checklist) for every release. How to make the pull request:
+
 1. On GitHub: **Pull requests → New pull request**, base `main` ← compare `develop`.
 2. Write a title (Conventional Commits style). GitHub fills the description from [`.github/pull_request_template.md`](../../.github/pull_request_template.md): Summary, Changes, Before deploying, How to test, Checklist. Rules and an example: [`.claude/skills/pull-request/SKILL.md`](../../.claude/skills/pull-request/SKILL.md).
 3. Wait for the checks: **CI / checks** (required) and **SonarCloud Code Analysis**.
@@ -51,6 +53,41 @@ CI runs on the pull request, not on pushes to the feature branch before it is op
 ```bash
 git switch main && git pull && git switch develop
 ```
+
+### Release checklist
+
+Copy this for every release and tick it off in order.
+
+**Before the PR, on `develop`**
+
+- [ ] Everything for this release is merged into `develop` and CI is green
+- [ ] Choose the version number (table below)
+- [ ] Add the new version at the top of [`CHANGELOG.md`](../../CHANGELOG.md), commit and push. Check on GitHub that it is on `develop`
+
+**The PR**
+
+- [ ] Open the PR `develop` → `main`, wait for green CI, merge with **Create a merge commit**
+- [ ] `develop` still exists after the merge
+
+**Go live**
+
+- [ ] Build and deploy the latest `main` commit in Northflank
+- [ ] Do the steps from "Before deploying" in the PR and check the live site ([how](../setup/live/deployment.md#checking-a-deploy))
+
+**Tag and release, after live works**
+
+- [ ] GitHub → **Releases → Create a new release**: new tag `vX.Y.Z`, target **`main`**, title `vX.Y.Z: <main change>`, one or two sentences and a link to `CHANGELOG.md`. Label it **Pre-release** while the version is `0.x`
+- [ ] Add one line to the **Releases** table in the README of the BrainHub hub repo, and update its roadmap
+
+### Version numbers
+
+| Change | Example |
+|---|---|
+| Bug or security fix | `v0.1.0` → `v0.1.1` |
+| New feature | `v0.1.1` → `v0.2.0` |
+| Tasks, routine and countdown all work | `v1.0.0` |
+
+A PR with only docs, tests or CI changes needs no version, tag or release. Never move or reuse a tag that is already published: make a new version instead.
 
 ## Commit messages
 
