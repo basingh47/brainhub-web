@@ -4,7 +4,7 @@
 |---|---|
 | Status | In progress: website login done, API and app login to do |
 | Plan | `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 
 ## What it does
 
@@ -27,10 +27,11 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 
 | Route | Goes to | Who |
 |---|---|---|
-| `GET /login` | `LoginController@create`: shows the form | logged out |
-| `POST /login` | `LoginController@store`: checks the password | logged out |
+| `GET /` | redirects to `/dashboard`, which sends logged-out visitors to `/login` | everyone |
+| `GET /login` | `LoginController@showLoginForm`: shows the form | logged out |
+| `POST /login` | `LoginController@login`: checks the password | logged out |
 | `GET /dashboard` | `DashboardController` | logged in |
-| `POST /logout` | `LoginController@destroy` | logged in |
+| `POST /logout` | `LoginController@logout` | logged in |
 
 - **Login:** `Auth::attempt()` compares the password with the stored hash. After a correct login the session ID is renewed.
 - **Session:** stored in the `sessions` table. It ends after 120 minutes without activity.
@@ -59,7 +60,7 @@ It asks for name, email and password (at least 12 characters, typed twice). Loca
 
 ## Permissions
 
-Logged-out visitors can only open the home page and the login page. No roles: each user will only see their own data.
+Logged-out visitors can only open the login page; the home page (`/`) sends them there. No roles: each user will only see their own data.
 
 ## Tests
 
