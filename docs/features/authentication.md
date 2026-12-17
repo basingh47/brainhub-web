@@ -68,7 +68,7 @@ Logged-out visitors can only open the login page; the home page (`/`) sends them
 
 | Group | Covers |
 |---|---|
-| Log in | page opens, right password, wrong password, unknown email, empty fields |
+| Log in | first page leads to login, page opens, right password, wrong password, unknown email, empty fields |
 | Remember me | cookie only when the box is ticked |
 | Limit | 6th try blocked, works again after a minute |
 | Dashboard and log out | private page needs login, logged-in user skips login, greeting and date in Indian time, logout |
