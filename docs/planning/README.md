@@ -6,6 +6,7 @@ Start from [`_template.md`](_template.md).
 
 | Plan | Status | Doc |
 |---|---|---|
-| _none yet_ | | |
+| Daily tasks v1 (design) | Draft | [daily-tasks/](daily-tasks/README.md) |
 
 Status values: `Draft` → `Approved` → `In progress` → `Done` (or `Dropped`).
+| Countdown v1 (design) | Draft | [countdown/](countdown/README.md) |
