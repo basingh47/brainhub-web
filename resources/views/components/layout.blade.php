@@ -5,7 +5,7 @@
     // 'route' => null means the page does not exist yet: shown as "Soon", not clickable
     $links = [
         ['label' => 'Today', 'route' => 'dashboard'],
-        ['label' => 'Tasks', 'route' => null],
+        ['label' => 'Tasks', 'route' => 'tasks.index'],
         ['label' => 'Routine', 'route' => null],
         ['label' => 'Countdown', 'route' => null],
     ];
