@@ -16,6 +16,13 @@ class LoginTest extends TestCase
 
     // ---------- Log in ----------
 
+    public function test_first_page_leads_a_logged_out_visitor_to_login(): void
+    {
+        $this->get('/')->assertRedirect('/dashboard');
+
+        $this->followingRedirects()->get('/')->assertOk()->assertSee('Welcome back');
+    }
+
     public function test_login_page_opens(): void
     {
         $this->get('/login')->assertOk()->assertSee('Welcome back');

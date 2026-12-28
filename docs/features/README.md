@@ -6,4 +6,5 @@ Start from [`_template.md`](_template.md).
 
 | Feature | Status | Doc |
 |---|---|---|
-| Authentication (website login) | In progress | [authentication.md](authentication.md) |
+| Authentication (website and API login) | In progress | [authentication.md](authentication.md) |
+| Daily tasks | In progress | [daily-tasks.md](daily-tasks.md) |

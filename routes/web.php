@@ -2,22 +2,21 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// First page: the dashboard, which sends logged-out visitors to the login page
+Route::redirect('/', '/dashboard');
+
+// Logged-out visitors only
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [LoginController::class, 'login']);
 });
 
-// Shows the page
-Route::get('/login', [LoginController::class, 'create'])
-    ->middleware('guest')
-    ->name('login');
-
-// Checks the password
-Route::post('/login', [LoginController::class, 'store'])
-    ->middleware('guest');
-
+// Logged-in users only
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::resource('tasks', TaskController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });

@@ -13,13 +13,13 @@ use Illuminate\View\View;
 class LoginController extends Controller
 {
     // Show the login page
-    public function create(): View
+    public function showLoginForm(): View
     {
         return view('auth.login');
     }
 
     // Check the email and password
-    public function store(Request $request): RedirectResponse
+    public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -55,7 +55,7 @@ class LoginController extends Controller
     }
 
     // Log out
-    public function destroy(Request $request): RedirectResponse
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
 

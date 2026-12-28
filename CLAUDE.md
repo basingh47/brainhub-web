@@ -73,6 +73,9 @@ Use these project skills (in `.claude/skills/`) instead of improvising:
 - **Pull requests:** title in commit-subject format; description with the sections of `.github/pull_request_template.md`; merge with **Create a merge commit**, never squash. Rules: `pull-request` skill.
 - **Hooks** (`.githooks/`, enabled with `git config core.hooksPath .githooks`): `pre-commit` runs Pint (auto-fix) and Larastan; `commit-msg` blocks messages that break the format.
 - The user commits and pushes; suggest the commands instead of running them.
+- **Releases:** every `develop` → `main` PR that changes the app needs a version, a `CHANGELOG.md` entry, a tag and a GitHub release. Steps: "Release checklist" in `docs/workflow/git-workflow.md`.
+  - When the user asks for a PR to `main`: first check that `CHANGELOG.md` on `origin/develop` has the new version. If not, say so and write it before giving the PR text.
+  - When a PR to `main` is merged: show the remaining checklist items (deploy, live checks, tag and release, hub README) and remind the user until they are done. Check what git can show (`git ls-remote --tags origin`) instead of assuming.
 
 ## Documentation
 
@@ -85,6 +88,7 @@ Project docs live in `docs/`. Read `docs/README.md` first: it defines the struct
 | `docs/workflow/` | git workflow, code quality, git hooks, CI, Dependabot |
 | `docs/features/` | one doc per feature (`<feature-name>.md`) |
 | `docs/planning/` | plans written before building a feature |
+| `CHANGELOG.md` | release notes, newest version first |
 
 - **Before building a feature**, check `docs/planning/` and `docs/features/`, and the limits in `docs/setup/live/deployment.md` (queue worker, scheduler, file storage).
 - **When asked to plan a feature**, write `docs/planning/<feature-name>.md` from `docs/planning/_template.md`.
