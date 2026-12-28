@@ -2,6 +2,42 @@
 
 Newest release first. Versions are `0.x` until daily tasks, routine and countdown all work.
 
+## v0.2.0: daily tasks (2026-12-28)
+
+Your to-do list is here. Add tasks on the website and tick them off. The phone app can use the same tasks in a later app version.
+
+### New
+
+- **Tasks page:** add a task, tick it off, untick it or delete it. Newest tasks come first
+- **Completed:** ticked tasks move to their own section, which you can open and close
+- **Progress:** see how many tasks are left and done, with a progress bar
+- **API for the phone app:** log in with a token and use the same tasks
+
+### Changed
+
+- The home page now opens your dashboard, or the login page when you are logged out
+
+### Security
+
+- Everyone only sees and changes their own tasks
+- API login is limited to 5 requests per minute
+- Carbon updated to 3.17.0, which fixes the security problems announced on 2026-12-26
+
+### Not included yet
+
+- Tasks on the dashboard card
+- Undo after deleting a task: delete works straight away, without asking
+- Dates and editing a task
+- Login and tasks in the phone app
+- Resetting a forgotten password
+
+### For developers
+
+- Two new tables, `tasks` and `personal_access_tokens`: the migrations run when the container starts
+- No new environment variables are required
+- New package: Laravel Sanctum
+- How tasks work: [docs/features/daily-tasks.md](docs/features/daily-tasks.md)
+
 ## v0.1.0: login and dashboard (2026-12-16)
 
 The first release of the BrainHub website. You can log in and open your own dashboard. Daily tasks come next.

@@ -1,10 +1,10 @@
-# Feature: authentication (website login)
+# Feature: authentication (website and API login)
 
 | | |
 |---|---|
-| Status | In progress: website login done, API and app login to do |
+| Status | In progress: website and API login done, app login to do |
 | Plan | `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-28 |
 
 ## What it does
 
@@ -19,8 +19,8 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 | `user:create` command | ✅ Done |
 | Dashboard with top navigation, light/dark theme | ✅ Done (cards are empty until their features exist) |
 | Tests for all of the above | ✅ Done |
+| API login with Sanctum tokens | ✅ Done, tests to do |
 | Set a new password for an existing account (manual password reset) | ⬜ To do |
-| API login with Sanctum tokens | ⬜ To do |
 | App login (`brainhub-app`) | ⬜ To do |
 
 ## How it works
@@ -40,6 +40,20 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 - **Error message:** the same for a wrong password and an unknown email, so nobody can find out which emails have an account.
 - **Route names:** only the `GET` route is named `login`. Two routes with the same name make `route:cache` fail, and live runs it on every start.
 - **Views:** `auth/login.blade.php`, `dashboard.blade.php`, and `components/layout.blade.php` (the frame of every page).
+
+## API login
+
+For the phone app: a token instead of a session.
+
+| Route | Does | Token |
+|---|---|---|
+| `POST /api/login` | checks `email`, `password` and `device_name`, answers with `token` and `user` | no |
+| `GET /api/user` | the logged-in user | yes |
+| `POST /api/logout` | deletes this token | yes |
+
+- The app sends the token with every request: `Authorization: Bearer <token>`.
+- Tokens are stored hashed in `personal_access_tokens`, one per login. They do not expire; logging out deletes them.
+- Login is limited to 5 requests per minute per IP address, correct logins included.
 
 ## Create an account
 
