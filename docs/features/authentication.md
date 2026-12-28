@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In progress: website and API login done, app login merged in `brainhub-app`; API tests and new password to do |
-| Plan | `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
+| Plan | [design](../planning/authentication/README.md); full plan in `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-28 |
 
 ## What it does

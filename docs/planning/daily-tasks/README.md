@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | 📝 Planning |
+| Status | Building: page and API live (v0.2.0), tests and dashboard card to do |
 | Full plan | [BrainHub hub: daily-tasks v1 plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/daily-tasks/v1/plan.md) (goal, scope, data, steps) |
 
 This folder holds the **design** for this repo. The plan and the decisions live in the hub; this copy shows what to build here.
