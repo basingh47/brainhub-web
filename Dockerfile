@@ -21,7 +21,7 @@ RUN npm run build
 # Single process, no s6-overlay: works on platforms (like Northflank)
 # that wrap the container entrypoint so it is not PID 1.
 ############################################
-FROM serversideup/php:8.3-frankenphp
+FROM serversideup/php:8.6-frankenphp
 
 # Extra PHP extensions (pdo_mysql, pdo_pgsql, zip, opcache, redis are already included)
 USER root
