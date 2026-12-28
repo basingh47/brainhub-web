@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In progress: website page and API done, dashboard card and phone app to do |
+| Status | In progress: website page and API done, phone app merged in `brainhub-app`; tests and dashboard card to do |
 | Plan | [design](../planning/daily-tasks/README.md); full plan in `docs/planning/daily-tasks/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-28 |
 
@@ -53,7 +53,7 @@ None yet. To write: add, tick, delete, empty title, logged out, another user's t
 
 ## Known limitations
 
-- **No Undo:** the design has a "Task deleted · UNDO" message. The website skips it for now, and delete does not ask first.
-- The dashboard card "Today's tasks" does not show tasks yet.
+- **No Undo:** the design has a "Task deleted · UNDO" message. The website skips it for now, and delete does not ask first. The phone app has it.
+- The dashboard card "Today's tasks" links to the Tasks page but does not list tasks yet.
 - No dates yet, so the progress bar counts every task ever completed.
 - A title cannot be edited.

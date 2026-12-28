@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In progress: website and API login done, app login to do |
+| Status | In progress: website and API login done, app login merged in `brainhub-app`; API tests and new password to do |
 | Plan | `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-28 |
 
@@ -21,7 +21,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 | Tests for all of the above | ✅ Done |
 | API login with Sanctum tokens | ✅ Done, tests to do |
 | Set a new password for an existing account (manual password reset) | ⬜ To do |
-| App login (`brainhub-app`) | ⬜ To do |
+| App login (`brainhub-app`) | ✅ Merged, see `brainhub-app/docs/features/authentication.md` |
 
 ## How it works
 
