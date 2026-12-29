@@ -7,7 +7,7 @@
         ['label' => 'Today', 'route' => 'dashboard'],
         ['label' => 'Tasks', 'route' => 'tasks.index'],
         ['label' => 'Routine', 'route' => null],
-        ['label' => 'Day count', 'route' => null],
+        ['label' => 'Day count', 'route' => 'day-count.index'],
     ];
 @endphp
 <!DOCTYPE html>
@@ -82,6 +82,11 @@
             </header>
 
             <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+                {{-- Message after saving or deleting: ->with('success', '...') in a controller. Shows once --}}
+                @if (session('success'))
+                    <p role="status" class="mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300">✓ {{ session('success') }}</p>
+                @endif
+
                 {{ $slot }}
             </main>
         @else

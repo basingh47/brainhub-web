@@ -1,0 +1,76 @@
+# Feature: day count
+
+| | |
+|---|---|
+| Status | In progress: website page works; API, dashboard card and tests to do |
+| Plan | [design](../planning/day-count/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
+| Last updated | 2026-12-29 |
+
+## What it does
+
+Counts the days to or from a date. **Days left** counts down to something coming (a trip, a birthday) and can repeat every year. **Days since** counts up from something that happened (started the gym). The nearest dates come first, and dates that are over move to "Passed". Each user only sees their own dates.
+
+## Screenshots
+
+Sample data, taken on 2026-12-29.
+
+### The page
+
+![Day count page with cards for coming dates and days since](images/day-count/page.png)
+
+### Add and edit
+
+The same window for both. Edit opens it filled in.
+
+![Edit window filled in with the Goa trip](images/day-count/edit.png)
+
+### Error message
+
+The window stays open and keeps what was typed.
+
+![New date window with an error under the date](images/day-count/error.png)
+
+### Delete
+
+![Popup asking to confirm the delete](images/day-count/delete.png)
+
+## How it works
+
+### Website (login needed)
+
+| Route | Goes to |
+|---|---|
+| `GET /day-count` | `DayCountController@index`: the page |
+| `GET /day-count?add=1` | the same page with an empty window |
+| `GET /day-count?edit={id}` | the same page with the window filled in |
+| `POST /day-count` | `DayCountController@store`: add |
+| `PATCH /day-count/{id}` | `DayCountController@update`: edit |
+| `DELETE /day-count/{id}` | `DayCountController@destroy` |
+
+- **Table:** `day_counts` (`user_id`, `name`, `emoji`, `date`, `type`, `repeats_yearly`, timestamps, `deleted_at`).
+- **Counting:** `next_date` and `days` are calculated in the `DayCount` model and not stored. "Today" is the date in `config('app.display_timezone')`, not UTC.
+- **Yearly dates:** move to the next time they come. 29 February becomes 28 February in other years.
+- **Rules:** `DayCountRequest`, the same for add and edit. "Days since" needs today or a past date, and never repeats.
+- **Add and edit window:** opened by the address, so it is still open after an error. No JavaScript.
+- **Delete popup:** the HTML `popover` attribute, one per card. No JavaScript.
+- **Success message:** "Date added.", "Date saved." or "Date deleted.", sent with `->with('success', ...)` and shown once by the layout, so any page can use it.
+- **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
+- **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `form` (the window).
+
+## Configuration
+
+None.
+
+## Permissions
+
+Logged-in users only. `DayCountPolicy` allows editing and deleting only by the owner; the page only loads the user's own dates.
+
+## Tests
+
+None yet. To write: counting (today, yearly, 29 February), add, edit, delete, wrong input, logged out, another user's date.
+
+## Known limitations
+
+- A date in the "Today" banner has Edit but no Delete.
+- The count is always in days, not weeks, months or years.
+- No API, app screen or dashboard card yet.
