@@ -7,7 +7,7 @@
         ['label' => 'Today', 'route' => 'dashboard'],
         ['label' => 'Tasks', 'route' => 'tasks.index'],
         ['label' => 'Routine', 'route' => null],
-        ['label' => 'Countdown', 'route' => null],
+        ['label' => 'Day count', 'route' => null],
     ];
 @endphp
 <!DOCTYPE html>
