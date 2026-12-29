@@ -10,7 +10,7 @@ The website, API and database of BrainHub, my personal app for organising life. 
 |---|---|---|
 | [Authentication](docs/features/authentication.md) | ✅ | ✅ |
 | [Daily tasks](docs/features/daily-tasks.md) | ✅ | ✅ |
-| Routine, countdown | ⬜ | ⬜ |
+| Routine, day count | ⬜ | ⬜ |
 
 Release notes: [CHANGELOG.md](CHANGELOG.md). What comes next: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
 

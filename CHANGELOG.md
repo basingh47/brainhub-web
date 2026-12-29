@@ -1,6 +1,6 @@
 # BrainHub release notes
 
-Newest release first. Versions are `0.x` until daily tasks, routine and countdown all work.
+Newest release first. Versions are `0.x` until daily tasks, routine and day count all work.
 
 ## v0.2.0: daily tasks (2026-12-28)
 
