@@ -47,13 +47,14 @@ The window stays open and keeps what was typed.
 | `PATCH /day-count/{id}` | `DayCountController@update`: edit |
 | `DELETE /day-count/{id}` | `DayCountController@destroy` |
 
-- **Table:** `day_counts` (`user_id`, `name`, `emoji`, `date`, `type`, `repeats_yearly`, timestamps, `deleted_at`).
+- **Table:** `day_counts` (`user_id`, `name`, `emoji`, `date`, `type`, `format`, `repeats_yearly`, timestamps, `deleted_at`).
 - **Counting:** `next_date` and `days` are calculated in the `DayCount` model and not stored. "Today" is the date in `config('app.display_timezone')`, not UTC.
+- **Show as:** `format` is `days` (default), `weeks`, `months` or `years`. `DayCount::countParts()` turns the count into parts, like 1 month 7 days, with real calendar months and without zeros.
 - **Yearly dates:** move to the next time they come. 29 February becomes 28 February in other years.
 - **Rules:** `DayCountRequest`, the same for add and edit. "Days since" needs today or a past date, and never repeats.
 - **Add and edit window:** opened by the address, so it is still open after an error. No JavaScript.
 - **Delete popup:** the HTML `popover` attribute, one per card. No JavaScript.
-- **Success message:** "Date added.", "Date saved." or "Date deleted.", sent with `->with('success', ...)` and shown once by the layout, so any page can use it.
+- **Success message:** "Date added.", "Date saved." or "Date deleted.", sent with `->with('success', ...)` and shown once by the layout at the top right, just below the menu, so any page can use it. It goes away after 5 seconds, with CSS only.
 - **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
 - **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `form` (the window).
 
@@ -72,5 +73,4 @@ None yet. To write: counting (today, yearly, 29 February), add, edit, delete, wr
 ## Known limitations
 
 - A date in the "Today" banner has Edit but no Delete.
-- The count is always in days, not weeks, months or years.
 - No API, app screen or dashboard card yet.

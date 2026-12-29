@@ -3,6 +3,7 @@
     $input = 'mt-2 h-11 w-full rounded-lg border border-slate-300 bg-transparent px-3 focus:border-brand-day-count focus:outline-none focus:ring-2 focus:ring-brand-day-count/30 dark:border-slate-600';
     // After an error, old() keeps what was typed. An unticked box sends nothing, so repeat needs its own check
     $type = old('type', $editing->type ?? 'left');
+    $format = old('format', $editing->format ?? 'days');
     $repeats = session()->hasOldInput() ? old('repeats_yearly') : $editing?->repeats_yearly;
 @endphp
 
@@ -50,6 +51,18 @@
                         <p class="mt-1 text-sm text-brand-health dark:text-rose-400">{{ $message }}</p>
                     @enderror
                 </div>
+            </div>
+
+            <div>
+                <label for="format" class="block text-sm font-medium">Show as</label>
+                <select id="format" name="format" class="{{ $input }}">
+                    @foreach (['days' => 'Days', 'weeks' => 'Weeks and days', 'months' => 'Months and days', 'years' => 'Years, months and days'] as $value => $label)
+                        <option value="{{ $value }}" class="dark:bg-slate-800" @selected($format === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                @error('format')
+                    <p class="mt-1 text-sm text-brand-health dark:text-rose-400">{{ $message }}</p>
+                @enderror
             </div>
 
             {{-- Hidden when "Days since" is chosen --}}

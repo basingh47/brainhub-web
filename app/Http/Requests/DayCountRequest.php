@@ -23,6 +23,7 @@ class DayCountRequest extends FormRequest
             'name' => 'required|string|max:255',
             'emoji' => 'nullable|string|max:32',
             'type' => 'required|in:left,since',
+            'format' => 'required|in:days,weeks,months,years',
             'date' => ['required', 'date_format:Y-m-d', Rule::when($this->input('type') === 'since', "before_or_equal:$today")],
             'repeats_yearly' => 'boolean',
         ];

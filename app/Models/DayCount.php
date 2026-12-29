@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
-#[Fillable(['name', 'emoji', 'date', 'type', 'repeats_yearly'])]
+#[Fillable(['name', 'emoji', 'date', 'type', 'format', 'repeats_yearly'])]
 class DayCount extends Model
 {
     /** @use HasFactory<DayCountFactory> */
@@ -68,6 +68,30 @@ class DayCount extends Model
         return Attribute::get(fn () => $this->type === 'since'
             ? (int) $this->date->diffInDays($this->today())
             : (int) $this->today()->diffInDays($this->next_date));
+    }
+
+    /**
+     * The count in the chosen format, like ['month' => 1, 'day' => 7].
+     *
+     * @return array<string, int>
+     */
+    public function countParts(): array
+    {
+        $days = abs($this->days);
+
+        // From the earlier date to the later one
+        $dates = collect([$this->today(), $this->next_date])->sort()->values();
+        $diff = $dates[0]->diff($dates[1]);
+
+        $parts = match ($this->format) {
+            'weeks' => ['week' => intdiv($days, 7), 'day' => $days % 7],
+            'months' => ['month' => $diff->y * 12 + $diff->m, 'day' => $diff->d],
+            'years' => ['year' => $diff->y, 'month' => $diff->m, 'day' => $diff->d],
+            default => ['day' => $days],
+        };
+
+        // Leave out zeros: "5 weeks", not "5 weeks 0 days"
+        return array_filter($parts) ?: ['day' => 0];
     }
 
     // Today's date in India, not UTC

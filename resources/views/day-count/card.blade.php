@@ -13,8 +13,12 @@
     </div>
 
     <p class="mt-3 text-slate-600 dark:text-slate-400">
-        <span class="font-display text-5xl font-bold text-brand-ink dark:text-white">{{ abs($dayCount->days) }}</span>
-        {{ abs($dayCount->days) === 1 ? 'day' : 'days' }}{{ $dayCount->days < 0 ? ' ago' : '' }}
+        {{-- 38 days, or 1 month 7 days: depends on "Show as" --}}
+        @foreach ($dayCount->countParts() as $unit => $number)
+            <span class="font-display text-5xl font-bold text-brand-ink not-first:ml-2 dark:text-white">{{ $number }}</span>
+            {{ Str::plural($unit, $number) }}
+        @endforeach
+        {{ $dayCount->days < 0 ? 'ago' : '' }}
     </p>
     <h3 class="mt-2 font-medium break-words">{{ $dayCount->name }}</h3>
     <p class="text-sm text-slate-600 dark:text-slate-400">
