@@ -40,12 +40,9 @@
                         class="size-5 shrink-0 cursor-pointer rounded-md border-2 border-indigo-300 hover:border-brand-task focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-task dark:border-indigo-400"></button>
                 </form>
                 <span class="min-w-0 flex-1 break-words">{{ $task->title }}</span>
-                <form action="{{ route('tasks.destroy', $task) }}" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
-                        class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
-                </form>
+                <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
+                    class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                @include('tasks.delete')
             </li>
             @endforeach
         </ul>
@@ -75,12 +72,9 @@
                             class="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-brand-task text-xs font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-task dark:bg-indigo-500">✓</button>
                     </form>
                     <span class="min-w-0 flex-1 break-words text-slate-500 line-through dark:text-slate-400">{{ $task->title }}</span>
-                    <form action="{{ route('tasks.destroy', $task) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
-                            class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
-                    </form>
+                    <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
+                        class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                    @include('tasks.delete')
                 </li>
                 @endforeach
             </ul>

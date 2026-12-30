@@ -15,7 +15,7 @@ This folder holds the **design** for this repo. The plan and the decisions live 
 - **Dashboard card:** "Today's tasks" with the top 3 open tasks, tick them there, "See all →" opens `/tasks`; an "All done" state.
 - Light and dark theme, like the login page.
 
-**Built differently for now:** Undo after a delete (decision 5) is skipped on the website. What works today: [features/daily-tasks.md](../../features/daily-tasks.md).
+**Built differently:** the website asks "Delete this task?" instead of showing Undo after a delete (decision 5). What works today: [features/daily-tasks.md](../../features/daily-tasks.md).
 
 ## The other platform
 

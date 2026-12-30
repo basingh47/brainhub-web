@@ -22,6 +22,7 @@ class TaskPageTest extends TestCase
 
         // 3. Check: back to the page, and the task is saved
         $response->assertRedirect('/tasks');
+        $response->assertSessionHas('success', 'Task added.');
         $this->assertDatabaseHas('tasks', ['title' => 'Buy milk', 'user_id' => $user->id]);
     }
 
@@ -69,6 +70,7 @@ class TaskPageTest extends TestCase
 
         // Soft deleted: the row stays, with a date in deleted_at
         $response->assertRedirect('/tasks');
+        $response->assertSessionHas('success', 'Task deleted.');
         $this->assertSoftDeleted($task);
     }
 

@@ -35,6 +35,9 @@ Get a token first: see [authentication.md](authentication.md#api-login).
 Errors: `401` without a token, `403` for another user's task, `422` when a field is wrong.
 
 - **Table:** `tasks` (`user_id`, `title`, `is_done`, timestamps, `deleted_at`).
+- **Delete popup:** asks "Delete this task?" first, with the HTML `popover` attribute. No JavaScript.
+- **Success message:** "Task added." or "Task deleted.", shown once by the layout. No message after a tick: the task already moves to the other list.
+- **Views:** `resources/views/tasks/`: `index` (page), `delete` (the delete popup).
 - **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
 - **JSON:** `TaskResource` decides which fields the app gets: `id`, `title`, `is_done`, `created_at`.
 - **Route names:** API routes are named `api.tasks.*`, so they do not clash with `tasks.*` on the website.
@@ -55,7 +58,7 @@ Run them with `./vendor/bin/sail artisan test tests/Feature/Tasks`.
 
 ## Known limitations
 
-- **No Undo:** the design has a "Task deleted · UNDO" message. The website skips it for now, and delete does not ask first. The phone app has it.
+- **No Undo:** the design has a "Task deleted · UNDO" message. The website asks before deleting instead. The phone app has Undo.
 - The dashboard card "Today's tasks" links to the Tasks page but does not list tasks yet.
 - No dates yet, so the progress bar counts every task ever completed.
 - A title cannot be edited.
