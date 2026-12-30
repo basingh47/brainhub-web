@@ -11,3 +11,4 @@ Screenshots go in `images/<feature-name>/`. Use sample data only, and take them 
 | Authentication (website and API login) | In progress | [authentication.md](authentication.md) |
 | Daily tasks | In progress | [daily-tasks.md](daily-tasks.md) |
 | Day count | In progress | [day-count.md](day-count.md) |
+| Dashboard | Done | [dashboard.md](dashboard.md) |

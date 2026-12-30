@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In progress: website page and API done, phone app merged in `brainhub-app`; dashboard card to do |
+| Status | In progress: website page, API and [dashboard card](dashboard.md) done; phone app merged in `brainhub-app` |
 | Plan | [design](../planning/daily-tasks/README.md); full plan in `docs/planning/daily-tasks/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-30 |
 
@@ -62,6 +62,5 @@ Run them with `./vendor/bin/sail artisan test tests/Feature/Tasks`.
 ## Known limitations
 
 - **No Undo:** the design has a "Task deleted · UNDO" message. The website asks before deleting instead. The phone app has Undo.
-- The dashboard card "Today's tasks" links to the Tasks page but does not list tasks yet.
 - Older completed tasks cannot be seen, unticked or edited; they stay in the database.
 - A task has no due date.

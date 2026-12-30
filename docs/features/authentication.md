@@ -17,7 +17,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 | Login page, login check, logout, "remember me" | ✅ Done |
 | Limit on wrong passwords | ✅ Done |
 | `user:create` command | ✅ Done |
-| Dashboard with top navigation, light/dark theme | ✅ Done (cards are empty until their features exist) |
+| Dashboard with top navigation, light/dark theme | ✅ Done (cards: [dashboard.md](dashboard.md)) |
 | Tests for all of the above | ✅ Done |
 | API login with Sanctum tokens | ✅ Done, tests to do |
 | Set a new password for an existing account (manual password reset) | ⬜ To do |
@@ -39,7 +39,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 - **Wrong passwords:** after 5 wrong tries for the same email and IP address, login is blocked for up to a minute.
 - **Error message:** the same for a wrong password and an unknown email, so nobody can find out which emails have an account.
 - **Route names:** only the `GET` route is named `login`. Two routes with the same name make `route:cache` fail, and live runs it on every start.
-- **Views:** `auth/login.blade.php`, `dashboard.blade.php`, and `components/layout.blade.php` (the frame of every page).
+- **Views:** `auth/login.blade.php`, `dashboard/index.blade.php`, and `components/layout.blade.php` (the frame of every page).
 
 ## API login
 
