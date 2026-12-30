@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | In progress: website page works; API, dashboard card and tests to do |
+| Status | In progress: website page and API work; dashboard card, app screen and tests to do |
 | Plan | [design](../planning/day-count/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-29 |
+| Last updated | 2026-12-30 |
 
 ## What it does
 
@@ -12,7 +12,7 @@ Counts the days to or from a date. **Days left** counts down to something coming
 
 ## Screenshots
 
-Sample data, taken on 2026-12-29.
+Sample data, taken on 2026-12-30.
 
 ### The page
 
@@ -47,6 +47,40 @@ The window stays open and keeps what was typed.
 | `PATCH /day-count/{id}` | `DayCountController@update`: edit |
 | `DELETE /day-count/{id}` | `DayCountController@destroy` |
 
+### API (token needed)
+
+Get a token first: see [authentication.md](authentication.md#api-login).
+
+| Route | Body | Answer |
+|---|---|---|
+| `GET /api/day-counts` | | `200`, list of dates in `data`, not sorted by days |
+| `POST /api/day-counts` | all fields | `201`, the date |
+| `PATCH /api/day-counts/{id}` | all fields, not only the changed one | `200`, the date |
+| `DELETE /api/day-counts/{id}` | | `204`, empty |
+
+**Fields to send:** `name`, `type` (`left` or `since`), `format` (`days`, `weeks`, `months` or `years`), `date` (`2027-02-05`), and optional `emoji` and `repeats_yearly`.
+
+One date in the answer (`DayCountResource`):
+
+```json
+{
+  "id": 15,
+  "name": "Goa trip",
+  "emoji": "✈️",
+  "date": "2027-02-05",
+  "type": "left",
+  "format": "months",
+  "repeats_yearly": false,
+  "next_date": "2027-02-05",
+  "days": 37,
+  "count_parts": { "month": 1, "day": 6 }
+}
+```
+
+Errors: `401` without a token, `403` for another user's date, `422` when a field is wrong.
+
+### Both
+
 - **Table:** `day_counts` (`user_id`, `name`, `emoji`, `date`, `type`, `format`, `repeats_yearly`, timestamps, `deleted_at`).
 - **Counting:** `next_date` and `days` are calculated in the `DayCount` model and not stored. "Today" is the date in `config('app.display_timezone')`, not UTC.
 - **Show as:** `format` is `days` (default), `weeks`, `months` or `years`. `DayCount::countParts()` turns the count into parts, like 1 month 7 days, with real calendar months and without zeros.
@@ -73,4 +107,4 @@ None yet. To write: counting (today, yearly, 29 February), add, edit, delete, wr
 ## Known limitations
 
 - A date in the "Today" banner has Edit but no Delete.
-- No API, app screen or dashboard card yet.
+- No app screen or dashboard card yet.
