@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | 🎨 Design |
+| Status | Building: page, API and dashboard card built, not live yet; phone app to do |
 | Design and decisions | [BrainHub hub: day count v1 design](https://github.com/basingh47/brainhub/blob/main/docs/planning/day-count/v1/design.md) |
 
 > **Name changed on 2026-12-29:** this feature was called "Countdown". It is now **Day count**, because it counts days left and days since. The images still show the old name.
