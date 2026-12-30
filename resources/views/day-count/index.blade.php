@@ -9,7 +9,7 @@
             class="rounded-xl bg-brand-day-count px-5 py-3 font-medium text-brand-ink transition hover:bg-brand-day-count/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-day-count">+ New date</a>
     </div>
 
-    <!-- {{-- 2. Today --}}
+    {{-- 2. Today --}}
     @foreach ($todayDates as $dayCount)
         <section class="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-amber-400 to-orange-500 p-6 text-brand-ink">
             <div class="min-w-0">
@@ -22,7 +22,7 @@
             <a href="{{ route('day-count.index', ['edit' => $dayCount->id]) }}" aria-label="Edit: {{ $dayCount->name }}"
                 class="shrink-0 rounded-lg bg-white/40 px-3 py-1.5 text-sm font-medium hover:bg-white/60">Edit</a>
         </section>
-    @endforeach -->
+    @endforeach
 
     {{-- 3. Coming up --}}
     <h2 class="mt-8 font-display text-xl font-bold">Coming up</h2>
