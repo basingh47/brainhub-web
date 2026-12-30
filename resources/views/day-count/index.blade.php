@@ -19,8 +19,14 @@
                     <p class="text-sm">🔁 every year</p>
                 @endif
             </div>
-            <a href="{{ route('day-count.index', ['edit' => $dayCount->id]) }}" aria-label="Edit: {{ $dayCount->name }}"
-                class="shrink-0 rounded-lg bg-white/40 px-3 py-1.5 text-sm font-medium hover:bg-white/60">Edit</a>
+            <div class="flex shrink-0 gap-2 text-sm font-medium max-sm:flex-col">
+                <a href="{{ route('day-count.index', ['edit' => $dayCount->id]) }}" aria-label="Edit: {{ $dayCount->name }}"
+                    class="rounded-lg bg-white/40 px-3 py-1.5 text-center hover:bg-white/60">Edit</a>
+                <button type="button" popovertarget="delete-{{ $dayCount->id }}" aria-label="Delete: {{ $dayCount->name }}"
+                    class="cursor-pointer rounded-lg bg-white/40 px-3 py-1.5 hover:bg-white/60">Delete</button>
+            </div>
+
+            @include('day-count.delete')
         </section>
     @endforeach
 

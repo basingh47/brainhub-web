@@ -28,4 +28,12 @@ class DayCountRequest extends FormRequest
             'repeats_yearly' => 'boolean',
         ];
     }
+
+    // Our own text for one error; the others keep Laravel's text
+    public function messages(): array
+    {
+        return [
+            'date.before_or_equal' => '"Days since" needs today or a past date.',
+        ];
+    }
 }

@@ -44,7 +44,7 @@ class DayCountPageTest extends TestCase
 
         // Tomorrow: error
         $this->post('/day-count', $this->formData(['type' => 'since', 'date' => '2026-12-31']))
-            ->assertSessionHasErrors('date');
+            ->assertSessionHasErrors(['date' => '"Days since" needs today or a past date.']);
         $this->assertDatabaseCount('day_counts', 0);
 
         // Today: allowed
@@ -84,6 +84,17 @@ class DayCountPageTest extends TestCase
             'Days since', 'Started gym',
             'Passed (1)', 'Old trip',
         ]);
+    }
+
+    public function test_date_in_the_today_banner_can_be_deleted(): void
+    {
+        $user = User::factory()->create();
+        DayCount::factory()->for($user)->create(['name' => 'Party', 'date' => '2026-12-30']);
+
+        $response = $this->actingAs($user)->get('/day-count');
+
+        $response->assertSee('Today 🎉');
+        $response->assertSee('Delete: Party');
     }
 
     public function test_user_sees_only_their_own_dates(): void

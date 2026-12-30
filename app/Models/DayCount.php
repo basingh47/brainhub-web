@@ -44,7 +44,8 @@ class DayCount extends Model
     protected function nextDate(): Attribute
     {
         return Attribute::get(function () {
-            if (! $this->repeats_yearly) {
+            // Not yearly, or the first date is still to come
+            if (! $this->repeats_yearly || $this->date->gte($this->today())) {
                 return $this->date;
             }
 

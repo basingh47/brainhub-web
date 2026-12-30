@@ -60,6 +60,18 @@ class DayCountCountingTest extends TestCase
         $this->assertSame('2026-12-31', $tomorrow->next_date->toDateString());
     }
 
+    public function test_yearly_date_in_the_future_starts_at_its_first_date(): void
+    {
+        // A wedding in 2028: not 1 May 2027
+        $dayCount = DayCount::factory()->create(['date' => '2028-05-01', 'repeats_yearly' => true]);
+
+        $this->assertSame('2028-05-01', $dayCount->next_date->toDateString());
+
+        // After the wedding it moves to the next year
+        $this->travelTo('2028-05-02 12:00:00');
+        $this->assertSame('2029-05-01', $dayCount->next_date->toDateString());
+    }
+
     public function test_29_february_becomes_28_february_in_other_years(): void
     {
         $dayCount = DayCount::factory()->create(['date' => '2024-02-29', 'repeats_yearly' => true]);

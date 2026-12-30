@@ -84,13 +84,13 @@ Errors: `401` without a token, `403` for another user's date, `422` when a field
 - **Table:** `day_counts` (`user_id`, `name`, `emoji`, `date`, `type`, `format`, `repeats_yearly`, timestamps, `deleted_at`).
 - **Counting:** `next_date` and `days` are calculated in the `DayCount` model and not stored. "Today" is the date in `config('app.display_timezone')`, not UTC.
 - **Show as:** `format` is `days` (default), `weeks`, `months` or `years`. `DayCount::countParts()` turns the count into parts, like 1 month 7 days, with real calendar months and without zeros.
-- **Yearly dates:** move to the next time they come. 29 February becomes 28 February in other years.
+- **Yearly dates:** move to the next time they come, but never before their first date. 29 February becomes 28 February in other years.
 - **Rules:** `DayCountRequest`, the same for add and edit. "Days since" needs today or a past date, and never repeats.
 - **Add and edit window:** opened by the address, so it is still open after an error. No JavaScript.
-- **Delete popup:** the HTML `popover` attribute, one per card. No JavaScript.
+- **Delete popup:** the HTML `popover` attribute, one per card and per Today banner. No JavaScript.
 - **Success message:** "Date added.", "Date saved." or "Date deleted.", sent with `->with('success', ...)` and shown once by the layout at the top right, just below the menu, so any page can use it. It goes away after 5 seconds, with CSS only.
 - **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
-- **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `form` (the window).
+- **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `delete` (the delete popup), `form` (the window).
 
 ## Configuration
 
@@ -111,5 +111,4 @@ The tests set "today" to 30 December 2026 with `travelTo()`, so they give the sa
 
 ## Known limitations
 
-- A date in the "Today" banner has Edit but no Delete.
 - No app screen or dashboard card yet.
