@@ -11,25 +11,20 @@ class TaskController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $now = now(config('app.display_timezone'));
-
-        // Open tasks, and tasks completed today. The database saves times in UTC
-        $tasks = auth()->user()->tasks()
-            ->where(fn ($query) => $query
-                ->where('is_done', false)
-                ->orWhere('completed_at', '>=', $now->copy()->startOfDay()->utc()))
-            ->latest('id')
-            ->get();
+        $tasks = auth()->user()->tasks()->forToday()->latest('id')->get();
 
         $openTasks = $tasks->where('is_done', false);
         $doneTasks = $tasks->where('is_done', true);
 
-        $today = $now->format('l, j F');
+        $today = now(config('app.display_timezone'))->format('l, j F');
         $progress = $tasks->isEmpty() ? 0 : round($doneTasks->count() / $tasks->count() * 100);
 
-        return view('tasks.index', compact('openTasks', 'doneTasks', 'today', 'progress'));
+        // /tasks?edit=5 opens the edit window for task 5
+        $editing = $tasks->firstWhere('id', $request->integer('edit'));
+
+        return view('tasks.index', compact('openTasks', 'doneTasks', 'today', 'progress', 'editing'));
     }
 
     /**
@@ -55,13 +50,17 @@ class TaskController extends Controller
     {
         Gate::authorize('update', $task);
 
+        // A tick sends only is_done, the edit window sends only the title
         $data = $request->validate([
-            'is_done' => 'required|boolean',
+            'title' => 'sometimes|required|string|max:255',
+            'is_done' => 'required_without:title|boolean',
         ]);
 
         $task->update($data);
 
-        return redirect()->route('tasks.index');
+        $redirect = redirect()->route('tasks.index');
+
+        return isset($data['title']) ? $redirect->with('success', 'Task saved.') : $redirect;
     }
 
     /**

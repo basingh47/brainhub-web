@@ -61,6 +61,50 @@ class TaskPageTest extends TestCase
         $this->assertDatabaseHas('tasks', ['id' => $task->id, 'is_done' => true]);
     }
 
+    public function test_user_can_edit_a_title(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->for($user)->create(['title' => 'Buy mlik', 'is_done' => true]);
+
+        // The window opens with the title filled in
+        $this->actingAs($user)->get("/tasks?edit={$task->id}")
+            ->assertSee('Edit task')
+            ->assertSee('value="Buy mlik"', false);
+
+        $response = $this->patch("/tasks/{$task->id}", ['title' => 'Buy milk']);
+
+        // The title changed, and the task is still done
+        $response->assertRedirect('/tasks');
+        $response->assertSessionHas('success', 'Task saved.');
+        $this->assertDatabaseHas('tasks', ['id' => $task->id, 'title' => 'Buy milk', 'is_done' => true]);
+    }
+
+    public function test_edited_title_cannot_be_empty(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->for($user)->create(['title' => 'Buy milk']);
+
+        $response = $this->actingAs($user)->from("/tasks?edit={$task->id}")
+            ->patch("/tasks/{$task->id}", ['title' => '']);
+
+        // Back to the open window, with an error
+        $response->assertRedirect("/tasks?edit={$task->id}");
+        $response->assertSessionHasErrors('title');
+        $this->assertDatabaseHas('tasks', ['id' => $task->id, 'title' => 'Buy milk']);
+    }
+
+    public function test_user_cannot_edit_another_users_title(): void
+    {
+        $task = Task::factory()->for(User::factory())->create(['title' => 'Secret task']);
+        $this->actingAs(User::factory()->create());
+
+        // The window does not open, and saving is not allowed
+        $this->get("/tasks?edit={$task->id}")->assertOk()->assertDontSee('Secret task');
+        $this->patch("/tasks/{$task->id}", ['title' => 'Changed'])->assertForbidden();
+
+        $this->assertDatabaseHas('tasks', ['id' => $task->id, 'title' => 'Secret task']);
+    }
+
     public function test_user_can_delete_a_task(): void
     {
         $user = User::factory()->create();

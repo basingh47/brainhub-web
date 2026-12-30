@@ -12,7 +12,7 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        return TaskResource::collection($request->user()->tasks()->latest('id')->get());
+        return TaskResource::collection($request->user()->tasks()->forToday()->latest('id')->get());
     }
 
     public function store(Request $request)
@@ -28,7 +28,11 @@ class TaskController extends Controller
     {
         Gate::authorize('update', $task);
 
-        $task->update($request->validate(['is_done' => 'required|boolean']));
+        // Send the title, is_done or both
+        $task->update($request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'is_done' => 'required_without:title|boolean',
+        ]));
 
         return new TaskResource($task);
     }

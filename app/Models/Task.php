@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,6 +25,20 @@ class Task extends Model
             'is_done' => 'boolean',
             'completed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * The list for today: open tasks, and tasks completed today. The database saves times in UTC.
+     *
+     * @param  Builder<Task>  $query
+     */
+    public function scopeForToday(Builder $query): void
+    {
+        $midnight = now(config('app.display_timezone'))->startOfDay()->utc();
+
+        $query->where(fn (Builder $query) => $query
+            ->where('is_done', false)
+            ->orWhere('completed_at', '>=', $midnight));
     }
 
     // Runs before every save: tick saves the time, untick clears it

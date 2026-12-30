@@ -62,6 +62,52 @@ class TaskApiTest extends TestCase
         $this->assertDatabaseHas('tasks', ['id' => $task->id, 'is_done' => true]);
     }
 
+    public function test_user_can_edit_a_title(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->for($user)->create(['title' => 'Buy mlik', 'is_done' => true]);
+        $this->actingAs($user, 'sanctum');
+
+        $response = $this->patchJson("/api/tasks/{$task->id}", ['title' => 'Buy milk']);
+
+        // The title changed, and the task is still done
+        $response->assertOk();
+        $response->assertJsonPath('data.title', 'Buy milk');
+        $response->assertJsonPath('data.is_done', true);
+
+        // An empty title is not allowed
+        $this->patchJson("/api/tasks/{$task->id}", ['title' => ''])->assertJsonValidationErrors('title');
+        $this->assertDatabaseHas('tasks', ['id' => $task->id, 'title' => 'Buy milk']);
+    }
+
+    public function test_change_without_any_field_is_an_error(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->for($user)->create();
+
+        $this->actingAs($user, 'sanctum')->patchJson("/api/tasks/{$task->id}", [])->assertUnprocessable();
+    }
+
+    public function test_list_has_open_tasks_and_tasks_completed_today(): void
+    {
+        $user = User::factory()->create();
+
+        // Yesterday: one stays open, one was completed
+        $this->travelTo('2026-12-29 12:00:00');
+        Task::factory()->for($user)->create(['title' => 'Still open']);
+        Task::factory()->for($user)->create(['title' => 'Old task', 'is_done' => true]);
+
+        $this->travelTo('2026-12-30 12:00:00');
+        Task::factory()->for($user)->create(['title' => 'Done today', 'is_done' => true]);
+
+        $response = $this->actingAs($user, 'sanctum')->getJson('/api/tasks');
+
+        // Newest first, without the old task
+        $response->assertJsonCount(2, 'data');
+        $response->assertJsonPath('data.0.title', 'Done today');
+        $response->assertJsonPath('data.1.title', 'Still open');
+    }
+
     public function test_user_can_delete_a_task(): void
     {
         $user = User::factory()->create();

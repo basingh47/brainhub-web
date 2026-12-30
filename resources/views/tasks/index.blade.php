@@ -18,14 +18,15 @@
         {{-- 3. Add form --}}
         <form action="{{ route('tasks.store') }}" method="POST" class="mt-6 flex gap-3">
             @csrf
-            <input name="title" type="text" maxlength="255" required autocomplete="off" placeholder="Add a task…" value="{{ old('title') }}" aria-label="New task"
+            <input name="title" type="text" maxlength="255" required autocomplete="off" placeholder="Add a task…" value="{{ $editing ? '' : old('title') }}" aria-label="New task"
                 class="h-12 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 focus:border-brand-task focus:outline-none focus:ring-2 focus:ring-brand-task/30 dark:border-slate-600 dark:bg-slate-800">
             <button type="submit"
                 class="h-12 cursor-pointer rounded-xl bg-brand-task px-6 font-medium text-white transition hover:bg-brand-task/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-task">Add</button>
         </form>
-        @error('title')
-                <p class="text-sm text-rose-500">{{ $message }}</p>
-        @enderror
+        {{-- While editing, the error shows in the edit window --}}
+        @if ($errors->has('title') && ! $editing)
+            <p class="mt-1 text-sm text-brand-health dark:text-rose-400">{{ $errors->first('title') }}</p>
+        @endif
 
         {{-- 4. Open tasks --}}
         @if($openTasks->isNotEmpty())
@@ -40,8 +41,13 @@
                         class="size-5 shrink-0 cursor-pointer rounded-md border-2 border-indigo-300 hover:border-brand-task focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-task dark:border-indigo-400"></button>
                 </form>
                 <span class="min-w-0 flex-1 break-words">{{ $task->title }}</span>
-                <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
-                    class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                {{-- Shows on mouse-over, always on touch screens --}}
+                <div class="flex shrink-0 gap-2 text-sm font-medium max-sm:flex-col pointer-fine:not-group-hover:not-focus-within:opacity-0">
+                    <a href="{{ route('tasks.index', ['edit' => $task->id]) }}" aria-label="Edit: {{ $task->title }}"
+                        class="rounded-lg bg-slate-100 px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-brand-task dark:bg-slate-700">Edit</a>
+                    <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
+                        class="cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                </div>
                 @include('tasks.delete')
             </li>
             @endforeach
@@ -72,8 +78,13 @@
                             class="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md bg-brand-task text-xs font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-task dark:bg-indigo-500">✓</button>
                     </form>
                     <span class="min-w-0 flex-1 break-words text-slate-500 line-through dark:text-slate-400">{{ $task->title }}</span>
-                    <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
-                        class="shrink-0 cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-sm font-medium text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health pointer-fine:not-group-hover:not-focus-visible:opacity-0 dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                    {{-- Shows on mouse-over, always on touch screens --}}
+                    <div class="flex shrink-0 gap-2 text-sm font-medium max-sm:flex-col pointer-fine:not-group-hover:not-focus-within:opacity-0">
+                        <a href="{{ route('tasks.index', ['edit' => $task->id]) }}" aria-label="Edit: {{ $task->title }}"
+                            class="rounded-lg bg-slate-100 px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-brand-task dark:bg-slate-700">Edit</a>
+                        <button type="button" popovertarget="delete-{{ $task->id }}" aria-label="Delete: {{ $task->title }}"
+                            class="cursor-pointer rounded-lg bg-rose-50 px-2 py-1 text-brand-health focus-visible:outline-2 focus-visible:outline-brand-health dark:bg-rose-400/10 dark:text-rose-400">Delete</button>
+                    </div>
                     @include('tasks.delete')
                 </li>
                 @endforeach
@@ -81,4 +92,9 @@
             @endif
         </details>
     </div>
+
+    {{-- 6. The edit window --}}
+    @if ($editing)
+        @include('tasks.form')
+    @endif
 </x-layout>
