@@ -2,6 +2,46 @@
 
 Newest release first. Versions are `0.x` until daily tasks, routine and day count all work.
 
+## v0.3.0: day count and dashboard (2026-12-30)
+
+Count the days to a trip or a birthday, or since something started. The dashboard now shows your tasks and your next dates.
+
+### New
+
+- **Day count page:** add, edit and delete dates. "Days left" counts down to a date, "Days since" counts up from one
+- **Every year:** birthdays and anniversaries move to the next year by themselves
+- **Show as:** days, weeks, months or years
+- **Today banner:** a date that is today stands at the top of the page
+- **Dashboard:** your 3 newest open tasks and your next 3 dates
+- **Edit a task:** fix a typo without adding the task again
+- **Messages:** a short message after you add, save or delete something
+- **API for the phone app:** day count, and editing the title of a task
+
+### Changed
+
+- The progress bar and "Completed today" only count tasks completed today. Older completed tasks are hidden, not deleted, on the website and in the API
+- Deleting a task asks first
+- Every page has the same width and header
+- The empty Routine card is gone from the dashboard until that feature exists
+
+### Security
+
+- Everyone only sees and changes their own dates
+- CommonMark and email-validator updated to fix known security problems
+
+### Not included yet
+
+- Day count, dashboard data and editing a task in the phone app
+- Routine
+- Resetting a forgotten password
+
+### For developers
+
+- Database: new table `day_counts`, new column `completed_at` on `tasks`. The migrations run when the container starts. Tasks that are already done get the time of their last change
+- No new environment variables are required
+- 66 new tests: tasks, day count, dashboard and API login
+- How it works: [day-count.md](docs/features/day-count.md), [dashboard.md](docs/features/dashboard.md), [daily-tasks.md](docs/features/daily-tasks.md)
+
 ## v0.2.0: daily tasks (2026-12-28)
 
 Your to-do list is here. Add tasks on the website and tick them off. The phone app can use the same tasks in a later app version.
