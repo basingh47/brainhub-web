@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In progress: website page and API work; dashboard card, app screen and tests to do |
+| Status | In progress: website page and API work; dashboard card and app screen to do |
 | Plan | [design](../planning/day-count/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-30 |
 
@@ -102,7 +102,12 @@ Logged-in users only. `DayCountPolicy` allows editing and deleting only by the o
 
 ## Tests
 
-None yet. To write: counting (today, yearly, 29 February), add, edit, delete, wrong input, logged out, another user's date.
+In `tests/Feature/DayCount/`:
+
+- `DayCountCountingTest`: days left and since, today, passed, yearly, 29 February, each format, today's date in India.
+- `DayCountPageTest` (website) and `DayCountApiTest` (API): add, required fields, only own dates in the list, edit, delete, another user's date (403) and logged out. The page test also checks the groups and their order, no future date for "Days since", and that only "Days left" repeats.
+
+The tests set "today" to 30 December 2026 with `travelTo()`, so they give the same result on any day. Run them with `./vendor/bin/sail artisan test tests/Feature/DayCount`.
 
 ## Known limitations
 
