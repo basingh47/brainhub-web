@@ -13,12 +13,20 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = auth()->user()->tasks()->latest('id')->get();
+        $now = now(config('app.display_timezone'));
+
+        // Open tasks, and tasks completed today. The database saves times in UTC
+        $tasks = auth()->user()->tasks()
+            ->where(fn ($query) => $query
+                ->where('is_done', false)
+                ->orWhere('completed_at', '>=', $now->copy()->startOfDay()->utc()))
+            ->latest('id')
+            ->get();
 
         $openTasks = $tasks->where('is_done', false);
         $doneTasks = $tasks->where('is_done', true);
 
-        $today = now(config('app.display_timezone'))->format('l, j F');
+        $today = $now->format('l, j F');
         $progress = $tasks->isEmpty() ? 0 : round($doneTasks->count() / $tasks->count() * 100);
 
         return view('tasks.index', compact('openTasks', 'doneTasks', 'today', 'progress'));

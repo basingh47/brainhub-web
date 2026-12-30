@@ -8,7 +8,7 @@
 
 ## What it does
 
-A simple to-do list. A user adds a task, ticks it off, unticks it or deletes it. Newest tasks come first, ticked tasks move to "Completed", and a progress bar shows how many are done. Each user only sees their own tasks. The API gives the phone app the same tasks.
+A simple to-do list. A user adds a task, ticks it off, unticks it or deletes it. Newest tasks come first, ticked tasks move to "Completed today", and a progress bar shows how many are done today. Tasks completed on an earlier day are hidden from the page. Each user only sees their own tasks. The API gives the phone app the same tasks.
 
 ## How it works
 
@@ -34,7 +34,8 @@ Get a token first: see [authentication.md](authentication.md#api-login).
 
 Errors: `401` without a token, `403` for another user's task, `422` when a field is wrong.
 
-- **Table:** `tasks` (`user_id`, `title`, `is_done`, timestamps, `deleted_at`).
+- **Table:** `tasks` (`user_id`, `title`, `is_done`, `completed_at`, timestamps, `deleted_at`).
+- **Today's progress:** done today ÷ (open + done today). The `Task` model sets `completed_at` when `is_done` changes: the time on a tick, empty on an untick. The day starts at midnight in `config('app.display_timezone')`, not UTC. The API still returns all tasks, without `completed_at`.
 - **Delete popup:** asks "Delete this task?" first, with the HTML `popover` attribute. No JavaScript.
 - **Success message:** "Task added." or "Task deleted.", shown once by the layout. No message after a tick: the task already moves to the other list.
 - **Views:** `resources/views/tasks/`: `index` (page), `delete` (the delete popup).
@@ -52,7 +53,7 @@ Logged-in users only. `TaskPolicy` allows ticking and deleting only by the owner
 
 ## Tests
 
-In `tests/Feature/Tasks/`: `TaskPageTest` (website) and `TaskApiTest` (API). Both check add, empty title, only own tasks in the list, tick, delete, another user's task (403) and logged out.
+In `tests/Feature/Tasks/`: `TaskPageTest` (website) and `TaskApiTest` (API). Both check add, empty title, only own tasks in the list, tick, delete, another user's task (403) and logged out. `TaskPageTest` also checks today's progress, and `TaskCompletedAtTest` checks when `completed_at` changes.
 
 Run them with `./vendor/bin/sail artisan test tests/Feature/Tasks`.
 
@@ -60,5 +61,6 @@ Run them with `./vendor/bin/sail artisan test tests/Feature/Tasks`.
 
 - **No Undo:** the design has a "Task deleted · UNDO" message. The website asks before deleting instead. The phone app has Undo.
 - The dashboard card "Today's tasks" links to the Tasks page but does not list tasks yet.
-- No dates yet, so the progress bar counts every task ever completed.
+- Older completed tasks cannot be seen or unticked on the website; they stay in the database.
+- A task has no due date.
 - A title cannot be edited.

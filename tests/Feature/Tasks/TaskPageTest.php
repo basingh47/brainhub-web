@@ -94,6 +94,56 @@ class TaskPageTest extends TestCase
         $this->assertNotSoftDeleted($task);
     }
 
+    public function test_page_counts_only_tasks_completed_today(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        // Yesterday: one task was completed
+        $this->travelTo('2026-12-29 12:00:00');
+        Task::factory()->for($user)->create(['title' => 'Old task', 'is_done' => true]);
+
+        // Today: one is completed, one is open
+        $this->travelTo('2026-12-30 12:00:00');
+        Task::factory()->for($user)->create(['title' => 'Buy milk', 'is_done' => true]);
+        Task::factory()->for($user)->create(['title' => 'Pay rent']);
+
+        $response = $this->get('/tasks');
+
+        // 1 of 2 = 50%, the old task does not count
+        $response->assertViewHas('progress', 50);
+        $response->assertSee('Completed today (1)');
+        $response->assertSee('Buy milk');
+        $response->assertDontSee('Old task');
+    }
+
+    public function test_open_task_from_yesterday_stays_on_the_page(): void
+    {
+        $user = User::factory()->create();
+
+        $this->travelTo('2026-12-29 12:00:00');
+        Task::factory()->for($user)->create(['title' => 'Pay rent']);
+
+        $this->travelTo('2026-12-30 12:00:00');
+        $this->actingAs($user)->get('/tasks')->assertSee('Pay rent');
+    }
+
+    public function test_the_day_starts_at_midnight_in_india(): void
+    {
+        $user = User::factory()->create();
+
+        // 18:29 in UTC is 23:59 in India, 18:31 is 00:01 the next day
+        $this->travelTo('2026-12-30 18:29:00');
+        Task::factory()->for($user)->create(['title' => 'Before midnight', 'is_done' => true]);
+
+        $this->travelTo('2026-12-30 18:31:00');
+        Task::factory()->for($user)->create(['title' => 'After midnight', 'is_done' => true]);
+
+        $this->actingAs($user)->get('/tasks')
+            ->assertSee('After midnight')
+            ->assertDontSee('Before midnight');
+    }
+
     public function test_guest_is_sent_to_the_login_page(): void
     {
         // No actingAs: nobody is logged in

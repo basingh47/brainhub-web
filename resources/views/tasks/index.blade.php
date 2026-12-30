@@ -10,7 +10,7 @@
             <p class="text-sm text-slate-600 dark:text-slate-400"><span class="font-semibold text-brand-task dark:text-indigo-300">{{ $openTasks->count() }} left</span> {{ $doneTasks->count() }} done</p>
         </div>
 
-        {{-- 2. Progress bar: 2 of 5 done = 40% --}}
+        {{-- 2. Progress bar, only today: 2 of 5 done = 40% --}}
         <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-indigo-100 dark:bg-indigo-950" aria-hidden="true">
             <div class="h-full rounded-full bg-brand-task dark:bg-indigo-400" style="width: {{ $progress }}%"></div>
         </div>
@@ -48,18 +48,18 @@
         </ul>
         @endif
 
-        {{-- Empty list: remove "hidden" to see it --}}
+        {{-- Nothing open, and nothing completed today --}}
         @if($openTasks->isEmpty() && $doneTasks->isEmpty())
         <div class="py-16 text-center">
             <h2 class="font-display text-xl font-bold">Nothing to do yet</h2>
-            <p class="mt-2 text-slate-600 dark:text-slate-400">Add your first task above.<br>Small steps make a big day.</p>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Add a task above.<br>Small steps make a big day.</p>
         </div>
         @endif
 
 
-        {{-- 5. Completed tasks: click the title to open or close --}}
+        {{-- 5. Tasks completed today: click the title to open or close --}}
         <details open class="mt-8">
-            <summary class="cursor-pointer text-sm font-semibold text-slate-600 dark:text-slate-400">Completed ({{ $doneTasks->count() }})</summary>
+            <summary class="cursor-pointer text-sm font-semibold text-slate-600 dark:text-slate-400">Completed today ({{ $doneTasks->count() }})</summary>
             @if($doneTasks->isNotEmpty())
             <ul class="mt-3 space-y-2">
                 @foreach($doneTasks as $task)
