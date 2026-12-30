@@ -1,6 +1,7 @@
 @props(['title', 'nav' => true])
 
-{{-- The frame of every page: <x-layout title="..."> content </x-layout>. Use :nav="false" to hide the top bar. --}}
+{{-- The frame of every page: <x-layout title="..."> content </x-layout>. Use :nav="false" to hide the top bar.
+     Every page has the same width, so do not set another one. Start with the date (text-sm), then the title (h1, text-3xl) --}}
 @php
     // 'route' => null means the page does not exist yet: shown as "Soon", not clickable
     $links = [
@@ -11,7 +12,8 @@
     ];
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark:scheme-dark">
+{{-- scrollbar-gutter keeps the place of the scrollbar free, so short and long pages do not jump --}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark:scheme-dark', '[scrollbar-gutter:stable]' => $nav])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

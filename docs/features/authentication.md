@@ -19,7 +19,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 | `user:create` command | ✅ Done |
 | Dashboard with top navigation, light/dark theme | ✅ Done (cards: [dashboard.md](dashboard.md)) |
 | Tests for all of the above | ✅ Done |
-| API login with Sanctum tokens | ✅ Done, tests to do |
+| API login with Sanctum tokens | ✅ Done |
 | Set a new password for an existing account (manual password reset) | ⬜ To do |
 | App login (`brainhub-app`) | ✅ Merged, see `brainhub-app/docs/features/authentication.md` |
 
@@ -87,6 +87,8 @@ Logged-out visitors can only open the login page; the home page (`/`) sends them
 | Limit | 6th try blocked, works again after a minute |
 | Dashboard and log out | private page needs login, logged-in user skips login, greeting and date in Indian time, logout |
 | Accounts | no `/register` page, hashed password, bad input refused |
+
+`tests/Feature/Auth/ApiLoginTest.php` (phone app): right password gives a working token, wrong password, wrong token, token stops after logout, 6th try blocked.
 
 ```bash
 ./vendor/bin/sail artisan test --filter=LoginTest

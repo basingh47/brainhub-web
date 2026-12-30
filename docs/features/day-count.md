@@ -90,7 +90,7 @@ Errors: `401` without a token, `403` for another user's date, `422` when a field
 - **Delete popup:** the HTML `popover` attribute, one per card and per Today banner. No JavaScript.
 - **Success message:** "Date added.", "Date saved." or "Date deleted.", sent with `->with('success', ...)` and shown once by the layout at the top right, just below the menu, so any page can use it. It goes away after 5 seconds, with CSS only.
 - **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
-- **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `delete` (the delete popup), `form` (the window).
+- **Views:** `resources/views/day-count/`: `index` (page), `card` (one date), `form` (the window). Shared with other features: `components/delete-popup` and `components/window`.
 
 ## Configuration
 

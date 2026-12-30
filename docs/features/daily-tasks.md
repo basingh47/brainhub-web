@@ -40,7 +40,8 @@ Errors: `401` without a token, `403` for another user's task, `422` when a field
 - **Edit window:** opened by the address (`?edit=5`), so it is still open after an error. No JavaScript.
 - **Delete popup:** asks "Delete this task?" first, with the HTML `popover` attribute. No JavaScript.
 - **Success message:** "Task added.", "Task saved." or "Task deleted.", shown once by the layout. No message after a tick: the task already moves to the other list.
-- **Views:** `resources/views/tasks/`: `index` (page), `delete` (the delete popup), `form` (the edit window).
+- **Views:** `resources/views/tasks/`: `index` (page), `form` (the edit window). Shared with other features: `components/delete-popup` and `components/window`.
+- **Rules:** `TaskRequest`, the same for the website and the API.
 - **Delete:** a soft delete. The row stays in the database with a date in `deleted_at` and is hidden everywhere.
 - **JSON:** `TaskResource` decides which fields the app gets: `id`, `title`, `is_done`, `created_at`.
 - **Route names:** API routes are named `api.tasks.*`, so they do not clash with `tasks.*` on the website.

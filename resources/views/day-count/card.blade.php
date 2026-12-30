@@ -25,5 +25,5 @@
         {{ $dayCount->next_date->format('D, j M Y') }}{{ $dayCount->repeats_yearly ? ' · 🔁 yearly' : '' }}
     </p>
 
-    @include('day-count.delete')
+    <x-delete-popup :id="$dayCount->id" title="Delete this date?" :text="$dayCount->emoji.' '.$dayCount->name" :action="route('day-count.destroy', $dayCount)" />
 </article>

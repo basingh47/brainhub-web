@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\TaskRequest;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -13,7 +14,7 @@ class TaskController extends Controller
      */
     public function index(Request $request)
     {
-        $tasks = auth()->user()->tasks()->forToday()->latest('id')->get();
+        $tasks = $request->user()->tasks()->forToday()->latest('id')->get();
 
         $openTasks = $tasks->where('is_done', false);
         $doneTasks = $tasks->where('is_done', true);
@@ -30,15 +31,9 @@ class TaskController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(TaskRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-        ]);
-
-        auth()->user()->tasks()->create([
-            'title' => $request->title,
-        ]);
+        $request->user()->tasks()->create($request->validated());
 
         return redirect()->route('tasks.index')->with('success', 'Task added.');
     }
@@ -46,21 +41,16 @@ class TaskController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Task $task)
+    public function update(TaskRequest $request, Task $task)
     {
         Gate::authorize('update', $task);
 
-        // A tick sends only is_done, the edit window sends only the title
-        $data = $request->validate([
-            'title' => 'sometimes|required|string|max:255',
-            'is_done' => 'required_without:title|boolean',
-        ]);
-
-        $task->update($data);
+        $task->update($request->validated());
 
         $redirect = redirect()->route('tasks.index');
 
-        return isset($data['title']) ? $redirect->with('success', 'Task saved.') : $redirect;
+        // No message after a tick
+        return $request->has('title') ? $redirect->with('success', 'Task saved.') : $redirect;
     }
 
     /**

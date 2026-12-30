@@ -26,7 +26,7 @@
                     class="cursor-pointer rounded-lg bg-white/40 px-3 py-1.5 hover:bg-white/60">Delete</button>
             </div>
 
-            @include('day-count.delete')
+            <x-delete-popup :id="$dayCount->id" title="Delete this date?" :text="$dayCount->emoji.' '.$dayCount->name" :action="route('day-count.destroy', $dayCount)" />
         </section>
     @endforeach
 

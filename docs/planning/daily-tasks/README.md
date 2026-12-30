@@ -15,7 +15,7 @@ This folder holds the **design** for this repo. The plan and the decisions live 
 - **Dashboard card:** "Today's tasks" with the top 3 open tasks, tick them there, "See all →" opens `/tasks`; an "All done" state.
 - Light and dark theme, like the login page.
 
-**Built differently:** the dashboard card is only to read, tasks are ticked on `/tasks`; the website asks "Delete this task?" instead of showing Undo after a delete (decision 5). What works today: [features/daily-tasks.md](../../features/daily-tasks.md).
+**Built differently:** the page is as wide as the other pages, not narrow and centred; the dashboard card is only to read, tasks are ticked on `/tasks`; the website asks "Delete this task?" instead of showing Undo after a delete (decision 5). What works today: [features/daily-tasks.md](../../features/daily-tasks.md).
 
 ## The other platform
 
