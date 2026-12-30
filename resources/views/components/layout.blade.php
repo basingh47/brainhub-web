@@ -85,7 +85,7 @@
                  It has no height, so the page does not move. "sticky" keeps it on screen when you scroll --}}
             @if (session('success'))
                 <div class="sticky top-0 z-20 h-0 overflow-x-clip">
-                    <div class="mx-auto flex max-w-6xl justify-end px-4 pt-1 sm:px-6">
+                    <div class="flex justify-end px-4 pt-1">
                         <div role="status" class="flex animate-toast items-center gap-2 rounded-lg bg-slate-900 py-1.5 pr-4 pl-2 text-sm font-medium text-white shadow-lg hover:[animation-play-state:paused] dark:bg-white dark:text-slate-900">
                             <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white" aria-hidden="true">✓</span>
                             {{ session('success') }}
