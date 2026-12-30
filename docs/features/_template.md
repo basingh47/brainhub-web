@@ -10,6 +10,12 @@
 
 One or two paragraphs from the user's point of view.
 
+## Screenshots
+
+Sample data only, taken on YYYY-MM-DD. Images in `images/<name>/`: `page`, one per window or error, and `phone` (390 px wide).
+
+![<What the picture shows>](images/<name>/page.png)
+
 ## How it works
 
 - **Routes:** `GET /example` → `ExampleController@index`

@@ -2,13 +2,31 @@
 
 | | |
 |---|---|
-| Status | In progress: website and API login done, app login to do |
-| Plan | `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-28 |
+| Status | In progress: website and API login done, app login merged in `brainhub-app`; new password for an existing account to do |
+| Plan | [design](../planning/authentication/README.md); full plan in `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
+| Last updated | 2026-12-30 |
 
 ## What it does
 
 A user logs in with email and password and lands on the dashboard (the "Today" page). Every private page sends logged-out visitors to the login page. There is no sign-up page: accounts are created with a terminal command.
+
+## Screenshots
+
+Sample data, taken on 2026-12-30.
+
+### Login page
+
+![Login page with email, password and remember me](images/authentication/page.png)
+
+### Wrong password
+
+The email stays filled in, the password does not.
+
+![Login page with the message: Email or password is wrong](images/authentication/error.png)
+
+### On a phone
+
+<img src="images/authentication/phone.png" alt="Login page on a phone" width="300">
 
 ## Progress of v1
 
@@ -17,11 +35,11 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 | Login page, login check, logout, "remember me" | ✅ Done |
 | Limit on wrong passwords | ✅ Done |
 | `user:create` command | ✅ Done |
-| Dashboard with top navigation, light/dark theme | ✅ Done (cards are empty until their features exist) |
+| Dashboard with top navigation, light/dark theme | ✅ Done (cards: [dashboard.md](dashboard.md)) |
 | Tests for all of the above | ✅ Done |
-| API login with Sanctum tokens | ✅ Done, tests to do |
+| API login with Sanctum tokens | ✅ Done |
 | Set a new password for an existing account (manual password reset) | ⬜ To do |
-| App login (`brainhub-app`) | ⬜ To do |
+| App login (`brainhub-app`) | ✅ Merged, see `brainhub-app/docs/features/authentication.md` |
 
 ## How it works
 
@@ -39,7 +57,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 - **Wrong passwords:** after 5 wrong tries for the same email and IP address, login is blocked for up to a minute.
 - **Error message:** the same for a wrong password and an unknown email, so nobody can find out which emails have an account.
 - **Route names:** only the `GET` route is named `login`. Two routes with the same name make `route:cache` fail, and live runs it on every start.
-- **Views:** `auth/login.blade.php`, `dashboard.blade.php`, and `components/layout.blade.php` (the frame of every page).
+- **Views:** `auth/login.blade.php`, `dashboard/index.blade.php`, and `components/layout.blade.php` (the frame of every page).
 
 ## API login
 
@@ -88,8 +106,10 @@ Logged-out visitors can only open the login page; the home page (`/`) sends them
 | Dashboard and log out | private page needs login, logged-in user skips login, greeting and date in Indian time, logout |
 | Accounts | no `/register` page, hashed password, bad input refused |
 
+`tests/Feature/Auth/ApiLoginTest.php` (phone app): right password gives a working token, wrong password, wrong token, token stops after logout, 6th try blocked.
+
 ```bash
-./vendor/bin/sail artisan test --filter=LoginTest
+./vendor/bin/sail artisan test tests/Feature/Auth
 ./vendor/bin/sail artisan test --coverage
 ```
 

@@ -16,6 +16,7 @@
     --color-brand-task: #4f46e5;
     --color-brand-health: #e11d48;
     --color-brand-money: #059669;
+    --color-brand-day-count: #f59e0b;
 
     /* Login page animations (auth/login.blade.php) */
     --animate-draw: draw 8s ease-in-out infinite both;
@@ -30,5 +31,14 @@
     @keyframes fade-up {
         from { opacity: 0; transform: translateY(16px); }
         to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Success message (components/layout.blade.php): slides in from the right, waits, goes away */
+    --animate-toast: toast 5s ease-out forwards;
+
+    @keyframes toast {
+        0% { opacity: 0; transform: translateX(100%); }
+        6%, 92% { opacity: 1; transform: translateX(0); }
+        100% { opacity: 0; visibility: hidden; }
     }
 }

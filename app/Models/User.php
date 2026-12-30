@@ -39,4 +39,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+
+    /**
+     * @return HasMany<DayCount, $this>
+     */
+    public function dayCounts(): HasMany
+    {
+        return $this->hasMany(DayCount::class);
+    }
 }
