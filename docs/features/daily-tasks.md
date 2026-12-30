@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | In progress: website page and API done, phone app merged in `brainhub-app`; tests and dashboard card to do |
+| Status | In progress: website page and API done, phone app merged in `brainhub-app`; dashboard card to do |
 | Plan | [design](../planning/daily-tasks/README.md); full plan in `docs/planning/daily-tasks/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-28 |
+| Last updated | 2026-12-30 |
 
 ## What it does
 
@@ -49,7 +49,9 @@ Logged-in users only. `TaskPolicy` allows ticking and deleting only by the owner
 
 ## Tests
 
-None yet. To write: add, tick, delete, empty title, logged out, another user's task, for the website and the API.
+In `tests/Feature/Tasks/`: `TaskPageTest` (website) and `TaskApiTest` (API). Both check add, empty title, only own tasks in the list, tick, delete, another user's task (403) and logged out.
+
+Run them with `./vendor/bin/sail artisan test tests/Feature/Tasks`.
 
 ## Known limitations
 
