@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Building: website and API login live, API tests and new password to do |
+| Status | Building: website and API login live and tested; new password for an existing account to do |
 | Full plan | [BrainHub hub: authentication v1 plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/authentication/v1/plan.md) (goal, scope, data, steps) |
 | How it works now | [features/authentication.md](../../features/authentication.md) |
 

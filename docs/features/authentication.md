@@ -2,13 +2,31 @@
 
 | | |
 |---|---|
-| Status | In progress: website and API login done, app login merged in `brainhub-app`; API tests and new password to do |
+| Status | In progress: website and API login done, app login merged in `brainhub-app`; new password for an existing account to do |
 | Plan | [design](../planning/authentication/README.md); full plan in `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-28 |
+| Last updated | 2026-12-30 |
 
 ## What it does
 
 A user logs in with email and password and lands on the dashboard (the "Today" page). Every private page sends logged-out visitors to the login page. There is no sign-up page: accounts are created with a terminal command.
+
+## Screenshots
+
+Sample data, taken on 2026-12-30.
+
+### Login page
+
+![Login page with email, password and remember me](images/authentication/page.png)
+
+### Wrong password
+
+The email stays filled in, the password does not.
+
+![Login page with the message: Email or password is wrong](images/authentication/error.png)
+
+### On a phone
+
+<img src="images/authentication/phone.png" alt="Login page on a phone" width="300">
 
 ## Progress of v1
 
@@ -91,7 +109,7 @@ Logged-out visitors can only open the login page; the home page (`/`) sends them
 `tests/Feature/Auth/ApiLoginTest.php` (phone app): right password gives a working token, wrong password, wrong token, token stops after logout, 6th try blocked.
 
 ```bash
-./vendor/bin/sail artisan test --filter=LoginTest
+./vendor/bin/sail artisan test tests/Feature/Auth
 ./vendor/bin/sail artisan test --coverage
 ```
 

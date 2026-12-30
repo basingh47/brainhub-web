@@ -8,6 +8,6 @@ Start from [`_template.md`](_template.md).
 |---|---|---|
 | Authentication v1 (design) | In progress | [authentication/](authentication/README.md) |
 | Daily tasks v1 (design) | In progress | [daily-tasks/](daily-tasks/README.md) |
-| Day count v1 (design) | Draft | [day-count/](day-count/README.md) |
+| Day count v1 (design) | In progress | [day-count/](day-count/README.md) |
 
 Status values: `Draft` → `Approved` → `In progress` → `Done` (or `Dropped`).

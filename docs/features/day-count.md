@@ -16,7 +16,7 @@ Sample data, taken on 2026-12-30.
 
 ### The page
 
-![Day count page with cards for coming dates and days since](images/day-count/page.png)
+![Day count page with the Today banner, coming dates and days since](images/day-count/page.png)
 
 ### Add and edit
 
@@ -33,6 +33,10 @@ The window stays open and keeps what was typed.
 ### Delete
 
 ![Popup asking to confirm the delete](images/day-count/delete.png)
+
+### On a phone
+
+<img src="images/day-count/phone.png" alt="Day count page on a phone" width="300">
 
 ## How it works
 

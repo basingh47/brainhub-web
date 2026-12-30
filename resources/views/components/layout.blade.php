@@ -12,8 +12,8 @@
     ];
 @endphp
 <!DOCTYPE html>
-{{-- scrollbar-gutter keeps the place of the scrollbar free, so short and long pages do not jump --}}
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark:scheme-dark', '[scrollbar-gutter:stable]' => $nav])>
+{{-- overflow-y-scroll: always a scrollbar, so short and long pages do not jump --}}
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark:scheme-dark', 'overflow-y-scroll' => $nav])>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

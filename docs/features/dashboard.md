@@ -17,6 +17,26 @@ The "Today" page, the first page after login. It shows what to do today and what
 
 An empty card has a link to add the first item. When every task is done, the card says "All done 🎉".
 
+## Screenshots
+
+Sample data, taken on 2026-12-30.
+
+### The page
+
+![Dashboard with the cards Today's tasks and Coming up](images/dashboard/page.png)
+
+### Nothing added yet
+
+![Dashboard with empty cards and links to add a task or a date](images/dashboard/empty.png)
+
+### Dark theme
+
+![Dashboard in the dark theme](images/dashboard/dark.png)
+
+### On a phone
+
+<img src="images/dashboard/phone.png" alt="Dashboard on a phone" width="300">
+
 ## How it works
 
 - **Route:** `GET /dashboard` → `DashboardController`. `/` redirects here.

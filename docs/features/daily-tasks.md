@@ -10,6 +10,34 @@
 
 A simple to-do list. A user adds a task, ticks it off, unticks it, edits its title or deletes it. Newest tasks come first, ticked tasks move to "Completed today", and a progress bar shows how many are done today. Tasks completed on an earlier day are hidden. Each user only sees their own tasks. The API gives the phone app the same list.
 
+## Screenshots
+
+Sample data, taken on 2026-12-30.
+
+### The page
+
+Edit and Delete show on mouse-over, and always on a touch screen.
+
+![Tasks page with open tasks and tasks completed today](images/daily-tasks/page.png)
+
+### Edit
+
+![Edit window filled in with the title of a task](images/daily-tasks/edit.png)
+
+### Error message
+
+The window stays open.
+
+![Edit window with the message: The title field is required](images/daily-tasks/error.png)
+
+### Delete
+
+![Popup asking to confirm the delete](images/daily-tasks/delete.png)
+
+### On a phone
+
+<img src="images/daily-tasks/phone.png" alt="Tasks page on a phone" width="300">
+
 ## How it works
 
 ### Website (login needed)
