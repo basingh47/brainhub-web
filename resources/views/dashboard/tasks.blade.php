@@ -1,5 +1,5 @@
 {{-- Tasks card "Today's tasks", only to read: a click on a task opens the Tasks page. Needs: $openTasks, $doneCount, $progress --}}
-<section class="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-2 dark:border-slate-700 dark:bg-slate-800">
+<section class="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-800">
     <div class="flex items-center justify-between gap-4">
         <h2 class="flex items-center gap-2 font-semibold"><span class="size-2.5 rounded-full bg-brand-task dark:bg-indigo-400" aria-hidden="true"></span>Today's tasks</h2>
         <a href="{{ route('tasks.index') }}" aria-label="See all tasks" class="shrink-0 text-sm font-medium text-brand-task hover:underline dark:text-indigo-300">See all →</a>

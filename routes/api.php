@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DayCountController;
+use App\Http\Controllers\Api\HabitController;
+use App\Http\Controllers\Api\HabitTickController;
 use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,4 +16,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::apiResource('tasks', TaskController::class)->except('show')->names('api.tasks');
     Route::apiResource('day-counts', DayCountController::class)->except('show')->names('api.day-counts');
+    Route::get('/habits/sheet', [HabitController::class, 'sheet']);
+    Route::apiResource('habits', HabitController::class)->except('show')->names('api.habits');
+    Route::put('/habits/{habit}/ticks/{date}', [HabitTickController::class, 'store']);
+    Route::delete('/habits/{habit}/ticks/{date}', [HabitTickController::class, 'destroy']);
 });

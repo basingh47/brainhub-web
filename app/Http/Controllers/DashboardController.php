@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\HabitSheet;
+use App\Support\Week;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -36,6 +38,7 @@ class DashboardController extends Controller
             'doneCount' => $doneCount,
             'progress' => $tasks->isEmpty() ? 0 : round($doneCount / $tasks->count() * 100),
             'comingUp' => $comingUp,
+            'habitSheet' => new HabitSheet($user, new Week),
         ]);
     }
 }

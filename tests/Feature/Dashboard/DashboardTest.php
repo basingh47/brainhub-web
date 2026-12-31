@@ -3,6 +3,7 @@
 namespace Tests\Feature\Dashboard;
 
 use App\Models\DayCount;
+use App\Models\Habit;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -59,15 +60,18 @@ class DashboardTest extends TestCase
     {
         Task::factory()->for(User::factory())->create(['title' => 'Secret task']);
         DayCount::factory()->for(User::factory())->create(['name' => 'Secret trip']);
+        Habit::factory()->create(['name' => 'Secret habit']);
 
         $response = $this->actingAs(User::factory()->create())->get('/dashboard');
 
         $response->assertDontSee('Secret task');
         $response->assertDontSee('Secret trip');
+        $response->assertDontSee('Secret habit');
 
         // Nothing of my own yet
         $response->assertSee('Nothing to do yet');
         $response->assertSee('No dates coming up');
+        $response->assertSee('No habits yet');
     }
 
     public function test_it_says_all_done_when_no_task_is_open(): void
@@ -78,5 +82,29 @@ class DashboardTest extends TestCase
         $this->actingAs($user)->get('/dashboard')
             ->assertSee('All done')
             ->assertDontSee('Nothing to do yet');
+    }
+
+    // Today is a Wednesday
+    public function test_it_shows_only_the_habits_of_today(): void
+    {
+        $user = User::factory()->create();
+        Habit::factory()->for($user)->create(['name' => 'Gym', 'days' => [1, 5]]);
+        Habit::factory()->for($user)->create(['name' => 'Read']);
+        $walk = Habit::factory()->for($user)->create(['name' => 'Walk']);
+        $walk->ticks()->create(['date' => '2026-12-30']);
+
+        $response = $this->actingAs($user)->get('/dashboard');
+
+        $response->assertSeeTextInOrder(["Today's habits", '1 left', '1 done', 'Read', 'Walk']);
+        $response->assertDontSee('Gym');
+        $response->assertDontSee('/ticks/'); // only to read
+    }
+
+    public function test_it_says_when_no_habit_is_planned_today(): void
+    {
+        $user = User::factory()->create();
+        Habit::factory()->for($user)->create(['days' => [1]]);
+
+        $this->actingAs($user)->get('/dashboard')->assertSee('No habits planned today');
     }
 }

@@ -7,7 +7,7 @@
     $links = [
         ['label' => 'Today', 'route' => 'dashboard'],
         ['label' => 'Tasks', 'route' => 'tasks.index'],
-        ['label' => 'Habits', 'route' => null],
+        ['label' => 'Habits', 'route' => 'habits.index'],
         ['label' => 'Day count', 'route' => 'day-count.index'],
     ];
 @endphp
@@ -59,7 +59,7 @@
                     <nav aria-label="Main" class="order-last -mx-4 flex w-screen gap-1 overflow-x-auto px-4 pb-2 whitespace-nowrap sm:mx-0 sm:w-full sm:px-0 lg:order-none lg:w-auto lg:pb-0">
                         @foreach ($links as $link)
                             @if ($link['route'])
-                                <a href="{{ route($link['route']) }}" @if (request()->routeIs($link['route'])) aria-current="page" @endif
+                                <a href="{{ route($link['route']) }}" @if (request()->routeIs($link['route'], Str::before($link['route'], '.').'.*')) aria-current="page" @endif
                                     class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 aria-[current=page]:bg-brand-task/10 aria-[current=page]:text-brand-task dark:text-slate-300 dark:hover:bg-slate-700 dark:aria-[current=page]:bg-indigo-400/15 dark:aria-[current=page]:text-indigo-300">
                                     {{ $link['label'] }}
                                 </a>
