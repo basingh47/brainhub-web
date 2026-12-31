@@ -5,6 +5,7 @@
     {{-- One file per card, named after its feature. A new feature adds its own card here --}}
     <div class="mt-8 grid items-start gap-6 lg:grid-cols-3">
         @include('dashboard.tasks')
+        @include('dashboard.habits')
         @include('dashboard.day-count')
     </div>
 </x-layout>

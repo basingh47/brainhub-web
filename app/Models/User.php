@@ -47,4 +47,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(DayCount::class);
     }
+
+    /**
+     * @return HasMany<Habit, $this>
+     */
+    public function habits(): HasMany
+    {
+        return $this->hasMany(Habit::class);
+    }
 }

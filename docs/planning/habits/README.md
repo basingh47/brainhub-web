@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft, not built yet |
+| Status | Built, not live yet. How it works now: [features/habits.md](../../features/habits.md) |
 | What and why | [PRD in the BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) |
 | How it is built | [Technical plan in the hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md): tables, logic, routes, API, tests |
 | Last updated | 2026-12-31 |
@@ -87,10 +87,10 @@ Today's habits, only to read. Everything ticked: "All done 🎉". The three card
 
 ## To build here
 
-- [ ] Migrations, models, factories
-- [ ] Sheet logic + tests
-- [ ] Manage habits page + tests
-- [ ] Sheet page with ticking and old weeks + tests
-- [ ] Dashboard card, menu link (remove "Soon")
-- [ ] API + tests
-- [ ] `docs/features/habits.md` with screenshots
+- [x] Migrations, models, factories
+- [x] Sheet logic + tests
+- [x] Manage habits page + tests
+- [x] Sheet page with ticking and old weeks + tests
+- [x] Dashboard card, menu link (remove "Soon")
+- [x] API + tests
+- [x] `docs/features/habits.md` with screenshots

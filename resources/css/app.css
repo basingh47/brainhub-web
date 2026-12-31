@@ -17,6 +17,7 @@
     --color-brand-health: #e11d48;
     --color-brand-money: #059669;
     --color-brand-day-count: #f59e0b;
+    --color-brand-habits: #059669;
 
     /* Login page animations (auth/login.blade.php) */
     --animate-draw: draw 8s ease-in-out infinite both;
