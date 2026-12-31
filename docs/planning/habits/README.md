@@ -20,7 +20,7 @@ Only for ticking and looking.
 | **Header** | today's date, title, "Manage habits" |
 | **Week bar** | `‹ ›`, "7 of 10 done", progress bar. `›` is off in the current week |
 | **Day row** | Mon to Sun with the date, today is green |
-| **Habit rows** | one row for each habit, sorted by name |
+| **Habit rows** | one row for each habit, sorted by name. At the end its result: "3/4" is done / planned until today |
 | **Legend** | what the signs mean |
 
 | Box | Meaning | Click |
@@ -30,6 +30,10 @@ Only for ticking and looking.
 | ✗ red | planned, but missed | ticks it |
 | dashed border | future day | nothing |
 | – | not planned | nothing |
+
+**All done today:** shows when all of today's habits are ticked.
+
+![Sheet with everything done today](images/all-done.png)
 
 **Old week** (`/habits?week=2026-12-21`): only to look, nothing can be clicked.
 
@@ -61,13 +65,17 @@ New, edit and delete.
 
 ![New habit window with errors](images/error.png)
 
+**Same name:** two active habits cannot have the same name.
+
+![New habit window with a name that is already used](images/same-name.png)
+
 **Delete:** asks first.
 
 ![Delete window](images/delete.png)
 
 ## 3. Dashboard card
 
-Today's habits, only to read. The three cards get the same width.
+Today's habits, only to read. Everything ticked: "All done 🎉". The three cards get the same width.
 
 ![Dashboard with the habits card](images/dashboard.png)
 
