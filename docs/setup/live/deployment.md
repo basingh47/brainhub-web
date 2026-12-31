@@ -12,7 +12,9 @@ Northflank project "BrainHub" (Northflank Cloud, Europe-West / London, free Deve
 └── Secrets  brainhub-db-link  passes the database connection to the service
 ```
 
-Public URL: https://p01--brainhub-web--tmhr9998r6n8.code.run
+Public URL: https://app.brainhub.dpdns.org (set up in [domain.md](domain.md))
+
+Backup URL from Northflank: https://p01--brainhub-web--tmhr9998r6n8.code.run
 
 ## Limits and plan
 
