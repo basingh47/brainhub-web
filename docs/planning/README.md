@@ -4,6 +4,8 @@ Plans for work that is not finished yet. Write one **before** starting any featu
 
 Start from [`_template.md`](_template.md).
 
+Small things to build or fix later: [must-do.md](must-do.md).
+
 | Plan | Status | Doc |
 |---|---|---|
 | Authentication v1 (design) | In progress | [authentication/](authentication/README.md) |
