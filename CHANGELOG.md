@@ -2,6 +2,42 @@
 
 Newest release first. Versions are `0.x` until daily tasks, habits and day count all work.
 
+## v0.4.0: habits (2026-12-31)
+
+Tick the things you do every week, and see what you missed. "Routine" is now called "Habits".
+
+### New
+
+- **Habits page:** a sheet for this week, Monday to Sunday. Click a box to tick it, click again to untick
+- **Missed days:** a planned day without a tick becomes a cross by itself. You can still tick a day you forgot, until the week is over
+- **Results:** "3/4" for each habit, a total for the week, and "All done today 🎉"
+- **Old weeks:** look back at every week. They never change, also after you edit or delete a habit
+- **Manage habits:** add, edit and delete habits, and choose their days
+- **Dashboard:** a card with today's habits
+- **API for the phone app:** habits, the weekly sheet, tick and untick
+
+### Changed
+
+- "Routine" is now "Habits" in the menu and on the login page
+- The three cards on the dashboard have the same width
+
+### Security
+
+- Everyone only sees and changes their own habits
+
+### Not included yet
+
+- Habits in the phone app
+- Subtasks, streaks and reminders for habits
+- Resetting a forgotten password
+
+### For developers
+
+- Database: new tables `habits` and `habit_ticks`. The migrations run when the container starts
+- No new environment variables are required
+- 57 new tests, 139 in total
+- How it works: [habits.md](docs/features/habits.md)
+
 ## v0.3.0: day count and dashboard (2026-12-30)
 
 Count the days to a trip or a birthday, or since something started. The dashboard now shows your tasks and your next dates.
