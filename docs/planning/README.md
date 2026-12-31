@@ -11,5 +11,6 @@ Small things to build or fix later: [must-do.md](must-do.md).
 | Authentication v1 (design) | In progress | [authentication/](authentication/README.md) |
 | Daily tasks v1 (design) | In progress | [daily-tasks/](daily-tasks/README.md) |
 | Day count v1 (design) | In progress | [day-count/](day-count/README.md) |
+| Habits v1 (design) | Draft | [habits/](habits/README.md) |
 
 Status values: `Draft` → `Approved` → `In progress` → `Done` (or `Dropped`).
