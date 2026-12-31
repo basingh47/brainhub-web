@@ -4,7 +4,7 @@
 |---|---|
 | Status | In progress: website page, API and [dashboard card](dashboard.md) work; app screen to do |
 | Plan | [design](../planning/day-count/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-30 |
+| Last updated | 2026-12-31 |
 
 ## What it does
 
@@ -12,7 +12,7 @@ Counts the days to or from a date. **Days left** counts down to something coming
 
 ## Screenshots
 
-Sample data, taken on 2026-12-30.
+Sample data, taken on 2026-12-31.
 
 ### The page
 

@@ -13,7 +13,7 @@
 
             <div class="m-auto w-full max-w-lg py-10">
                 <h2 class="font-display text-4xl font-bold leading-tight tracking-tight xl:text-5xl">Your day,<br>in one place.</h2>
-                <p class="mt-4 text-indigo-200">Plan your tasks, keep your routine and see what is coming next.</p>
+                <p class="mt-4 text-indigo-200">Plan your tasks, keep your habits and see what is coming next.</p>
 
                 <div class="mt-10 grid grid-cols-2 gap-4" aria-hidden="true">
                     {{-- Daily tasks: ticks draw themselves one after another --}}
@@ -33,19 +33,19 @@
                         </ul>
                     </div>
 
-                    {{-- Routine: the ring fills up to the goals done (example: 3 of 5) --}}
-                    @php([$done, $goals] = [3, 5])
+                    {{-- Habits: the ring fills up to the habits done (example: 3 of 5) --}}
+                    @php([$done, $habits] = [3, 5])
                     <div class="rounded-2xl border border-white/10 bg-white/5 p-5 motion-safe:animate-fade-up" style="animation-delay: 150ms">
-                        <p class="text-sm font-medium text-indigo-200">Routine</p>
+                        <p class="text-sm font-medium text-indigo-200">Habits</p>
                         <div class="mt-3 flex items-center gap-3">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="size-14 shrink-0 -rotate-90 text-emerald-400">
                                 <circle cx="12" cy="12" r="10" class="opacity-20" />
-                                <circle cx="12" cy="12" r="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="{{ 1 - $done / $goals }}"
-                                    class="motion-safe:animate-draw" style="--draw-to: {{ 1 - $done / $goals }}" />
+                                <circle cx="12" cy="12" r="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="{{ 1 - $done / $habits }}"
+                                    class="motion-safe:animate-draw" style="--draw-to: {{ 1 - $done / $habits }}" />
                             </svg>
                             <div>
-                                <p class="font-display text-xl font-bold tabular-nums">{{ $done }} of {{ $goals }}</p>
-                                <p class="text-sm text-indigo-200">goals done</p>
+                                <p class="font-display text-xl font-bold tabular-nums">{{ $done }} of {{ $habits }}</p>
+                                <p class="text-sm text-indigo-200">habits done</p>
                             </div>
                         </div>
                     </div>

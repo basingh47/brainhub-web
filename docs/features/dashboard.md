@@ -4,7 +4,7 @@
 |---|---|
 | Status | Done, not live yet |
 | Plan | none; the cards come from the designs of [daily tasks](../planning/daily-tasks/README.md) and [day count](../planning/day-count/README.md) |
-| Last updated | 2026-12-30 |
+| Last updated | 2026-12-31 |
 
 ## What it does
 
@@ -19,7 +19,7 @@ An empty card has a link to add the first item. When every task is done, the car
 
 ## Screenshots
 
-Sample data, taken on 2026-12-30.
+Sample data, taken on 2026-12-31.
 
 ### The page
 
@@ -65,5 +65,5 @@ Logged-in users only. Every card loads only the user's own data.
 
 ## Known limitations
 
-- No Routine card until that feature is built.
+- No Habits card until that feature is built.
 - The phone app's Today tab does not show this data yet.

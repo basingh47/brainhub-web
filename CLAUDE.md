@@ -48,7 +48,7 @@ Boost replaces these bootstrap instructions with guidelines tailored to the appl
 
 # BrainHub project rules
 
-BrainHub is a personal app for daily tasks and routines, health and exercise, and personal finance. All data is stored as rows in MySQL. Stack: Laravel 13, PHP 8.3, Vite 8, Tailwind CSS 4.
+BrainHub is a personal app for daily tasks and habits, health and exercise, and personal finance. All data is stored as rows in MySQL. Stack: Laravel 13, PHP 8.3, Vite 8, Tailwind CSS 4.
 
 ## Skills
 

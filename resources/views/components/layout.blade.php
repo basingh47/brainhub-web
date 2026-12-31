@@ -7,7 +7,7 @@
     $links = [
         ['label' => 'Today', 'route' => 'dashboard'],
         ['label' => 'Tasks', 'route' => 'tasks.index'],
-        ['label' => 'Routine', 'route' => null],
+        ['label' => 'Habits', 'route' => null],
         ['label' => 'Day count', 'route' => 'day-count.index'],
     ];
 @endphp
@@ -17,7 +17,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="BrainHub: daily routine, health and finance in one place.">
+        <meta name="description" content="BrainHub: daily tasks, habits, health and finance in one place.">
         <meta name="theme-color" content="#1E1B4B">
 
         <title>{{ $title }} · BrainHub</title>

@@ -1,7 +1,7 @@
 {
   "name": "BrainHub",
   "short_name": "BrainHub",
-  "description": "Daily routine, health and finance in one place.",
+  "description": "Daily tasks, habits, health and finance in one place.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8FAFC",

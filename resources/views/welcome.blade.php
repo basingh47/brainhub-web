@@ -11,7 +11,7 @@
         </div>
 
         <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
-            <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-brand-task" aria-hidden="true"></span>Daily routine</li>
+            <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-brand-task" aria-hidden="true"></span>Habits</li>
             <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-brand-health" aria-hidden="true"></span>Health</li>
             <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-brand-money" aria-hidden="true"></span>Finance</li>
         </ul>

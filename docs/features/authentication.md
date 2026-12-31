@@ -4,7 +4,7 @@
 |---|---|
 | Status | In progress: website and API login done, app login merged in `brainhub-app`; new password for an existing account to do |
 | Plan | [design](../planning/authentication/README.md); full plan in `docs/planning/authentication/v1/plan.md` in the BrainHub hub repo |
-| Last updated | 2026-12-30 |
+| Last updated | 2026-12-31 |
 
 ## What it does
 
@@ -12,7 +12,7 @@ A user logs in with email and password and lands on the dashboard (the "Today" p
 
 ## Screenshots
 
-Sample data, taken on 2026-12-30.
+Sample data, taken on 2026-12-31.
 
 ### Login page
 
