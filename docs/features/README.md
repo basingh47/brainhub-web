@@ -11,5 +11,5 @@ Screenshots go in `images/<feature-name>/`: `page.png`, one per window or error,
 | Authentication (website and API login) | In progress | [authentication.md](authentication.md) |
 | Daily tasks | Done | [daily-tasks.md](daily-tasks.md) |
 | Day count | Done | [day-count.md](day-count.md) |
-| Habits | In progress | [habits.md](habits.md) |
+| Habits | Done | [habits.md](habits.md) |
 | Dashboard | Done | [dashboard.md](dashboard.md) |

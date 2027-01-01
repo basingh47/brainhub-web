@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | In progress: website pages, API, [dashboard card](dashboard.md) and phone app work; [improvements](../planning/habits/TODO.md) left |
+| Status | Done: website pages, API, [dashboard card](dashboard.md) and phone app |
 | Plan | [design](../planning/habits/v1/README.md); PRD and full plan in `docs/planning/habits/v1/` in the BrainHub hub repo |
 | Last updated | 2027-01-01 |
 
@@ -178,4 +178,4 @@ Run them with `./vendor/bin/sail artisan test tests/Feature/Habits`.
 
 ## Known limitations
 
-- The phone app (v0.2.0) cannot set a ✗ or change the order yet. Its Today card hides a habit that has a ✗ today.
+- App v0.2.0 cannot set a ✗ or change the order, and hides a habit with a ✗ on its Today card. Update the app to v0.3.0.
