@@ -5,21 +5,22 @@ namespace App\Http\Controllers;
 use App\Http\Requests\HabitTickRequest;
 use App\Models\Habit;
 
+// Both go back to the page of the click: the sheet, an old week or the dashboard
 class HabitTickController extends Controller
 {
-    // Tick. A second click on the same day changes nothing
+    // ✓, or ✗ with is_done=0. Sending the same again changes nothing
     public function store(HabitTickRequest $request, Habit $habit)
     {
-        $habit->ticks()->firstOrCreate(['date' => $request->day()]);
+        $habit->ticks()->updateOrCreate(['date' => $request->day()], ['is_done' => $request->isDone()]);
 
-        return redirect()->route('habits.index');
+        return back(fallback: route('habits.index'));
     }
 
-    // Untick
+    // Empty again
     public function destroy(HabitTickRequest $request, Habit $habit)
     {
         $habit->ticks()->whereDate('date', $request->day())->delete();
 
-        return redirect()->route('habits.index');
+        return back(fallback: route('habits.index'));
     }
 }

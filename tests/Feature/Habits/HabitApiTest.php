@@ -45,7 +45,8 @@ class HabitApiTest extends TestCase
             'starts_on' => '2026-12-28', 'ends_on' => '2027-01-03', 'today' => '2026-12-31',
             'is_current' => true, 'has_older_week' => true, 'done' => 1, 'planned' => 3, 'all_done_today' => false,
         ]]);
-        $response->assertJsonPath('data.habits.0.boxes.0', ['date' => '2026-12-28', 'state' => 'done']);
+        $response->assertJsonPath('data.habits.0.boxes.0', ['date' => '2026-12-28', 'state' => 'done', 'can_change' => false]);
+        $response->assertJsonPath('data.habits.0.boxes.*.can_change', [false, false, false, true, false, false, false]);
         $response->assertJsonPath('data.habits.0.boxes.*.state', ['done', 'missed', 'off', 'open', 'off', 'off', 'off']);
     }
 
@@ -100,6 +101,20 @@ class HabitApiTest extends TestCase
         $this->assertDatabaseCount('habit_ticks', 0);
     }
 
+    public function test_user_can_set_a_cross(): void
+    {
+        $gym = Habit::factory()->for($this->user)->create();
+        $url = "/api/habits/{$gym->id}/ticks/2026-12-31";
+        $this->actingAs($this->user, 'sanctum');
+
+        $this->putJson($url, ['is_done' => false])->assertNoContent();
+        $this->getJson('/api/habits/sheet')->assertJsonPath('data.habits.0.boxes.3.state', 'missed');
+
+        // Without is_done it is a tick, like the first app version sends it
+        $this->putJson($url)->assertNoContent();
+        $this->getJson('/api/habits/sheet')->assertJsonPath('data.habits.0.boxes.3.state', 'done');
+    }
+
     public function test_errors(): void
     {
         $gym = Habit::factory()->for($this->user)->create();
@@ -107,7 +122,7 @@ class HabitApiTest extends TestCase
         $this->actingAs($this->user, 'sanctum');
 
         $this->postJson('/api/habits', [])->assertJsonValidationErrors(['name', 'days']);
-        $this->putJson("/api/habits/{$gym->id}/ticks/2026-12-25")->assertJsonValidationErrors(['date' => 'This week is over.']);
+        $this->putJson("/api/habits/{$gym->id}/ticks/2026-12-25")->assertJsonValidationErrors(['date' => 'This day is over.']);
         $this->putJson("/api/habits/{$other->id}/ticks/2026-12-31")->assertForbidden();
         $this->patchJson("/api/habits/{$other->id}", ['name' => 'Hacked', 'days' => [1]])->assertForbidden();
         $this->deleteJson("/api/habits/{$other->id}")->assertForbidden();

@@ -14,19 +14,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
 // Never call delete() on a habit: old weeks still need it. use stop()
-#[Fillable(['name', 'days', 'starts_on', 'ends_on'])]
+#[Fillable(['name', 'days', 'days_from', 'days_before', 'starts_on', 'ends_on'])]
 class Habit extends Model
 {
     /** @use HasFactory<HabitFactory> */
     use HasFactory;
 
     /**
-     * @return array{days: 'array', starts_on: 'date', ends_on: 'date'}
+     * @return array{days: 'array', days_from: 'date', days_before: 'array', starts_on: 'date', ends_on: 'date'}
      */
     protected function casts(): array
     {
         return [
             'days' => 'array', // JSON in the database, a list in PHP: [1, 3, 5]
+            'days_from' => 'date',
+            'days_before' => 'array',
             'starts_on' => 'date',
             'ends_on' => 'date',
         ];
@@ -93,7 +95,10 @@ class Habit extends Model
 
     public function isPlannedOn(CarbonInterface $day): bool
     {
-        return $day->gte($this->starts_on) && in_array($day->dayOfWeekIso, $this->days);
+        // Days that were over at the last edit keep the plan they had
+        $days = $this->days_from && $day->lt($this->days_from) ? $this->days_before : $this->days;
+
+        return $day->gte($this->starts_on) && in_array($day->dayOfWeekIso, $days ?? []);
     }
 
     // "Every day" or "Mon, Wed, Fri"
@@ -108,18 +113,31 @@ class Habit extends Model
 
     /**
      * Edit. Old weeks must not change, so the old row ends last Sunday and a new row starts this Monday.
+     * New days count from today: the days of this week that are over keep their old plan.
      * Returns the habit to use from now on: it can have a new id.
      *
      * @param  array{name: string, days: list<int>}  $data
      */
     public function change(array $data): Habit
     {
-        $monday = (new Week)->monday;
+        $week = new Week;
+        $monday = $week->monday;
+
+        $daysBefore = collect($week->days())
+            ->filter(fn (CarbonInterface $day) => $day->lt($week->today) && $this->isPlannedOn($day))
+            ->map(fn (CarbonInterface $day) => $day->dayOfWeekIso)
+            ->values()->all();
 
         $this->fill($data);
 
-        // Nothing changed, or no old week uses this row yet: no new row needed
-        if (! $this->isDirty() || $this->starts_on->gte($monday)) {
+        if (! $this->isDirty()) {
+            return $this;
+        }
+
+        $this->fill(['days_from' => $week->today, 'days_before' => $daysBefore]);
+
+        // No old week uses this row yet: no new row needed
+        if ($this->starts_on->gte($monday)) {
             $this->save();
 
             return $this;

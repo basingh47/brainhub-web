@@ -35,7 +35,7 @@ class HabitSheet
     }
 
     /**
-     * Only the habits planned today, or done today.
+     * Only the habits planned today, or done today. "missed" is a ✗ set by the user.
      *
      * @return Collection<int, array{habit: Habit, boxes: array<string, string>, done: int, planned: int}>
      */
@@ -44,7 +44,7 @@ class HabitSheet
         $today = $this->week->today->toDateString();
 
         return $this->rows
-            ->filter(fn (array $row) => in_array($row['boxes'][$today] ?? null, ['done', 'open']))
+            ->filter(fn (array $row) => in_array($row['boxes'][$today] ?? null, ['done', 'open', 'missed']))
             ->values();
     }
 
@@ -58,6 +58,14 @@ class HabitSheet
         $count = $this->todayRows()->count();
 
         return $count > 0 && $this->doneTodayCount() === $count;
+    }
+
+    // Can this box be clicked? Not when the habit ended: deleted, or replaced by an edit
+    public function canChange(Habit $habit, CarbonImmutable $day, string $state): bool
+    {
+        return $habit->ends_on === null
+            && $this->week->isOpen($day)
+            && in_array($state, ['done', 'open', 'missed']);
     }
 
     // Is there an older week with a habit? If not, there is no way back
@@ -96,9 +104,12 @@ class HabitSheet
     // What one box shows. The first match wins
     private function box(Habit $habit, CarbonImmutable $day): string
     {
+        $isDone = $habit->ticks->first(fn ($tick) => $tick->date->isSameDay($day))?->is_done;
+
         return match (true) {
-            $habit->ticks->contains(fn ($tick) => $tick->date->isSameDay($day)) => 'done',
+            $isDone === true => 'done',
             ! $habit->isPlannedOn($day) => 'off',
+            $isDone === false => 'missed', // a ✗ set by the user
             $day->gt($this->week->today) => 'future',
             $day->eq($this->week->today) => 'open',
             default => 'missed',

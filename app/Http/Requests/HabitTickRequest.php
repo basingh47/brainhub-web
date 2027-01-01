@@ -8,7 +8,7 @@ use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Gate;
 
-// Tick (PUT) and untick (DELETE). The date comes from the address: /habits/2/ticks/2026-12-28
+// Set ✓ or ✗ (PUT) and make empty (DELETE). The date comes from the address: /habits/2/ticks/2026-12-28
 class HabitTickRequest extends FormRequest
 {
     public function authorize(): bool
@@ -25,24 +25,25 @@ class HabitTickRequest extends FormRequest
 
     public function rules(): array
     {
-        $week = new Week;
+        $today = (new Week)->today;
 
         return [
             'date' => [
                 'bail',
                 'required',
                 'date_format:Y-m-d',
-                'after_or_equal:'.$week->monday->toDateString(),
-                'before_or_equal:'.$week->today->toDateString(),
+                'after_or_equal:'.$today->subDay()->toDateString(), // yesterday, see Week::isOpen()
+                'before_or_equal:'.$today->toDateString(),
                 $this->plannedDay(...),
             ],
+            'is_done' => 'boolean', // only for PUT. Not sent = ✓
         ];
     }
 
     public function messages(): array
     {
         return [
-            'date.after_or_equal' => 'This week is over.',
+            'date.after_or_equal' => 'This day is over.',
             'date.before_or_equal' => 'This day is still to come.',
         ];
     }
@@ -50,6 +51,11 @@ class HabitTickRequest extends FormRequest
     public function day(): CarbonImmutable
     {
         return CarbonImmutable::parse($this->validated('date'));
+    }
+
+    public function isDone(): bool
+    {
+        return $this->boolean('is_done', true);
     }
 
     // Untick is always fine: after an edit, a tick can be on a day that is not planned any more

@@ -1,6 +1,6 @@
-{{-- One box of the sheet. Needs: $habit, $day, $state (done, open, missed, future or off), $week --}}
+{{-- One box of the sheet. Needs: $habit, $day, $state (done, open, missed, future or off), $week, $sheet --}}
 @php
-    $texts = ['done' => 'done', 'open' => 'not done yet', 'missed' => 'missed', 'future' => 'still to come', 'off' => 'not planned'];
+    $texts = ['done' => 'done', 'open' => 'not done yet', 'missed' => $day->eq($week->today) ? 'not done' : 'missed', 'future' => 'still to come', 'off' => 'not planned'];
     $label = $habit->name.', '.$day->format('l j F').': '.$texts[$state];
     $look = 'flex size-10 items-center justify-center rounded-xl text-lg font-bold '.[
         'done' => 'bg-brand-habits text-white',
@@ -12,14 +12,9 @@
     $sign = ['done' => '✓', 'missed' => '✗', 'off' => '–'][$state] ?? '';
 @endphp
 
-{{-- Only this week, and only until today --}}
-@if ($week->isCurrent() && in_array($state, ['done', 'open', 'missed']))
-    <form action="{{ route($state === 'done' ? 'habits.ticks.destroy' : 'habits.ticks.store', [$habit, $day->toDateString()]) }}" method="POST">
-        @csrf
-        @method($state === 'done' ? 'DELETE' : 'PUT')
-        <button type="submit" aria-label="{{ $label }}"
-            class="{{ $look }} cursor-pointer transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-habits">{{ $sign }}</button>
-    </form>
+{{-- Only today and yesterday can be clicked --}}
+@if ($sheet->canChange($habit, $day, $state))
+    <x-habit-click :$habit :$day :$state :today="$week->today" :aria-label="$label" :class="$look">{{ $sign }}</x-habit-click>
 @else
-    <span role="img" aria-label="{{ $label }}" @class([$look, 'opacity-70' => ! $week->isCurrent()])>{{ $sign }}</span>
+    <span role="img" aria-label="{{ $label }}" @class([$look, 'opacity-60' => $day->lt($week->today)])>{{ $sign }}</span>
 @endif

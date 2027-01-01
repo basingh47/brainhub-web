@@ -32,10 +32,10 @@ class HabitPageTest extends TestCase
 
         $response->assertOk();
         $response->assertSeeText(['28 Dec – 3 Jan', '1 of 2', 'Gym', '1/2']);
-        // Monday can be unticked, today can be ticked, and Tuesday cannot be clicked
+        // Today can be clicked, Monday is locked
         $response->assertSee('Gym, Monday 28 December: done');
         $response->assertSee("/habits/{$gym->id}/ticks/2026-12-31");
-        $response->assertDontSee("/habits/{$gym->id}/ticks/2026-12-29");
+        $response->assertDontSee("/habits/{$gym->id}/ticks/2026-12-28");
     }
 
     public function test_an_old_week_can_only_be_looked_at(): void

@@ -97,7 +97,28 @@ class DashboardTest extends TestCase
 
         $response->assertSeeTextInOrder(["Today's habits", '1 left', '1 done', 'Read', 'Walk']);
         $response->assertDontSee('Gym');
-        $response->assertDontSee('/ticks/'); // only to read
+    }
+
+    public function test_a_habit_can_be_ticked_on_the_dashboard(): void
+    {
+        $habit = Habit::factory()->for($user = User::factory()->create())->create();
+        $url = "/habits/{$habit->id}/ticks/2026-12-30";
+
+        $this->actingAs($user)->get('/dashboard')->assertSee($url);
+        $this->from('/dashboard')->put($url, ['is_done' => '1'])->assertRedirect('/dashboard');
+
+        // The list stays, so a wrong click can be changed
+        $this->get('/dashboard')->assertSee('All done 🎉')->assertSee($url);
+    }
+
+    public function test_a_habit_with_a_cross_is_not_left_and_not_done(): void
+    {
+        $user = User::factory()->create();
+        Habit::factory()->for($user)->create()->ticks()->create(['date' => '2026-12-30', 'is_done' => false]);
+
+        $this->actingAs($user)->get('/dashboard')
+            ->assertSeeTextInOrder(['0 left', '0 done', '✗', 'not done'])
+            ->assertDontSee('All done 🎉');
     }
 
     public function test_it_says_when_no_habit_is_planned_today(): void

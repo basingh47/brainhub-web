@@ -4,16 +4,16 @@
 |---|---|
 | Status | Done: website page; the phone app shows the same cards on its Today tab |
 | Plan | none; the cards come from the designs of [daily tasks](../planning/daily-tasks/v1/README.md) [day count](../planning/day-count/v1/README.md) and [habits](../planning/habits/v1/README.md) |
-| Last updated | 2026-12-31 |
+| Last updated | 2027-01-01 |
 
 ## What it does
 
-The "Today" page, the first page after login. It shows what to do today and what is coming, **only to read**. Adding, ticking and editing happen on the feature pages.
+The "Today" page, the first page after login. It shows what to do today and what is coming. Habits can be ticked here; everything else happens on the feature pages.
 
 | Card | Shows | "See all" opens |
 |---|---|---|
 | Today's tasks | how many are left and done today, progress bar, the 3 newest open tasks; a click on one opens the Tasks page | `/tasks` |
-| Today's habits | the habits planned today, how many are left and done, progress bar | `/habits` |
+| Today's habits | the habits planned today, how many are left and done, progress bar. A click changes one: empty → ✓ → ✗ → empty | `/habits` |
 | Coming up | the next 3 dates with the days left, nearest first; "Today" when it is today | `/day-count` |
 
 An empty card has a link to add the first item. When every task or habit of today is done, its card says "All done 🎉".
@@ -62,7 +62,7 @@ Logged-in users only. Every card loads only the user's own data.
 
 ## Tests
 
-`tests/Feature/Dashboard/DashboardTest.php`: the 3 newest open tasks, the next 3 dates, the habits of today, only own data, empty cards, all done. Greeting, date and login are checked in `tests/Feature/Auth/LoginTest.php`.
+`tests/Feature/Dashboard/DashboardTest.php`: the 3 newest open tasks, the next 3 dates, the habits of today and ticking them, only own data, empty cards, all done. Greeting, date and login are checked in `tests/Feature/Auth/LoginTest.php`.
 
 ## Known limitations
 
