@@ -42,13 +42,40 @@ class HabitHistoryTest extends TestCase
         $this->assertSame(['Gym', 3, 3], array_slice($before[0], 0, 3));
     }
 
-    public function test_an_edit_counts_from_this_monday_and_keeps_the_ticks_of_this_week(): void
+    public function test_new_days_count_from_today_and_the_ticks_of_this_week_stay(): void
     {
         $this->edit($this->gym, ['name' => 'Swimming', 'days' => [2, 4]]);
 
         $this->assertSame([[
-            'Swimming', 1, 3, ['done', 'missed', 'off', 'open', 'off', 'off', 'off'],
+            // Tuesday is new, but it is over: no cross. Wednesday was missed: the cross stays
+            'Swimming', 1, 3, ['done', 'off', 'missed', 'open', 'off', 'off', 'off'],
         ]], $this->sheet());
+
+        // Next week only has the new days
+        $this->travelTo('2027-01-10 12:00:00');
+        $this->assertSame(['off', 'missed', 'off', 'missed', 'off', 'off', 'off'], $this->sheet()[0][3]);
+        $this->assertSame(['done', 'off', 'missed', 'missed', 'off', 'off', 'off'], $this->sheet('2026-12-28')[0][3]);
+    }
+
+    public function test_every_edit_of_a_week_only_counts_from_its_own_day(): void
+    {
+        $this->travelTo('2026-12-29 12:00:00'); // Tuesday
+        $this->edit($this->gym, ['name' => 'Gym', 'days' => [2]]);
+
+        $this->travelTo('2026-12-31 12:00:00'); // Thursday
+        $this->edit($this->user->habits()->active()->sole(), ['name' => 'Gym', 'days' => [3, 4, 5]]);
+
+        // Monday: the first plan. Tuesday and Wednesday: the second. From Thursday: the third
+        $this->assertSame(['done', 'missed', 'off', 'open', 'future', 'off', 'off'], $this->sheet()[0][3]);
+    }
+
+    public function test_an_edit_of_a_habit_from_this_week_keeps_the_days_that_are_over(): void
+    {
+        $new = Habit::factory()->for($this->user)->create(['name' => 'Read', 'days' => [3], 'starts_on' => '2026-12-29']);
+
+        $this->edit($new, ['name' => 'Read', 'days' => [1, 2, 4]]);
+
+        $this->assertSame(['off', 'off', 'missed', 'open', 'off', 'off', 'off'], $this->sheet()[1][3]);
     }
 
     public function test_a_delete_does_not_change_old_weeks(): void

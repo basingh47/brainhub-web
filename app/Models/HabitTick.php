@@ -8,20 +8,23 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-// One day on which a habit was done
-#[Fillable(['date'])]
+// The answer for one day: done (✓), or not done (✗) when the user chose that. No row = no answer
+#[Fillable(['date', 'is_done'])]
 class HabitTick extends Model
 {
     /** @use HasFactory<HabitTickFactory> */
     use HasFactory;
 
+    protected $attributes = ['is_done' => true];
+
     /**
-     * @return array{date: 'date'}
+     * @return array{date: 'date', is_done: 'boolean'}
      */
     protected function casts(): array
     {
         return [
             'date' => 'date',
+            'is_done' => 'boolean',
         ];
     }
 

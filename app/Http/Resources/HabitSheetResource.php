@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Support\HabitSheet;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -29,7 +30,11 @@ class HabitSheetResource extends JsonResource
                 'done' => $row['done'],
                 'planned' => $row['planned'],
                 'boxes' => collect($row['boxes'])
-                    ->map(fn (string $state, string $date) => ['date' => $date, 'state' => $state])
+                    ->map(fn (string $state, string $date) => [
+                        'date' => $date,
+                        'state' => $state,
+                        'can_change' => $sheet->canChange($row['habit'], CarbonImmutable::parse($date), $state),
+                    ])
                     ->values(),
             ]),
         ];

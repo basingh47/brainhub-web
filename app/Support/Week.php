@@ -31,6 +31,12 @@ class Week
         return $this->today->betweenIncluded($this->monday, $this->sunday);
     }
 
+    // Only today and yesterday: one day to correct a forgotten tick. On Monday, yesterday is in the old week
+    public function isOpen(CarbonImmutable $day): bool
+    {
+        return $day->betweenIncluded($this->today->subDay(), $this->today);
+    }
+
     /**
      * @return list<CarbonImmutable>
      */

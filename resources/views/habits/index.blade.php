@@ -49,7 +49,7 @@
         <p role="alert" class="mt-4 text-sm text-brand-health dark:text-rose-400">{{ $message }}</p>
     @enderror
     @if (! $week->isCurrent())
-        <p class="mt-4 rounded-lg bg-slate-100 px-4 py-2.5 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">🔒 This week is over. You can look at it, but not change it.</p>
+        <p class="mt-4 rounded-lg bg-slate-100 px-4 py-2.5 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">🔒 This week is over. {{ $week->isOpen($week->sunday) ? 'Only Sunday can still be changed, until tonight.' : 'You can look at it, but not change it.' }}</p>
     @elseif ($sheet->allDoneToday())
         <p class="mt-4 font-medium">All done today 🎉</p>
     @endif
@@ -89,6 +89,9 @@
             <span><b class="text-emerald-700 dark:text-emerald-400">✓</b> done</span>
             <span><b class="text-rose-700 dark:text-rose-300">✗</b> missed</span>
             <span>– not planned</span>
+            @if ($week->isCurrent())
+                <span>Click today or yesterday to change it. Older days are locked.</span>
+            @endif
         </p>
     @elseif ($week->isCurrent())
         <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-800">

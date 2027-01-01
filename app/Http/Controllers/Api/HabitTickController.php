@@ -11,7 +11,7 @@ class HabitTickController extends Controller
 {
     public function store(HabitTickRequest $request, Habit $habit)
     {
-        $habit->ticks()->firstOrCreate(['date' => $request->day()]);
+        $habit->ticks()->updateOrCreate(['date' => $request->day()], ['is_done' => $request->isDone()]);
 
         return response()->noContent();
     }

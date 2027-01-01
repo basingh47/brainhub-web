@@ -14,7 +14,7 @@ docs/
 │   ├── code-quality.md     Pint, Larastan, tests, git hooks, CI, SonarQube
 │   └── dependencies.md     Dependabot: automatic package updates
 ├── features/               one doc per feature (what it does, how it works)
-└── planning/               plans for upcoming work, before building it
+└── planning/               plans for upcoming work: <feature>/v1/, v2/, ...
 ```
 
 | Folder | Answers | Add a doc when |
@@ -36,7 +36,7 @@ docs/
 ## Lifecycle of a feature
 
 ```
-planning/<feature>.md     plan: goal, scope, approach, tasks         (status: Draft → Approved)
+planning/<feature>/v1/    plan: goal, scope, approach, tasks         (status: Draft → Approved)
         │ build it on develop
         ▼
 features/<feature>.md     how it works now: behaviour, routes, data  (written when the PR is merged)

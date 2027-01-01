@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In progress / Live / Deprecated |
-| Plan | [planning/<name>.md](../planning/<name>.md) |
+| Plan | [planning/<name>/v1](../planning/<name>/v1/README.md) |
 | Last updated | YYYY-MM-DD |
 
 ## What it does

@@ -2,6 +2,40 @@
 
 Newest release first. Versions are `0.x` until daily tasks, habits and day count all work.
 
+## v0.5.0: better habits (2027-01-01)
+
+Put your habits in your own order, set a cross yourself, and tick habits on the dashboard.
+
+### New
+
+- **Your own order:** move a habit up or down with ↑ and ↓ on the Manage habits page. The sheet and the dashboard use the same order
+- **Set a cross:** click today for ✓, click again for ✗, and once more to make it empty
+- **Dashboard:** click a habit in "Today's habits" to change it, without opening the Habits page
+- **API for the phone app:** change the order, set a cross, and see which days can still be changed
+
+### Changed
+
+- **Locked days:** only today and yesterday can be changed. Before, every day of this week could be changed. On Monday you can still correct Sunday in the week before
+- Locked days have a paler colour
+- Habits are no longer sorted by name. They start in that order, and a new habit goes to the bottom
+
+### Fixed
+
+- A day added to a habit in the middle of the week no longer shows a cross for a day that was already over. New days count from today
+
+### Not included yet
+
+- Setting a cross and changing the order in the phone app: this needs an app update. Until then, app v0.2.0 hides a habit with a cross on its Today tab, and shows an error when you tap a locked day
+- Reminders and subtasks for habits
+- Resetting a forgotten password
+
+### For developers
+
+- Database: new columns `position`, `days_from` and `days_before` on `habits`, and `is_done` on `habit_ticks`. The migrations run when the container starts. Existing habits and ticks are kept
+- No new environment variables are required
+- 22 new tests, 161 in total
+- How it works: [habits.md](docs/features/habits.md)
+
 ## v0.4.0: habits (2026-12-31)
 
 Tick the things you do every week, and see what you missed. "Routine" is now called "Habits".

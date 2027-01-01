@@ -38,7 +38,7 @@
         </fieldset>
 
         @if ($editing)
-            <p class="text-sm text-slate-600 dark:text-slate-400">Changes this week and later. Old weeks stay the same.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">New days count from today. Days that are over stay the same.</p>
         @endif
 
         <div class="flex items-center justify-end gap-3">

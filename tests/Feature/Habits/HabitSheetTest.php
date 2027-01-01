@@ -94,6 +94,25 @@ class HabitSheetTest extends TestCase
         $this->assertSame('2026-12-21', (new Week('2026-12-24'))->monday->toDateString());
     }
 
+    public function test_a_cross_today_counts_as_not_done(): void
+    {
+        $this->habit()->ticks()->create(['date' => '2026-12-31', 'is_done' => false]);
+
+        $sheet = $this->sheet();
+
+        $this->assertSame('missed', $sheet->rows[0]['boxes']['2026-12-31']);
+        $this->assertSame([0, 4], [$sheet->done, $sheet->planned]);
+        $this->assertCount(1, $sheet->todayRows());
+        $this->assertFalse($sheet->allDoneToday());
+    }
+
+    public function test_a_cross_on_a_day_that_is_not_planned_any_more_is_not_shown(): void
+    {
+        $this->habit(['days' => [1]])->ticks()->create(['date' => '2026-12-30', 'is_done' => false]);
+
+        $this->assertSame('off', $this->sheet()->rows[0]['boxes']['2026-12-30']);
+    }
+
     public function test_all_done_today(): void
     {
         $this->assertFalse($this->sheet()->allDoneToday()); // no habits
@@ -111,13 +130,13 @@ class HabitSheetTest extends TestCase
         $this->assertFalse($this->sheet('2026-12-21')->allDoneToday());
     }
 
-    public function test_habits_are_sorted_by_name(): void
+    public function test_habits_are_in_the_order_they_were_added(): void
     {
         foreach (['walk', 'Gym', 'Read'] as $name) {
             $this->habit(['name' => $name]);
         }
 
-        $this->assertSame(['Gym', 'Read', 'walk'], $this->sheet()->rows->pluck('habit.name')->all());
+        $this->assertSame(['walk', 'Gym', 'Read'], $this->sheet()->rows->pluck('habit.name')->all());
     }
 
     private function habit(array $data = []): Habit
