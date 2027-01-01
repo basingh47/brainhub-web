@@ -59,7 +59,7 @@ php artisan test
 
 PHPUnit with an in-memory SQLite database (`phpunit.xml`). Write a feature test for every new feature.
 
-Target: 70–80% coverage on real features (96.5% on 2026-12-16, after the login tests). Measure it locally with `./vendor/bin/sail artisan test --coverage`. It is not set up in CI yet.
+Target: 70–80% coverage on real features (100% on 2027-01-01, 161 tests). Measure it locally with `./vendor/bin/sail artisan test --coverage`. It is not set up in CI yet.
 
 ## Git hooks
 
@@ -105,4 +105,4 @@ Project `brainhub-web` in organization `Ankit_singh_Bhadauriya`, connected throu
 
 - Comments on every PR with the Quality Gate result (gate: "Sonar way").
 - **Accepted issues:** `docker:S6470` on `COPY . .` in the Dockerfile (see [docker.md](../setup/live/docker.md)).
-- Coverage requires switching to CI-based analysis (turn off Automatic Analysis, add a `SONAR_TOKEN` secret and a scan step). Planned once real tests exist.
+- Coverage requires switching to CI-based analysis (turn off Automatic Analysis, add a `SONAR_TOKEN` secret and a scan step). Not done yet.

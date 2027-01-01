@@ -38,7 +38,7 @@ The project runs on Northflank's free **Developer Sandbox**. Northflank says it 
 | Web server (FrankenPHP) | running | the site |
 | Migrations | run on every container start | schema changes |
 | Queue worker (`queue:work`) | **not running** | emails, background jobs (queued jobs wait forever without it) |
-| Scheduler (`schedule:run` every minute) | **not running** | reminders, daily or monthly summaries |
+| Scheduler (`schedule:run` every minute) | **not running** | daily or monthly summaries. Not for reminders: the phone app shows those itself |
 
 ### Storage
 
@@ -53,7 +53,7 @@ The project runs on Northflank's free **Developer Sandbox**. Northflank says it 
 | Trigger | Fix | Uses |
 |---|---|---|
 | Before real data | enable a **backup schedule** on `brainhub-db` (addon → Backups) | none |
-| First scheduled task (reminders) | Northflank **cron job** every minute: `php artisan schedule:run` | 1 job |
+| First scheduled task (for example a monthly summary) | Northflank **cron job** every minute: `php artisan schedule:run` | 1 job |
 | First queued job or email | second service with `php artisan queue:work`, or `queue:work --stop-when-empty` from the scheduler | 1 service or none |
 | First file upload | external storage (Cloudflare R2 or S3) with the `s3` filesystem disk | none |
 | Real users / slow responses | paid Northflank plan or another host | |

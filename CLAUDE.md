@@ -24,14 +24,14 @@ This repo is one of three. Each has its own git, docs and releases.
 
 | Repo | Folder | What it holds |
 |---|---|---|
-| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), full feature plans (`../docs/planning/`) |
+| Hub | `../` | docs for web **and** app: goal, roadmap, decisions, API list (`../docs/api/`), versions of each feature (`../docs/planning/`) |
 | Web | `./` (this repo) | website, API and database |
 | App | `../brainhub-app/` | phone app (Expo). All its data comes from the API in this repo |
 
-- **Feature for web and app:** the full plan goes in the hub, in `../docs/planning/<feature-name>/v1/`. `docs/planning/` in this repo only has the website design and `TODO.md`.
-- **Order:** hub plan → web (database, API, pages) → app → hub roadmap. Web goes live before the app release that needs it.
+- **Feature for web and app:** the plan goes here, in `docs/planning/<feature-name>/next-version/`, because the website and API are built first. The feature `README.md` in `../docs/planning/` lists the versions and links to it.
+- **Order:** plan → web (database, API, pages) → app → hub roadmap. Web goes live before the app release that needs it.
 - **When changing the API:** the released app must keep working. Check how `../brainhub-app/src/features/` uses it, and update `../docs/api/`.
-- **Before saying what the app has**, look in `../brainhub-app/docs/features/` and its `CHANGELOG.md`.
+- **Before saying what the app has**, look in `../brainhub-app/docs/how-it-works/` and its `CHANGELOG.md`.
 - **Before changing files in another repo**, read its `CLAUDE.md` if it has one. Suggest separate commits for each repo.
 
 ## Skills
@@ -58,7 +58,7 @@ Use these project skills (in `.claude/skills/`) instead of improvising:
 - **Hooks** (`.githooks/`, enabled with `git config core.hooksPath .githooks`): `pre-commit` runs Pint (auto-fix) and Larastan; `commit-msg` blocks messages that break the format.
 - The user commits and pushes; suggest the commands instead of running them.
 - **Releases:** every `develop` → `main` PR that changes the app needs a version, a `CHANGELOG.md` entry, a tag and a GitHub release. Steps: "Release checklist" in `docs/workflow/git-workflow.md`.
-  - When the user asks for a PR to `main`: first check that `CHANGELOG.md` on `origin/develop` has the new version and that `docs/features/` is up to date. If not, say so and fix it before giving the PR text.
+  - When the user asks for a PR to `main`: first check that `CHANGELOG.md` on `origin/develop` has the new version and that `docs/how-it-works/` is up to date. If not, say so and fix it before giving the PR text.
   - When a PR to `main` is merged: show the remaining checklist items (deploy, live checks, tag and release, hub README) and remind the user until they are done. Check what git can show (`git ls-remote --tags origin`) instead of assuming.
 
 ## Documentation
@@ -70,15 +70,17 @@ Project docs live in `docs/`. Read `docs/README.md` first: it defines the struct
 | `docs/setup/development/` | local setup (Sail) |
 | `docs/setup/live/` | Docker image, Northflank deployment and limits, monitoring |
 | `docs/workflow/` | git workflow, code quality, git hooks, CI, Dependabot |
-| `docs/features/` | how each feature works **now** (`<feature-name>.md`) |
-| `docs/planning/` | plans written before building a feature, one folder per version (`<feature-name>/v1/`) |
+| `docs/how-it-works/` | how the project and each feature work **now**. Start at its `README.md`: project folders and all tables. Then one folder per feature: `README.md`, `ui.md`, `logic.md`, `database.md`, `api.md`, `images/` |
+| `docs/planning/` | only the future: plans for features that are not released, in `<feature-name>/next-version/` |
 | `CHANGELOG.md` | release notes, newest version first |
 
-- **Before building a feature**, check `docs/planning/` and `docs/features/`, and the limits in `docs/setup/live/deployment.md` (queue worker, scheduler, file storage).
-- **When asked to plan a feature**, write `docs/planning/<feature-name>/v1/README.md` (`v2` for the next big change) from `docs/planning/_template.md`. Pictures go in `ui-images/` next to it.
-- **When work on a feature starts or is finished**, update `docs/planning/<feature-name>/TODO.md` (In progress, To do, Completed).
-- **When a feature is added or changed**, update `docs/features/<feature-name>.md` in the same PR. Check the code first, replace old information instead of adding below it, and take new screenshots when the page changed. Only what works today: future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
-- **Before every release**, check the docs in `docs/features/` of every feature changed since the last tag against the code, and fix what is out of date. Do this before writing the `CHANGELOG.md` entry.
+- **Before answering a question about a feature or changing it**, read its folder in `docs/how-it-works/`.
+- **Before building a feature**, check `docs/planning/` and `docs/how-it-works/`, and the limits in `docs/setup/live/deployment.md` (queue worker, scheduler, file storage).
+- **When asked to plan a feature**, make `docs/planning/<feature-name>/next-version/` with `README.md` (from `docs/planning/_template.md`), `TODO.md` and `new-ui/` for pictures of the new screens. No version number in the folder name: the order is in `docs/planning/README.md`, one feature for each release. Ideas that are not decided go in `<feature-name>/later/README.md`: only `.md` files there, no pictures and no `TODO.md`.
+- **After the release**, update the feature doc with new screenshots, then delete `next-version/`. Pictures of the UI now are only in `docs/how-it-works/<feature-name>/images/`.
+- **When work on a feature starts or is finished**, update the `TODO.md` in `next-version/`.
+- **When a feature is added or changed**, update the files in `docs/how-it-works/<feature-name>/` in the same PR, and the table list in `docs/how-it-works/README.md` when a table changes. New feature: copy `docs/how-it-works/_template/`. Check the code first, replace old information instead of adding below it, and take new screenshots when the page changed. Only what works today: future ideas go in `docs/planning/`, history in `CHANGELOG.md`.
+- **Before every release**, check the docs in `docs/how-it-works/` of every feature changed since the last tag against the code, and fix what is out of date. Do this before writing the `CHANGELOG.md` entry.
 - **When changing the Dockerfile, `.dockerignore`, Northflank settings or environment variables**, update `docs/setup/live/`.
 - **When changing tooling, hooks, CI or skills**, update `docs/workflow/` and this file.
 - Add every new doc to the `README.md` index of its folder. File names: lowercase, hyphen-separated.

@@ -1,6 +1,6 @@
 # Docker
 
-The [`Dockerfile`](../../../Dockerfile) builds the **production image** that runs on Northflank. It is not used for local development (see [setup.md](../development/README.md)).
+The [`Dockerfile`](../../../Dockerfile) builds the **production image** that runs on Northflank. It is not used for local development (see [development setup](../development/README.md)).
 
 ## Overview
 

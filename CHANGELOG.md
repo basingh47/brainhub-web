@@ -1,6 +1,6 @@
 # BrainHub release notes
 
-Newest release first. Versions are `0.x` until daily tasks, habits and day count all work.
+Newest release first. Versions are `0.x` while the website is still in development.
 
 ## v0.5.0: better habits (2027-01-01)
 
@@ -34,7 +34,7 @@ Put your habits in your own order, set a cross yourself, and tick habits on the 
 - Database: new columns `position`, `days_from` and `days_before` on `habits`, and `is_done` on `habit_ticks`. The migrations run when the container starts. Existing habits and ticks are kept
 - No new environment variables are required
 - 22 new tests, 161 in total
-- How it works: [habits.md](docs/features/habits.md)
+- How it works: [habits](docs/how-it-works/habits/README.md)
 
 ## v0.4.0: habits (2026-12-31)
 
@@ -70,7 +70,7 @@ Tick the things you do every week, and see what you missed. "Routine" is now cal
 - Database: new tables `habits` and `habit_ticks`. The migrations run when the container starts
 - No new environment variables are required
 - 57 new tests, 139 in total
-- How it works: [habits.md](docs/features/habits.md)
+- How it works: [habits](docs/how-it-works/habits/README.md)
 
 ## v0.3.0: day count and dashboard (2026-12-30)
 
@@ -110,7 +110,7 @@ Count the days to a trip or a birthday, or since something started. The dashboar
 - Database: new table `day_counts`, new column `completed_at` on `tasks`. The migrations run when the container starts. Tasks that are already done get the time of their last change
 - No new environment variables are required
 - 66 new tests: tasks, day count, dashboard and API login
-- How it works: [day-count.md](docs/features/day-count.md), [dashboard.md](docs/features/dashboard.md), [daily-tasks.md](docs/features/daily-tasks.md)
+- How it works: [day count](docs/how-it-works/day-count/README.md), [dashboard](docs/how-it-works/dashboard/README.md), [daily tasks](docs/how-it-works/daily-tasks/README.md)
 
 ## v0.2.0: daily tasks (2026-12-28)
 
@@ -146,7 +146,7 @@ Your to-do list is here. Add tasks on the website and tick them off. The phone a
 - Two new tables, `tasks` and `personal_access_tokens`: the migrations run when the container starts
 - No new environment variables are required
 - New package: Laravel Sanctum
-- How tasks work: [docs/features/daily-tasks.md](docs/features/daily-tasks.md)
+- How tasks work: [feature doc](docs/how-it-works/daily-tasks/README.md)
 
 ## v0.1.0: login and dashboard (2026-12-16)
 
@@ -180,4 +180,4 @@ The first release of the BrainHub website. You can log in and open your own dash
 - Built with Laravel 13, PHP 8.3, MySQL and Tailwind CSS 4
 - Every pull request runs code style, static analysis, tests and a security audit
 - Errors on the live site are reported to Sentry
-- How login works: [docs/features/authentication.md](docs/features/authentication.md)
+- How login works: [feature doc](docs/how-it-works/authentication/README.md)

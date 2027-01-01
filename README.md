@@ -8,10 +8,10 @@ The website, API and database of BrainHub, my personal app for organising life. 
 
 | Feature | Website | API |
 |---|---|---|
-| [Authentication](docs/features/authentication.md) | ✅ | ✅ |
-| [Daily tasks](docs/features/daily-tasks.md) | ✅ | ✅ |
-| [Habits](docs/features/habits.md) | ✅ | ✅ |
-| [Day count](docs/features/day-count.md) | ✅ | ✅ |
+| [Authentication](docs/how-it-works/authentication/README.md) | ✅ | ✅ |
+| [Daily tasks](docs/how-it-works/daily-tasks/README.md) | ✅ | ✅ |
+| [Habits](docs/how-it-works/habits/README.md) | ✅ | ✅ |
+| [Day count](docs/how-it-works/day-count/README.md) | ✅ | ✅ |
 
 Release notes: [CHANGELOG.md](CHANGELOG.md). What comes next: [roadmap](https://github.com/basingh47/brainhub/blob/main/docs/roadmap.md).
 
@@ -37,7 +37,7 @@ Run the tests with `./vendor/bin/sail test`.
 | [Live setup](docs/setup/live/README.md) | How does the live site run and deploy? |
 | [Git workflow](docs/workflow/git-workflow.md) | Branches, commits, pull requests, releases |
 | [Code quality](docs/workflow/code-quality.md) | Code checks, tests, git hooks, CI |
-| [Features](docs/features/README.md) | How does each feature work? |
+| [How it works](docs/how-it-works/README.md) | How does the project work: folders, tables, every feature? |
 | [Planning](docs/planning/README.md) | What is being designed or built? |
 | [API endpoints](https://github.com/basingh47/brainhub/blob/main/docs/api/README.md) | Which endpoints can the app call? |
 

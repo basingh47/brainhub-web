@@ -21,7 +21,7 @@ description: Write the title and description of a pull request for the BrainHub 
 Say what is missing, and fix it with the user before giving the PR text.
 
 - [ ] Everything is committed and pushed: `git status`, `git log origin/<branch>..<branch>`
-- [ ] `docs/features/` shows how each changed feature works now, and the `TODO.md` of the feature is up to date
+- [ ] `docs/how-it-works/` shows how each changed feature works now, and the `TODO.md` of the feature is up to date
 - [ ] API changed: the released phone app still works with it, and `../docs/api/README.md` in the hub is updated
 - [ ] Only for `main`: the new version is at the top of `CHANGELOG.md` on `origin/develop`
 

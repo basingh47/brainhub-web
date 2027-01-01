@@ -61,7 +61,7 @@ Copy this for every release and tick it off in order.
 **Before the PR, on `develop`**
 
 - [ ] Everything for this release is merged into `develop` and CI is green
-- [ ] The docs in [`docs/features/`](../features/README.md) of every changed feature show how it works now
+- [ ] The docs in [`docs/how-it-works/`](../how-it-works/README.md) of every changed feature show how it works now
 - [ ] Choose the version number (table below)
 - [ ] Add the new version at the top of [`CHANGELOG.md`](../../CHANGELOG.md), commit and push. Check on GitHub that it is on `develop`
 
@@ -79,6 +79,7 @@ Copy this for every release and tick it off in order.
 
 - [ ] GitHub → **Releases → Create a new release**: new tag `vX.Y.Z`, target **`main`**, title `vX.Y.Z: <main change>`, one or two sentences and a link to `CHANGELOG.md`. Label it **Pre-release** while the version is `0.x`
 - [ ] Add one line to the **Releases** table in the README of the BrainHub hub repo, and update its roadmap
+- [ ] Delete `planning/<feature>/next-version/` and update the table in [planning/README.md](../planning/README.md)
 
 ### Version numbers
 
@@ -86,7 +87,7 @@ Copy this for every release and tick it off in order.
 |---|---|
 | Bug or security fix | `v0.1.0` → `v0.1.1` |
 | New feature | `v0.1.1` → `v0.2.0` |
-| Tasks, habits and day count all work | `v1.0.0` |
+| The website is no longer in development (the owner decides) | `v1.0.0` |
 
 A PR with only docs, tests or CI changes needs no version, tag or release. Never move or reuse a tag that is already published: make a new version instead.
 
