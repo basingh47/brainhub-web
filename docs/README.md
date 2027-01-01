@@ -61,4 +61,4 @@ planning/<feature>/next-version/   plan, tasks, pictures of the new UI (status: 
 how-it-works/<feature>/            how it works now, with new screenshots (in the same PR as the code)
 ```
 
-After the release, delete `next-version/`: the feature doc replaces it, and git keeps the old plan. Full rules: [planning/README.md](planning/README.md).
+After the release (of the app too, if it has a part), delete `next-version/`: the feature doc replaces it, and git keeps the old plan. Full rules: [planning/README.md](planning/README.md).

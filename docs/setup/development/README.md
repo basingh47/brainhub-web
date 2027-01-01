@@ -1,6 +1,6 @@
 # Development setup (local)
 
-Local development runs in Docker with **[Laravel Sail](https://laravel.com/docs/sail)**. You only need **Docker** and **Git** on your machine.
+Local development runs in Docker with **[Laravel Sail](https://laravel.com/docs/sail)**. You need **Docker** and **Git** on your machine. The git hooks (step 6) also need **PHP 8.3 or newer** there, because they run Pint and Larastan outside Docker.
 
 Sail is for local only. Live uses the root [`Dockerfile`](../../../Dockerfile) on Northflank (see [live/](../live/README.md)); Sail never touches it.
 
@@ -40,6 +40,7 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/htm
 # 5. Finish the setup
 ./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate
+./vendor/bin/sail artisan user:create    # your account: there is no sign-up page
 ./vendor/bin/sail npm install
 
 # 6. Turn on the git hooks: code checks + commit message (once per clone)

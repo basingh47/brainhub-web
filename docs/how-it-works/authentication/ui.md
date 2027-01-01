@@ -79,7 +79,7 @@ Every page is written inside `<x-layout title="...">`. It makes the HTML head, t
 | Setting | Meaning |
 |---|---|
 | `title` | the text in the browser tab: `Log in · BrainHub` |
-| `:nav="false"` | no top bar, no success message and no page width. Only the login page uses it |
+| `:nav="false"` | no top bar, no success message and no page width. Used by the login page, and by `welcome.blade.php`, an old page that no route opens |
 
 ### Top bar
 

@@ -114,7 +114,7 @@ Opens with a click on my name in the top bar.
 
 - **The free domain:** Resend may not accept a `dpdns.org` address, or the emails may land in spam. Test this before writing code.
 - **Strangers can join:** everyone sees only their own data, but it uses the small free server. Add deleting an account before telling people about the site.
-- **Limits per visitor** use the IP address. Check first that Laravel sees the real one on live: see "Known limitations" in the [feature doc](../../../how-it-works/authentication/README.md).
+- **Limits per visitor** use the IP address. Check first that Laravel sees the real one on live: see "Be careful" in [logic.md](../../../how-it-works/authentication/logic.md#be-careful).
 
 ## Done when
 

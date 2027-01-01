@@ -11,7 +11,7 @@ Config: [`.github/dependabot.yml`](../../.github/dependabot.yml)
 | Composer | `composer.json`, `composer.lock` | all; minor + patch grouped into one PR |
 | npm | `package.json`, `package-lock.json` | all; minor + patch grouped into one PR |
 | GitHub Actions | `.github/workflows/*.yml` | all, in one PR (also updates SHA-pinned actions and their version comment) |
-| Docker | root `Dockerfile` base images | minor + patch only; major versions (new PHP or Node) are upgraded by hand |
+| Docker | root `Dockerfile` base images | minor + patch only; major versions (like Node 24 → 26) are upgraded by hand. **PHP 8.3 → 8.4 counts as minor, so Dependabot does open a PR for it: do not merge it, upgrade PHP by hand** ([how](#php-version-limit)) |
 
 - **When:** every Monday.
 - **Where:** PRs target `develop`, never `main`.

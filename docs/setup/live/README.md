@@ -13,7 +13,7 @@ The live site runs on **Northflank** from a **Docker image** built from the [`Do
 | [docker.md](docker.md) | How the image is built (two stages), what runs on container start, `.dockerignore`, testing the image locally |
 | [deployment.md](deployment.md) | Northflank project, service, MySQL addon, environment variables, secret group, deploys |
 | [domain.md](domain.md) | Own domain: DigitalPlat, Cloudflare DNS, Northflank; how to set it up again and renew it |
-| [monitoring.md](monitoring.md) | Sentry error tracking |
+| [monitoring.md](monitoring.md) | Sentry (errors) and UptimeRobot (is the site up?) |
 
 ## Path of a change to the live site
 

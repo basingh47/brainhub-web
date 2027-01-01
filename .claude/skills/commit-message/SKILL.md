@@ -42,9 +42,9 @@ Every commit message in this repo follows **Conventional Commits**.
 
 ## Scopes used in this project (optional)
 
-`docker`, `deploy`, `setup`, `db`, `auth`, `ui`, `api`, `deps`, `ci`, `config`, `hooks`
+`docker`, `deploy`, `setup`, `db`, `auth`, `ui`, `api`, `deps`, `ci`, `config`, `hooks`, `tasks`, `habits`, `day-count`, `planning`
 
-Add a new scope only for a new area of the app (e.g. `tasks`, `health`, `finance` once those features exist).
+Add a new scope only for a new area of the app (e.g. `health`, `finance` once those features exist).
 
 ## How to write the message
 

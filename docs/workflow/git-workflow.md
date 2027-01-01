@@ -78,8 +78,8 @@ Copy this for every release and tick it off in order.
 **Tag and release, after live works**
 
 - [ ] GitHub → **Releases → Create a new release**: new tag `vX.Y.Z`, target **`main`**, title `vX.Y.Z: <main change>`, one or two sentences and a link to `CHANGELOG.md`. Label it **Pre-release** while the version is `0.x`
-- [ ] Add one line to the **Releases** table in the README of the BrainHub hub repo, and update its roadmap
-- [ ] Delete `planning/<feature>/next-version/` and update the table in [planning/README.md](../planning/README.md)
+- [ ] Add one line to the **Releases** table in the README of the BrainHub hub repo, and update its roadmap, its `docs/planning/README.md` and the `README.md` of the feature there
+- [ ] Delete `planning/<feature>/next-version/` (if the app has a part: only after the app release) and update the table in [planning/README.md](../planning/README.md)
 
 ### Version numbers
 

@@ -212,6 +212,7 @@ All need a login, else the browser goes to `/login`. The API routes are in [api.
 - **Never call `delete()` on a habit.** Its ticks go too, and old weeks lose it. Use `stop()`.
 - **Never change `name` or `days` with `update()`.** Old weeks would change. Use `change()`, and use the habit it returns: it can have a new id.
 - **Asking for "my habits"** needs `->active()`. Without it you also get deleted habits and old versions.
+- **Compare dates with `whereDate()`.** The tests use SQLite, which saves a date with `00:00:00` behind it, so a plain `<=` can give another answer than MySQL.
 - **Use `(new Week)->today`,** not `today()` or `now()`: those are UTC, and wrong in India between 00:00 and 05:30.
 - **The open days are in two places:** `Week::isOpen()` and `HabitTickRequest::rules()`. Change both.
 - **The order of the questions in `box()` matters.** ✓ comes before "not planned", so a ✓ never disappears after an edit.

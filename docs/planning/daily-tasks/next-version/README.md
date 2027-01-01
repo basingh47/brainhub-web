@@ -78,7 +78,7 @@ One migration on `tasks`:
 |---|---|
 | `GET /api/tasks` | sorted by my order; each task also has `reminder_time` and `is_from_earlier` |
 | `POST /api/tasks` | optional `reminder_time` |
-| `PATCH /api/tasks/{id}` | optional `reminder_time`; `null` removes it. A missing field is not changed |
+| `PATCH /api/tasks/{id}` | optional `reminder_time`; `null` removes it. A missing field is not changed. The rule for `is_done` in `TaskRequest` must change too, or a request with only `reminder_time` gives `422` |
 | `PUT /api/tasks/order` | new: `ids`, all visible tasks in the new order → `204` |
 
 **App v0.3.0 keeps working:** it ignores the new fields, and still shows its "Completed today" list.

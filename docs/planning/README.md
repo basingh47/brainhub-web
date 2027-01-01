@@ -27,7 +27,7 @@ planning/daily-tasks/
 - An idea from `later/` moves to `next-version/` when it is chosen. A longer idea gets its own file there, like [Google login](authentication/later/google-login.md).
 - Tick tasks in `TODO.md` in the same PR as the code.
 - **No version number in the folder name.** The number is chosen at the release. The table below has the order, one feature for each release.
-- **After the release:** update the feature doc, then delete `next-version/`. Git keeps the old plan.
+- **After the release:** update the feature doc, then delete `next-version/`. If the app has a part, wait for the app release: its plan links to this one. Git keeps the old plan.
 
 ## Plans
 

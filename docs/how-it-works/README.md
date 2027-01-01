@@ -107,6 +107,21 @@ users ─┬─< tasks
 - **Windows open by the address**, like `/tasks?edit=5`, so they are still open after an error.
 - **The released app must keep working** when the API changes.
 
+## Add a field to a feature
+
+Example: a field `note` for a task.
+
+1. A new **migration** for the column. Never change an old migration: it has already run on live.
+2. The **model**: add it to `#[Fillable]`, and to `casts()` if it is not text.
+3. The **request**: its rule. Optional, so the released app keeps working.
+4. The **resource**: only if the app needs it.
+5. The **view**: the form, and the place where it shows.
+6. **Tests** for website and API.
+7. **Docs:** `database.md`, `ui.md` and `api.md` of the feature, and the API list in the hub.
+8. Then the app: [code rules, "Adding a field"](https://github.com/basingh47/brainhub-app/blob/main/docs/workflow/code-rules.md#adding-a-field).
+
+For a habit, look at `Habit::change()` first: an edit can make a new row ([habits](habits/logic.md#what-happens-when-you-edit-a-habit)).
+
 ## Writing these docs
 
 - Copy the folder [`_template/`](_template/README.md) for a new feature.
