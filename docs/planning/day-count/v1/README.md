@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Building: page, API and dashboard card built, not live yet; phone app to do |
+| Status | Done, on the website since v0.3.0. What is done and what is next: [TODO.md](../TODO.md) |
 | Design and decisions | [BrainHub hub: day count v1 design](https://github.com/basingh47/brainhub/blob/main/docs/planning/day-count/v1/design.md) |
 
 > **Name changed on 2026-12-29:** this feature was called "Countdown". It is now **Day count**, because it counts days left and days since. The images still show the old name.
@@ -11,7 +11,7 @@ This folder holds the **design** for this repo. The decisions live in the hub; t
 
 ## Website design
 
-![Website design](design-web.png)
+![Website design](ui-images/design-web.png)
 
 - **`/day-count` page:** "Today" banner, cards in a 3-column grid (nearest first), Edit and delete on mouse-over, a dashed "Add a date" card, collapsed "Passed (n)".
 - **Dashboard card:** "Coming up" with the next 3 dates and "See all →".
@@ -21,7 +21,7 @@ This folder holds the **design** for this repo. The decisions live in the hub; t
 
 For reference, so web and app stay alike:
 
-![Other design](design-app.png)
+![Other design](ui-images/design-app.png)
 
 ## Design decisions
 

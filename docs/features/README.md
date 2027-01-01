@@ -9,7 +9,7 @@ Screenshots go in `images/<feature-name>/`: `page.png`, one per window or error,
 | Feature | Status | Doc |
 |---|---|---|
 | Authentication (website and API login) | In progress | [authentication.md](authentication.md) |
-| Daily tasks | Website done, phone app to improve | [daily-tasks.md](daily-tasks.md) |
-| Day count | Website done, phone app to do | [day-count.md](day-count.md) |
-| Habits | Website done, phone app to do | [habits.md](habits.md) |
-| Dashboard | Website done, phone app to do | [dashboard.md](dashboard.md) |
+| Daily tasks | Done | [daily-tasks.md](daily-tasks.md) |
+| Day count | Done | [day-count.md](day-count.md) |
+| Habits | Done | [habits.md](habits.md) |
+| Dashboard | Done | [dashboard.md](dashboard.md) |

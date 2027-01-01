@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | In progress: website page, API and [dashboard card](dashboard.md) work; app screen to do |
-| Plan | [design](../planning/day-count/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
+| Status | Done: website page, API, [dashboard card](dashboard.md) and phone app |
+| Plan | [design](../planning/day-count/v1/README.md); full plan in `docs/planning/day-count/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-31 |
 
 ## What it does
@@ -115,4 +115,4 @@ The tests set "today" to 30 December 2026 with `travelTo()`, so they give the sa
 
 ## Known limitations
 
-- No app screen yet.
+None.

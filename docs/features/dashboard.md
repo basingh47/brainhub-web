@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | Done, not live yet |
-| Plan | none; the cards come from the designs of [daily tasks](../planning/daily-tasks/README.md) [day count](../planning/day-count/README.md) and [habits](../planning/habits/README.md) |
+| Status | Done: website page; the phone app shows the same cards on its Today tab |
+| Plan | none; the cards come from the designs of [daily tasks](../planning/daily-tasks/v1/README.md) [day count](../planning/day-count/v1/README.md) and [habits](../planning/habits/v1/README.md) |
 | Last updated | 2026-12-31 |
 
 ## What it does
@@ -66,4 +66,4 @@ Logged-in users only. Every card loads only the user's own data.
 
 ## Known limitations
 
-- The phone app's Today tab does not show this data yet.
+None.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Built, not live yet. How it works now: [features/habits.md](../../features/habits.md) |
+| Status | Done, on the website since v0.4.0. How it works now: [features/habits.md](../../../features/habits.md). What is done and what is next: [TODO.md](../TODO.md) |
 | What and why | [PRD in the BrainHub hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/prd.md) |
 | How it is built | [Technical plan in the hub](https://github.com/basingh47/brainhub/blob/main/docs/planning/habits/v1/plan.md): tables, logic, routes, API, tests |
 | Last updated | 2026-12-31 |
@@ -13,7 +13,7 @@ What to build in **this repo**. The rules live in the hub; the app has its own d
 
 Only for ticking and looking.
 
-![Sheet for this week](images/sheet.png)
+![Sheet for this week](ui-images/sheet.png)
 
 | Section | What it shows |
 |---|---|
@@ -33,64 +33,54 @@ Only for ticking and looking.
 
 **All done today:** shows when all of today's habits are ticked.
 
-![Sheet with everything done today](images/all-done.png)
+![Sheet with everything done today](ui-images/all-done.png)
 
 **Old week** (`/habits?week=2026-12-21`): only to look, nothing can be clicked.
 
-![Sheet for an old week](images/old-week.png)
+![Sheet for an old week](ui-images/old-week.png)
 
 **No habits yet:**
 
-![Sheet without habits](images/empty.png)
+![Sheet without habits](ui-images/empty.png)
 
 **Dark:**
 
-![Sheet in dark mode](images/dark.png)
+![Sheet in dark mode](ui-images/dark.png)
 
 ## 2. Manage habits: `/habits/manage`
 
 New, edit and delete.
 
-![Manage habits page](images/manage.png)
+![Manage habits page](ui-images/manage.png)
 
 **New habit:** all days are on at the start.
 
-![New habit window](images/new.png)
+![New habit window](ui-images/new.png)
 
 **Edit habit:**
 
-![Edit habit window](images/edit.png)
+![Edit habit window](ui-images/edit.png)
 
 **Errors:** the window stays open, each error is below its field.
 
-![New habit window with errors](images/error.png)
+![New habit window with errors](ui-images/error.png)
 
 **Same name:** two active habits cannot have the same name.
 
-![New habit window with a name that is already used](images/same-name.png)
+![New habit window with a name that is already used](ui-images/same-name.png)
 
 **Delete:** asks first.
 
-![Delete window](images/delete.png)
+![Delete window](ui-images/delete.png)
 
 ## 3. Dashboard card
 
 Today's habits, only to read. Everything ticked: "All done 🎉". The three cards get the same width.
 
-![Dashboard with the habits card](images/dashboard.png)
+![Dashboard with the habits card](ui-images/dashboard.png)
 
 ## 4. On a phone
 
 | Sheet | Manage habits | Edit habit |
 |---|---|---|
-| ![Sheet on a phone](images/sheet-phone.png) | ![Manage habits on a phone](images/manage-phone.png) | ![Edit habit on a phone](images/edit-phone.png) |
-
-## To build here
-
-- [x] Migrations, models, factories
-- [x] Sheet logic + tests
-- [x] Manage habits page + tests
-- [x] Sheet page with ticking and old weeks + tests
-- [x] Dashboard card, menu link (remove "Soon")
-- [x] API + tests
-- [x] `docs/features/habits.md` with screenshots
+| ![Sheet on a phone](ui-images/sheet-phone.png) | ![Manage habits on a phone](ui-images/manage-phone.png) | ![Edit habit on a phone](ui-images/edit-phone.png) |

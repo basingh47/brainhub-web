@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | In progress: website pages, API and [dashboard card](dashboard.md) work; app screen to do |
-| Plan | [design](../planning/habits/README.md); PRD and full plan in `docs/planning/habits/v1/` in the BrainHub hub repo |
+| Status | Done: website pages, API, [dashboard card](dashboard.md) and phone app |
+| Plan | [design](../planning/habits/v1/README.md); PRD and full plan in `docs/planning/habits/v1/` in the BrainHub hub repo |
 | Last updated | 2026-12-31 |
 
 ## What it does
@@ -171,5 +171,4 @@ Run them with `./vendor/bin/sail artisan test tests/Feature/Habits`.
 
 ## Known limitations
 
-- No app screen yet.
 - After changing the days in the middle of a week, an earlier day of that week can show a cross. It can still be ticked.

@@ -2,26 +2,26 @@
 
 | | |
 |---|---|
-| Status | Building: page and API live (v0.2.0); tests, edit and dashboard card built, not live yet |
+| Status | Done, on the website since v0.2.0. What is done and what is next: [TODO.md](../TODO.md) |
 | Full plan | [BrainHub hub: daily-tasks v1 plan](https://github.com/basingh47/brainhub/blob/main/docs/planning/daily-tasks/v1/plan.md) (goal, scope, data, steps) |
 
 This folder holds the **design** for this repo. The plan and the decisions live in the hub; this copy shows what to build here.
 
 ## Website design
 
-![Website design](design-web.png)
+![Website design](ui-images/design-web.png)
 
 - **`/tasks` page:** add box at the top (Enter adds), Delete button on mouse-over, ticked tasks in "Completed (n)", long titles wrap.
 - **Dashboard card:** "Today's tasks" with the top 3 open tasks, tick them there, "See all →" opens `/tasks`; an "All done" state.
 - Light and dark theme, like the login page.
 
-**Built differently:** the page is as wide as the other pages, not narrow and centred; the dashboard card is only to read, tasks are ticked on `/tasks`; the website asks "Delete this task?" instead of showing Undo after a delete (decision 5). What works today: [features/daily-tasks.md](../../features/daily-tasks.md).
+**Built differently:** the page is as wide as the other pages, not narrow and centred; the dashboard card is only to read, tasks are ticked on `/tasks`; the website asks "Delete this task?" instead of showing Undo after a delete (decision 5). What works today: [features/daily-tasks.md](../../../features/daily-tasks.md).
 
 ## The other platform
 
 For reference, so web and app stay alike:
 
-![Other design](design-app.png)
+![Other design](ui-images/design-app.png)
 
 ## Design decisions
 

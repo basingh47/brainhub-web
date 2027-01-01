@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | In progress: website page, API and [dashboard card](dashboard.md) done; phone app merged in `brainhub-app` |
-| Plan | [design](../planning/daily-tasks/README.md); full plan in `docs/planning/daily-tasks/v1/plan.md` in the BrainHub hub repo |
+| Status | Done: website page, API, [dashboard card](dashboard.md) and phone app |
+| Plan | [design](../planning/daily-tasks/v1/README.md); full plan in `docs/planning/daily-tasks/v1/plan.md` in the BrainHub hub repo |
 | Last updated | 2026-12-31 |
 
 ## What it does

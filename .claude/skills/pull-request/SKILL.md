@@ -1,28 +1,41 @@
 ---
 name: pull-request
-description: Write the title and description of a pull request for the BrainHub web project. Use whenever creating a PR, suggesting PR text, or reviewing a PR description in this repo (normally develop → main).
+description: Write the title and description of a pull request for the BrainHub web project. Use whenever creating a PR, suggesting PR text, or reviewing a PR description in this repo (feat/<name> → develop, or develop → main).
 ---
 
 # Pull requests for BrainHub
 
-## When a PR is made
+## Which PR is it?
 
-- Only **`develop` → `main`**. `main` is live: merging a PR is the step before a deploy.
+| PR | When | Version and `CHANGELOG.md` |
+|---|---|---|
+| `feat/<name>` → `develop` | a bigger feature is finished | not needed |
+| `develop` → `main` | a release, the step before a deploy | needed when the app changed: see "Release checklist" in `docs/workflow/git-workflow.md` |
+
+- Nothing else goes into `main`. Small fixes go straight to `develop`, without a PR.
 - Dependabot opens its own PRs into `develop`; leave their text as it is.
 - Merge with **Create a merge commit**, never squash (squashing makes `main` and `develop` drift apart).
 
+## Check first
+
+Say what is missing, and fix it with the user before giving the PR text.
+
+- [ ] Everything is committed and pushed: `git status`, `git log origin/<branch>..<branch>`
+- [ ] `docs/features/` shows how each changed feature works now, and the `TODO.md` of the feature is up to date
+- [ ] API changed: the released phone app still works with it, and `../docs/api/README.md` in the hub is updated
+- [ ] Only for `main`: the new version is at the top of `CHANGELOG.md` on `origin/develop`
+
 ## How to write it
 
-1. Read what the PR contains, not what you remember:
+1. Read what the PR contains, not what you remember. `<base>` is `develop` or `main`, `<branch>` is what you merge into it:
    ```bash
    git fetch origin
-   git log --oneline origin/main..origin/develop
-   git diff --stat origin/main..origin/develop
+   git log --oneline origin/<base>..origin/<branch>
+   git diff --stat origin/<base>...origin/<branch>
    ```
-2. Check that everything is pushed (`git status`, `git log origin/develop..develop`). If not, say so first.
-3. Write the **title** (rules below).
-4. Write the **description** with the sections of `.github/pull_request_template.md`, in that order.
-5. Give the title and the description as two separate copy-paste blocks.
+2. Write the **title** (rules below).
+3. Write the **description** with the sections of `.github/pull_request_template.md`, in that order.
+4. Give the title and the description as two separate copy-paste blocks, and say which base and branch to choose. The user opens the PR.
 
 ## Title
 
@@ -38,12 +51,12 @@ Same format as a commit subject (see the `commit-message` skill): `<type>(<optio
 | **Summary** | 1-2 sentences: what changes for the user or the project, and why |
 | **Changes** | one bullet per area, bold label first (`**UI:**`, `**Auth:**`, `**Local dev:**`, `**Monitoring:**`, `**Docs:**`). Describe behaviour, not file names |
 | **Before deploying** | Northflank variables to add (names only), migrations, manual steps, as `- [ ]` items. "Nothing" if none |
-| **How to test** | numbered steps someone can follow: local command, URL, what they should see; and what to check on live after deploy |
+| **How to test** | numbered steps someone can follow: local command, URL, what they should see; and, for `main`, what to check on live after the deploy |
 | **Checklist** | keep the template's three items and tick the ones that are true |
 
 ## Rules
 
-- Every bullet must match a real commit in `origin/main..origin/develop`. Do not mention work that is not in the PR.
+- Every bullet must match a real commit in `origin/<base>..origin/<branch>`. Do not mention work that is not in the PR.
 - Mention when the live `Dockerfile`, environment variables or database change: these need attention at deploy time.
 - Never put secret values (DSN, APP_KEY, passwords), personal emails or tokens in the title or description.
 - Keep it short: a reviewer should understand it in one minute.
