@@ -111,13 +111,13 @@ class HabitSheetTest extends TestCase
         $this->assertFalse($this->sheet('2026-12-21')->allDoneToday());
     }
 
-    public function test_habits_are_sorted_by_name(): void
+    public function test_habits_are_in_the_order_they_were_added(): void
     {
         foreach (['walk', 'Gym', 'Read'] as $name) {
             $this->habit(['name' => $name]);
         }
 
-        $this->assertSame(['Gym', 'Read', 'walk'], $this->sheet()->rows->pluck('habit.name')->all());
+        $this->assertSame(['walk', 'Gym', 'Read'], $this->sheet()->rows->pluck('habit.name')->all());
     }
 
     private function habit(array $data = []): Habit

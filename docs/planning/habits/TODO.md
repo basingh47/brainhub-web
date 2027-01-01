@@ -8,9 +8,8 @@ Nothing.
 
 ## To do
 
-### v2
+### v1
 
-- [ ] **Order:** choose the order of the habits yourself, not by name
 - [ ] **Cross:** click today: empty → ✓ → ✗ → empty
 - [ ] **Lock:** a day that is over cannot be changed. Open question: does yesterday stay open?
 - [ ] **Edit:** a day added in the middle of the week must not show a cross for a day that is already over
@@ -25,3 +24,4 @@ Nothing.
 - [x] Dashboard card and menu link (v0.4.0)
 - [x] API and tests (v0.4.0)
 - [x] Habits in the phone app (app v0.2.0)
+- [x] **Order:** choose the order of the habits yourself, not by name (next release)

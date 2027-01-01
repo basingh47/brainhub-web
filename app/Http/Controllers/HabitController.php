@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\HabitOrderRequest;
 use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
 use App\Support\HabitSheet;
@@ -26,8 +27,7 @@ class HabitController extends Controller
     // The list to add, edit and delete habits
     public function manage(Request $request)
     {
-        $habits = $request->user()->habits()->active()->get()
-            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE);
+        $habits = $request->user()->habits()->active()->inOrder()->get();
 
         $editing = $habits->firstWhere('id', $request->integer('edit'));
 
@@ -51,6 +51,14 @@ class HabitController extends Controller
         $habit->change($request->validated());
 
         return redirect()->route('habits.manage')->with('success', 'Habit saved.');
+    }
+
+    // The ↑ and ↓ buttons. Each one sends all ids in the new order
+    public function order(HabitOrderRequest $request)
+    {
+        $request->user()->orderHabits($request->ids());
+
+        return redirect()->route('habits.manage');
     }
 
     // Old weeks keep the habit, so it only stops

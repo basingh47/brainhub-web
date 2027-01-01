@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | Done: website pages, API, [dashboard card](dashboard.md) and phone app |
+| Status | In progress: website pages, API, [dashboard card](dashboard.md) and phone app work; [improvements](../planning/habits/TODO.md) left |
 | Plan | [design](../planning/habits/v1/README.md); PRD and full plan in `docs/planning/habits/v1/` in the BrainHub hub repo |
-| Last updated | 2026-12-31 |
+| Last updated | 2027-01-01 |
 
 ## What it does
 
@@ -44,7 +44,9 @@ Only to look at.
 
 ### Manage habits
 
-![List of habits with Edit and Delete](images/habits/manage.png)
+↑ and ↓ move a habit one place. The sheet, the dashboard and the app use the same order.
+
+![List of habits with the buttons up, down, Edit and Delete](images/habits/manage.png)
 
 ### Add and edit
 
@@ -74,7 +76,7 @@ Only to look at.
 
 | Table | One row is | Columns |
 |---|---|---|
-| `habits` | a habit, or an older version of it | `user_id`, `name`, `days` (JSON, 1 = Monday to 7 = Sunday), `starts_on`, `ends_on` (empty = active) |
+| `habits` | a habit, or an older version of it | `user_id`, `name`, `days` (JSON, 1 = Monday to 7 = Sunday), `position` (1 = first), `starts_on`, `ends_on` (empty = active) |
 | `habit_ticks` | one day on which it was done | `habit_id`, `date`, unique together |
 
 The sheet is not saved. `App\Support\HabitSheet` makes it from these two tables each time, so nothing has to run on Monday.
@@ -96,6 +98,7 @@ Never call `delete()` on a habit: its ticks go too, and old weeks lose it.
 | `GET /habits?week=2026-12-21` | the week of that date. A wrong or future date shows this week |
 | `GET /habits/manage` | `HabitController@manage`: the list; `?add=1` and `?edit={id}` open the window |
 | `POST /habits`, `PATCH /habits/{id}`, `DELETE /habits/{id}` | add, edit, delete |
+| `PUT /habits/order` | the ↑ and ↓ buttons: `ids`, all active habits in the new order, like `3,1,2` |
 | `PUT /habits/{id}/ticks/{date}`, `DELETE` the same | `HabitTickController`: tick, untick |
 
 ### API (token needed)
@@ -109,6 +112,7 @@ Get a token first: see [authentication.md](authentication.md#api-login).
 | `POST /api/habits` | `name`, `days` | `201`, the habit |
 | `PATCH /api/habits/{id}` | `name` and `days`, both | `200`, the habit. **It can have a new `id`**: use that one from now on |
 | `DELETE /api/habits/{id}` | | `204`, empty |
+| `PUT /api/habits/order` | `ids`: all active habits in the new order, `[3, 1, 2]` | `204`. Safe to send twice. `422` when an id is missing or too much |
 | `PUT /api/habits/{id}/ticks/{date}` | | `204`, ticked. Safe to send twice |
 | `DELETE /api/habits/{id}/ticks/{date}` | | `204`, unticked. Safe to send twice |
 
@@ -145,7 +149,7 @@ Errors: `401` without a token, `403` for another user's habit, `404` for a delet
 - **Ticking:** only this week, until today, on a planned day (`HabitTickRequest`). Unticking also works on a day that is not planned any more.
 - **Name and days:** a name, and at least one day (`HabitRequest`). Two active habits cannot have the same name; "gym" and "Gym" are the same.
 - **Week:** `App\Support\Week`. "Today" is the date in `config('app.display_timezone')`, not UTC.
-- **Order:** by name, because an edit can make a new row.
+- **Order:** by `position`. A new habit goes to the bottom, an edit keeps its place (`Habit::booted()`, `User::orderHabits()`). Old weeks use the new order too; their boxes do not change.
 - **No JavaScript:** every box that can be clicked is a small form.
 - **Views:** `resources/views/habits/`: `index` (sheet), `box` (one box), `manage` (list), `form` (the window).
 
@@ -164,6 +168,7 @@ In `tests/Feature/Habits/`:
 - `HabitTablesTest`: the rules in the database.
 - `HabitSheetTest`: every kind of box, the counts, a new week, midnight in India, "All done today".
 - `HabitHistoryTest`: old weeks stay the same after an edit and a delete.
+- `HabitOrderTest`: the buttons, every page, new habit, edit, wrong lists, API.
 - `HabitTickTest`: tick, untick, and the days that are not allowed.
 - `HabitPageTest` and `HabitApiTest`: pages, add, edit, delete, errors, other users, login.
 

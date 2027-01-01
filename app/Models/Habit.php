@@ -32,6 +32,16 @@ class Habit extends Model
         ];
     }
 
+    // A new habit goes to the bottom. An edit copies the position, so the habit keeps its place
+    protected static function booted(): void
+    {
+        static::creating(function (Habit $habit) {
+            if ($habit->getAttribute('position') === null) {
+                $habit->position = 1 + (int) self::query()->where('user_id', $habit->user_id)->max('position');
+            }
+        });
+    }
+
     /**
      * @return BelongsTo<User, $this>
      */
@@ -56,6 +66,16 @@ class Habit extends Model
     public function scopeActive(Builder $query): void
     {
         $query->whereNull('ends_on');
+    }
+
+    /**
+     * The order the user chose.
+     *
+     * @param  Builder<Habit>  $query
+     */
+    public function scopeInOrder(Builder $query): void
+    {
+        $query->orderBy('position')->orderBy('id');
     }
 
     /**

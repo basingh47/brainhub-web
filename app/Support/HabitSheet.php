@@ -26,8 +26,8 @@ class HabitSheet
             ->with(['ticks' => fn (HasMany $query) => $query
                 ->whereDate('date', '>=', $week->monday)
                 ->whereDate('date', '<=', $week->sunday)])
-            ->get()
-            ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE);
+            ->inOrder()
+            ->get();
 
         $this->rows = $habits->map(fn (Habit $habit) => $this->row($habit))->values()->toBase();
         $this->done = (int) $this->rows->sum('done');

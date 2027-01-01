@@ -17,6 +17,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('tasks', TaskController::class)->except('show')->names('api.tasks');
     Route::apiResource('day-counts', DayCountController::class)->except('show')->names('api.day-counts');
     Route::get('/habits/sheet', [HabitController::class, 'sheet']);
+    Route::put('/habits/order', [HabitController::class, 'order']); // before the resource: "order" is not an id
     Route::apiResource('habits', HabitController::class)->except('show')->names('api.habits');
     Route::put('/habits/{habit}/ticks/{date}', [HabitTickController::class, 'store']);
     Route::delete('/habits/{habit}/ticks/{date}', [HabitTickController::class, 'destroy']);

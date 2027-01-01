@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 
 #[Fillable(['name', 'email', 'password'])]
@@ -54,5 +55,19 @@ class User extends Authenticatable
     public function habits(): HasMany
     {
         return $this->hasMany(Habit::class);
+    }
+
+    /**
+     * Save a new order of the active habits.
+     *
+     * @param  list<int>  $ids
+     */
+    public function orderHabits(array $ids): void
+    {
+        DB::transaction(function () use ($ids) {
+            foreach ($ids as $index => $id) {
+                $this->habits()->active()->whereKey($id)->update(['position' => $index + 1]);
+            }
+        });
     }
 }
