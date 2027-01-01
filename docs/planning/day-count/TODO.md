@@ -8,6 +8,19 @@ Nothing.
 
 ## To do
 
+### v2: preview, colour, pin and reminder
+
+[Design](v2/README.md). The website goes live before the app.
+
+- [ ] Database: colour, pin and reminder columns
+- [ ] API: the new fields, all optional so app v0.3.0 keeps working; "up to 3 pins" rule; preview endpoint
+- [ ] Form: live preview, 8 colours, "Pin to top"
+- [ ] Page: pinned dates at the top, coloured numbers, 🔔 for a reminder
+- [ ] Dashboard card: coloured numbers
+- [ ] Tests, feature doc and new screenshots
+
+### Ideas
+
 - [ ] Idea, not decided: "turns 58" when a birth year is given
 - [ ] Idea, not decided: a note with a date
 

@@ -31,6 +31,7 @@ planning/habits/
 | Authentication v1 (design) | v0.1.0 | In progress | [authentication/v1/](authentication/v1/README.md) | [TODO.md](authentication/TODO.md) |
 | Daily tasks v1 (design) | v0.2.0 | Done | [daily-tasks/v1/](daily-tasks/v1/README.md) | [TODO.md](daily-tasks/TODO.md) |
 | Day count v1 (design) | v0.3.0 | Done | [day-count/v1/](day-count/v1/README.md) | [TODO.md](day-count/TODO.md) |
+| Day count v2 (design) | – | Draft | [day-count/v2/](day-count/v2/README.md) | [TODO.md](day-count/TODO.md) |
 | Habits v1 (design) | v0.4.0, v0.5.0 | Done | [habits/v1/](habits/v1/README.md) | [TODO.md](habits/TODO.md) |
 
 Status values: `Draft` → `Approved` → `In progress` → `Done` (or `Dropped`).
