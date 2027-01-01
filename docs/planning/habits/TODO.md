@@ -8,7 +8,12 @@ Nothing.
 
 ## To do
 
-Nothing.
+### v2: reminders
+
+After v1 is finished in the app. First the plan in the hub.
+
+- [ ] An optional time for each habit, in the add and edit window
+- [ ] The time in the API, so the phone app can show the notification
 
 ## Completed
 
